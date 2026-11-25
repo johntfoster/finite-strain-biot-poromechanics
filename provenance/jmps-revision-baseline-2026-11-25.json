@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "goal_id": "jmps-MPS-D-26-01459-revision-2026-11-25",
+  "pre_revision_commit": "9e469c871ccf833287771e447b90761cc5c5ab03",
+  "archived_submission_commit": "1af7656a070bead869d9b076f8a19dedc64329c2",
+  "archived_manuscript_source_sha256": "94682a27440eedc68cd3d25f1c3d47d71a15f38f6eeaad653c0bda8c0671e499",
+  "archived_manuscript_pdf_sha256": "7b978cd1c2bc8fa718cd779872aa72ac27d60ab5cbaf602495e4f090bf511658",
+  "manuscript_source_comparison": {
+    "git_files_byte_identical": 46,
+    "git_files_different": 0,
+    "additional_generated_file": "paper/main.bbl"
+  },
+  "journal_upload_identity": "unconfirmed",
+  "latexdiff_baseline_status": "candidate-only until journal-upload identity is checked",
+  "private_evidence_directory": ".agent-runtime/jmps-revision-2026-11-25/baseline",
+  "private_manifest_sha256": "2d9d5f186c49299edde8f5bdd25482589ae3b20c71dd6b492dc74f9a18963934",
+  "original_package_checksums": "all six archived SHA256SUMS entries verified",
+  "full_source_archive_note": "tools/agentctl is an intentionally dereferenced symlink; packaged shared-workflow files are outside the superproject Git tree."
+}
