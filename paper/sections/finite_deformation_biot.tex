@@ -36,7 +36,15 @@ gradient, and \(a\) is the distention.  We choose a reference state with
 \(J_0=\bar J_0=a_0=1\).  The ratio \(\bar J\) measures the change in
 mineral volume, and the distention measures the additional volume change of
 the porous structure: increasing \(a\) at fixed mineral volume increases
-pore volume.
+pore volume.  We specialize to isotropic distention throughout,
+\begin{equation}
+ \mbf A=a^{1/3}\mbf I.
+ \label{eq:isotropic-distention-first-definition}
+\end{equation}
+This assumption concerns the pore-volume factor; the total and mineral
+deformations may also contain shear.  The mixture is saturated, isothermal,
+and nonreacting.  Mineral volume changes are reversible; the plastic
+specialization below permits permanent pore-volume and mineral-shape changes.
 
 Let \(\bar\rho_s\) be the solid intrinsic density, the mass of solid per
 unit volume of mineral, and let \(\phi_s\) be its volume fraction.  The
@@ -74,9 +82,13 @@ is therefore \(\phi_f=1-\phi_s\).
 \subsection{Pressure and the two effective stresses}
 \label{sec:intrinsic-pressure}
 
-Let \(\psi_s\) denote the solid Helmholtz free energy per unit mass, with skeleton
-deformation, intrinsic density, and constitutive internal state as its
-arguments.  Local equilibrium sets the solid thermodynamic pressure,
+Let \(\psi_s\) denote the Helmholtz free energy of the homogenized
+solid subsystem per unit solid mass.  It includes the energy associated
+with distention of the skeleton and deformation of the mineral, with
+skeleton deformation, intrinsic density, and constitutive internal state
+as its arguments.  The pure mineral volumetric energy, denoted
+\(\bar W_s\) below, is instead measured per unit reference mineral volume.
+Local equilibrium sets the solid thermodynamic pressure,
 \(\bar\rho_s^2\partial\psi_s/\partial\bar\rho_s\), equal to the pore pressure
 \citep[eq.~(27c)]{fosterxu2025},
 \begin{equation}
@@ -91,7 +103,9 @@ at fixed \(\mbf F\), so it measures the energy change caused by mineral
 compression while the
 overall skeleton deformation remains fixed.  This scalar pressure condition
 allows the separate deformation derivative to supply both mean and shear
-stresses.
+stresses.  In particular, \(\bar p_s\) is a thermodynamic derivative,
+not the negative mean of the intrinsic mineral Cauchy stress.  The latter
+also carries the contact loading transmitted through the skeleton.
 
 Write \(W_s=\rho_{s0}\psi_s\) per unit reference mixture volume.  In terms
 of \(\bar J\), the pressure relation \eqref{eq:local-pressure-equilibrium}
@@ -105,11 +119,11 @@ The independent arguments of \(W_s\) are \(\mbf F\) and
 \(\bar\rho_s\), equivalently \(\mbf F\) and \(\bar J\), with internal
 variables held fixed.  Solving this pressure relation determines
 \(\bar J(\mbf F,p)\).  Substituting this solution into
-\(W_s(\mbf F,\bar J)\) defines the fixed-pressure potential
+\(W_s(\mbf F,\bar J)\) defines the composed solid energy
 \(W^{\prime\prime}(\mbf F,p)
-\equiv W_s(\mbf F,\bar J(\mbf F,p))\).  The pressure Legendre transform, a
-change of independent variable from intrinsic density to pressure, defines
-the potential
+\equiv W_s(\mbf F,\bar J(\mbf F,p))\).  The pressure Legendre transform
+replaces \(\phi_{s0}\bar J\), whose conjugate is \(-p\), by \(p\),
+defining the transformed solid potential
 \begin{equation}
  W^{\prime}(\mbf F,p)
  =W^{\prime\prime}(\mbf F,p)+\phi_{s0}p\bar J(\mbf F,p).
@@ -139,6 +153,16 @@ The latter also adds the pressure-work term needed to use pressure as an
 independent thermodynamic variable.  When deformation changes at fixed
 pressure, mineral volume generally changes as well.  That change accounts
 for the difference between the two deformation derivatives.
+
+These constitutive coordinates are consistent with deformation and fluid
+mass as natural variables for the saturated body.  Including the fluid
+Helmholtz energy and equilibrating mineral volume gives an energy whose
+fluid-mass derivative is chemical potential, as in Biot's formulation
+\citep[Eqs.~(2.5), (2.14), and (2.20)]{biot1972}.  The Legendre transform
+with respect to fluid mass, expressed in pressure coordinates, is
+\(W^{\prime}-pJ\); its deformation derivative is the total first Piola
+stress.  The derivation and the conditions for this local change of
+variables are given in \cref{sec:fluid-mass-energy-bridge}.
 
 \subsection{The finite-deformation Biot coefficient}
 \label{sec:biot-coefficient-and-momentum}
@@ -191,7 +215,19 @@ current area, gives
 \end{align}
 Here \(\bs\sigma^{\prime}=J^{-1}\mbf P^{\prime}\mbf F^T\), with the same
 push-forward for the double-prime stress, and \(\mbf I\) is the identity
-tensor.  Subtracting the pore-pressure work from \(W^{\prime}\) gives a
+tensor.  Phase averaging, with fluid intrinsic stress \(-p\mbf I\),
+relates the solid intrinsic Cauchy stress \(\bar{\bs\sigma}_s\) to
+\(\bs\sigma^{\prime}\).  In particular,
+\begin{equation}
+ p+\frac13\tr\bar{\bs\sigma}_s
+ =\frac{\tr\bs\sigma^{\prime}}{3\phi_s}.
+ \label{eq:thermodynamic-pressure-mineral-mean-distinction}
+\end{equation}
+Tension is positive.  Thus thermodynamic pressure equals the compressive
+mineral mean stress only when the mean single-prime stress vanishes, as
+in hydrostatic unjacketed loading with vanishing effective stress.
+
+Subtracting the pore-pressure work from \(W^{\prime}\) gives a
 potential for total stress, while differentiating \(W^{\prime}\) with
 respect to pressure gives mineral volume, so
 \begin{align*}
@@ -284,7 +320,7 @@ material and the volume-preserving true-plastic flow give
 \(J^e=a^e\bar J\).  Elastic skeleton volume is thus divided between
 distention of the porous structure and compression of the mineral.
 
-\subsection{Stored energy from the skeleton and mineral laws}
+\subsection{Volumetric stored energy from the skeleton and mineral laws}
 \label{sec:elastic-verification-closure}
 \label{sec:numerical-solid-eos}
 
@@ -301,8 +337,9 @@ pressure equilibrium.
 Here \(\delta\) denotes an infinitesimal virtual variation about the current
 state.  We evaluate reversible elastic work with the plastic deformation
 held fixed, \(\delta\mbf F^p=\mbf0\), so \(\delta a^p=0\).
-The current elastic deformation may be finite; only the variation is
-infinitesimal.
+The current elastic deformation may be finite and include shear; only the
+variation is infinitesimal.  The spherical variation used below isolates
+volumetric work, with elastic shape held fixed.
 
 The tensor \(\delta\mbf F^e(\mbf F^e)^{-1}\) describes the virtual
 deformation relative to the current elastic configuration.  Its symmetric
@@ -561,7 +598,11 @@ conservation \eqref{eq:distension}, \(J\phi_s=\phi_{s0}\bar J\), gives
 At fixed plastic state and elastic shape, the fixed-density stress derivative
 \eqref{eq:single-prime-fixed-density-conjugate} and pressure relation
 \eqref{eq:intrinsic-pressure-free-energy} give the energy variation in the
-independent arguments \((J^e,\bar J)\) as
+independent arguments \((J^e,\bar J)\).  Positive volumes make the
+change of coordinates \((J^e,\bar J)\leftrightarrow(a^e,\bar J)\)
+invertible through \(J^e=a^e\bar J\).  Pressure equilibrium subsequently
+selects a state for prescribed loading; it does not remove either
+argument from the unreduced constitutive energy.  Its variation is
 \begin{align}
  \delta W_s
  &=\frac13\tr\bs\tau^{\prime}\,\delta\ln J^e
@@ -614,6 +655,10 @@ in the independent arguments \((J^e,\bar J)\).  At equilibrium under zero pressu
 \eqref{eq:drained-mineral-volume-matching}--\eqref{eq:drained-distention-volume-matching}
 into \eqref{eq:distention-mineral-volumetric-energy} recovers the prescribed
 drained skeleton energy \(K(\ln J^e)^2/2\).
+For the elastic specialization, this complete volumetric solid energy is
+also equal to the skeleton, mineral, and coupling contributions in
+Gajo's energy \citep[Eq.~(3.39)]{gajo2010} after a change of mineral-volume
+coordinates.  \Cref{sec:gajo-complete-energy} gives the equality explicitly.
 
 The energy \eqref{eq:distention-mineral-volumetric-energy} determines mineral volume at a prescribed pore
 pressure through \eqref{eq:intrinsic-pressure-free-energy}.  To evaluate
@@ -659,6 +704,17 @@ deformation factors and the intermediate effective stress
 \citep[Eqs.~(3.27), (3.32), and (3.34)]{gajo2010}.  The proof identifies
 his \(J_s\) with \(\bar J\) and \(1-n_0\) with \(\phi_{s0}\), and
 establishes the correspondence on a common admissible elastic branch.
+A fixed-mineral-volume variation is compatible with this equilibrium
+provided pressure adjusts.  At fixed plastic state, differentiating
+\eqref{eq:verification-mineral-factors} with \(\delta\bar J=0\) gives
+\begin{equation}
+ \delta p=
+ \frac{K}{\phi_{s0}\left(1-K/(\phi_{s0}K_s)\right)\bar J}
+ \delta\ln J^e.
+ \label{eq:fixed-mineral-volume-pressure-variation}
+\end{equation}
+A partial derivative at fixed mineral volume therefore differs from a
+loading variation at fixed pressure; both have well-defined meanings.
 Once the positive root of \eqref{eq:verification-mineral-factors} is found,
 mass conservation \eqref{eq:distension} gives
 \(\bar\rho_s=\bar\rho_{s0}/\bar J\) and

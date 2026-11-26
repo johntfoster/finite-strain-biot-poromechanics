@@ -15,6 +15,55 @@ their meanings.  We retain his elastic mineral factors \(J^e_{s-m}\) and
 adopts his assumption that isotropic effective loading and pore pressure
 induce equivalent isotropic mineral strains \citep[Sec.~3(c)]{gajo2010}.
 
+\subsection{Complete elastic volumetric solid energy}
+\label{sec:gajo-complete-energy}
+
+Gajo's energy contains skeleton, mineral, fluid, and coupling contributions
+\citep[Eqs.~(3.37)--(3.39)]{gajo2010}.  For elasticity,
+\(\mbf F^p=\mbf I\), retain his pressure-induced mineral factor
+\(J_{s-f}=J^e_{s-f}\).  His contact-loading relation and mineral
+factorization give
+\begin{equation}
+ \ln\bar J=\frac{K}{\phi_{s0}K_s}\ln J
+ +\left(1-\frac{K}{\phi_{s0}K_s}\right)\ln J_{s-f}.
+ \label{eq:gajo-elastic-energy-coordinate-map}
+\end{equation}
+With the logarithmic skeleton law, the complete solid volumetric part of
+his equation~(3.39), denoted here by \(W^{\mathrm G}_{s,\mathrm{vol}}\), is
+\begin{align}
+ W^{\mathrm G}_{s,\mathrm{vol}}
+ &=\frac K2\left[\ln\left(\frac{J}{J_{s-f}}\right)\right]^2
+ +\frac{\phi_{s0}K_s}{2}(\ln J_{s-f})^2
+ +K\ln\left(\frac{J}{J_{s-f}}\right)\ln J_{s-f},
+ \label{eq:gajo-complete-solid-energy}\\
+ &=\frac K2(\ln J)^2
+ +\frac{\phi_{s0}K_s-K}{2}(\ln J_{s-f})^2.
+ \label{eq:gajo-reduced-solid-energy}
+\end{align}
+The last term in \eqref{eq:gajo-complete-solid-energy} is the coupling
+work evaluated in that source.  Contact-induced mineral compression is
+already included in its skeleton term.  Substitution of
+\eqref{eq:gajo-elastic-energy-coordinate-map} into our
+\eqref{eq:distention-mineral-volumetric-energy}, with \(J^e=J\), gives
+\begin{align}
+ W_{s,\mathrm{vol}}(J,\bar J)
+ &=\frac K2(\ln J)^2
+ +\frac{\phi_{s0}K_s-K}{2}(\ln J_{s-f})^2,
+ \label{eq:gajo-present-solid-energy-reduction}\\
+ &=W^{\mathrm G}_{s,\mathrm{vol}}.
+ \label{eq:gajo-complete-solid-energy-equality}
+\end{align}
+Both energies vanish at the undeformed, zero-pressure reference state.
+Thus their different partitions give the same complete elastic volumetric
+solid energy.  Equality of total energies also requires the same fluid
+energy and reference chemical-potential convention, and equality of the
+full tensor response requires matching isochoric energies.  Replacing
+\(J\) by \(J/a^p\) yields the same volumetric algebra at frozen plastic
+state; complete plastic loading paths additionally depend on the chosen
+flow and hardening laws.
+
+\subsection{Mineral state, stresses, and reversible pressure response}
+
 In the present notation, Gajo's equations~(35)--(39), specialized with the
 logarithmic skeleton energy in his equation~(47), give \citep{gajo2011}
 \begin{align*}
@@ -106,3 +155,24 @@ measures a reversible perturbation with that history fixed.  The reduction there
 and reversible pressure response under the stated assumptions.  Equivalence
 of complete plastic loading paths would additionally require matching
 yield surfaces, flow rules, and hardening laws.
+
+In the elastic case, Gajo's double-prime drained stress in his
+equations~(3.47)--(3.48) corresponds to our
+\(\bs\sigma^{\prime\prime}_d\), rather than the pressure-dependent
+\(\bs\sigma^{\prime\prime}\) \citep{gajo2010}.  With matched isochoric
+energy, the first Piola form makes this distinction explicit:
+\begin{align}
+ \mbf P^{\prime\prime}
+ &=\mbf P^{\prime\prime}_d+(B-\alpha)pJ\mbf F^{-T},
+ \label{eq:gajo-double-prime-notation-map}\\
+ \mbf P
+ &=\mbf P^{\prime\prime}-BpJ\mbf F^{-T},
+ \label{eq:gajo-total-piola-from-composed-energy}\\
+ &=\mbf P^{\prime\prime}_d-\alpha pJ\mbf F^{-T}.
+ \label{eq:gajo-total-piola-from-drained-stress}
+\end{align}
+Here \(\mbf P^{\prime\prime}_d=J\bs\sigma^{\prime\prime}_d\mbf F^{-T}\).
+The finite multiplier \(\alpha\) and reversible derivative \(B\) therefore
+represent the same total stress with different effective-stress
+conventions; their distinction does not produce different predictions
+under matched constitutive assumptions.
