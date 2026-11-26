@@ -2,10 +2,11 @@
 \section{Numerical implementation and verification}
 \label{sec:implicit-ad-implementation}
 
-The numerical solution has two levels.  At each finite-element integration
-point, a local constitutive calculation determines mineral volume, the Biot
-coefficient, and any plastic deformation.  The global calculation uses these
-quantities to solve momentum balance and water mass balance.  Solid mass
+The numerical solution couples a local material calculation to the global
+balance equations.  At each finite-element integration point, the local
+calculation determines mineral volume, the Biot coefficient, and any plastic
+deformation.  The global calculation uses these quantities to solve momentum
+balance and water mass balance.  Solid mass
 conservation determines partial density directly from the deformation.
 Automatic differentiation (AD) applies the chain rule through these
 calculations to obtain the derivatives required by Newton's method.  The
