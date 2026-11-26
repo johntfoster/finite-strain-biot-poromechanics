@@ -47,8 +47,8 @@ deliberate perturbation rather than an additional physical mechanism.
 The constitutive update solves for plastic deformation and mineral volume
 together while enforcing the yield condition.  Automatic differentiation
 carries their mutual dependence into the derivatives used by Newton's
-method.  Independent checks of mass conservation, the stress obtained from
-the energy, the flow rule, satisfaction of the yield condition, and the derivatives verify the update on the smooth
+method.  Independent checks of mass conservation, energy-derived stress,
+the flow rule, yield consistency, and derivatives verify the update on the smooth
 part of the Drucker--Prager yield surface.
 
 The coupled finite-element calculations recover the elastic Mandel pressure
