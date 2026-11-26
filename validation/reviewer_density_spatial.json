@@ -1,0 +1,91 @@
+{
+  "accepted": true,
+  "scope": "Controlled finite-deformation discretization demonstration, not physical or analytical Mandel validation",
+  "metrics": [
+    {
+      "case": "A",
+      "nx": 40,
+      "ny": 4,
+      "dt": 0.002,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 8.807542002002123e-05,
+      "solid_mass_integral_error": 8.8073748822855e-06,
+      "eos_normalized_l2": 7.699843955797513e-17,
+      "relative_reaction_mass_defect": 0.0005124914725961993,
+      "relative_darcy_mass_defect": 0.006038437200013913,
+      "max_storage_rate_defect": 0.033559435605997834,
+      "final_reaction_discharge": 4.469301670859138,
+      "final_darcy_discharge": 4.414042213584961,
+      "min_J": 0.92422003848373,
+      "max_phi": 0.9403620460076,
+      "pressure_x0_peak": 72224824.625631,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/A_40x4_0.002/provenance.json"
+    },
+    {
+      "case": "B",
+      "nx": 40,
+      "ny": 4,
+      "dt": 0.002,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 6.153239479483886e-17,
+      "solid_mass_integral_error": 3.4103378557351e-18,
+      "eos_normalized_l2": 7.627980366673623e-17,
+      "relative_reaction_mass_defect": 0.0002762907572674944,
+      "relative_darcy_mass_defect": 0.005259376187784692,
+      "max_storage_rate_defect": 0.0237929545811002,
+      "final_reaction_discharge": 4.469439120752194,
+      "final_darcy_discharge": 4.414177984549953,
+      "min_J": 0.92422003853107,
+      "max_phi": 0.94027723761235,
+      "pressure_x0_peak": 72227404.47932,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/B_40x4_0.002/provenance.json"
+    },
+    {
+      "case": "C",
+      "nx": 40,
+      "ny": 4,
+      "dt": 0.002,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 6.129235056024448e-17,
+      "solid_mass_integral_error": 3.3837815951153e-18,
+      "eos_normalized_l2": 7.856168639121077e-17,
+      "relative_reaction_mass_defect": 2.0659030042224912e-13,
+      "relative_darcy_mass_defect": 0.005525004015261991,
+      "max_storage_rate_defect": 0.023774597181700052,
+      "final_reaction_discharge": 4.466778801089611,
+      "final_darcy_discharge": 4.41152876093898,
+      "min_J": 0.92422003817656,
+      "max_phi": 0.94027723810889,
+      "pressure_x0_peak": 72182348.928135,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/C_40x4_0.002/provenance.json"
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": "A-B",
+      "nx": 40,
+      "ny": 4,
+      "dt": 0.002,
+      "max_absolute_differences": {
+        "pressure_x0": 2579.8536890000105,
+        "pressure_x03": 2392.6343529969454,
+        "pressure_x08": 1055.8739160001278,
+        "cumulative_reaction": 0.00013744989305664035,
+        "side_displacement": 5.159012800015628e-07
+      }
+    },
+    {
+      "pair": "B-C",
+      "nx": 40,
+      "ny": 4,
+      "dt": 0.002,
+      "max_absolute_differences": {
+        "pressure_x0": 45269.92540100217,
+        "pressure_x03": 40649.325109004974,
+        "pressure_x08": 14818.805133000016,
+        "cumulative_reaction": 0.002660319662583177,
+        "side_displacement": 8.558446258001562e-06
+      }
+    }
+  ]
+}

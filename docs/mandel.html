@@ -209,6 +209,10 @@ make mandel      # full benchmark, continuation, and publication-data curation
 make figures     # regenerate the figures above</code></pre>
       <p>See <a href="reproduction.html">Reproduce</a> for the complete manuscript pipeline.</p>
     </section>
+<section class="section"><h2>Density elimination and conservative storage</h2>
+<img src="assets/img/controlled_density_comparison.png" alt="Fluid mass defects and matched pressure-profile differences for three controlled discretizations" style="max-width:100%">
+<p>A retains the independent Q2 density field and chain-rule storage; B eliminates density at the same fluid time approximation; C differences complete fluid mass. The two completed time levels (0.004 and 0.002 s) and the 40-by-4 spatial check separate the two changes. Eliminating density removes 205 unknowns on the 20-by-2 mesh and enforces solid mass pointwise; its pressure effect is small. Conservative fluid storage is a distinct improvement. Reaction and Darcy discharge are reported separately.</p>
+<p>The finer 0.001 s attempt with default solver globalization did not complete for A and C; these failures are retained, not included in the plotted comparison. No asymptotic convergence rate or physical validation is claimed.</p></section>
   </div>
 </main>
 

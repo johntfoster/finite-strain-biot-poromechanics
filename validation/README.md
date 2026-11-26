@@ -22,6 +22,8 @@ with Python from the prepared MOOSE environment, which supplies PyYAML.
 
 | Evidence | Current record | Command |
 | --- | --- | --- |
+| Frozen-state pressure/stress/yield identities | [Verification](matched_state_pressure_verification.json), [method](controlled_comparison_notes.md) | `python validation/scripts/check_matched_state_pressure.py --output-dir .agent-runtime/matched-state --curate` |
+| Controlled density/storage discretizations | [Time study](reviewer_density_main.json), [spatial study](reviewer_density_spatial.json), [method](controlled_comparison_notes.md) | `python validation/scripts/check_reviewer_density_comparison.py --study main --time-steps .004 .002 --output-dir .agent-runtime/density-main --curate` |
 | Governing-equation and object mapping | [Equation map](equation_to_moose_map.yml), [theory traceability](theory_traceability.yml) | `make validate` |
 | Constitutive identities and symbolic reductions | [Symbolic derivation checks](scripts/check_stress_trace_derivation.py) | `make derivation` |
 | Implicit return, fixed-history tangent, objectivity, and increment refinement | [Material-point verification](implicit_poroplastic_verification.json) | `make plastic` |

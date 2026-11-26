@@ -1,0 +1,223 @@
+{
+  "accepted": true,
+  "scope": "Frozen-state independent energy derivatives; no return mapping in pressure sweeps",
+  "parameters": {
+    "G": 750000000.0,
+    "K": 1000000000.0,
+    "Ks": 2500000000.0,
+    "phi_s0": 0.8,
+    "M": 0.6,
+    "beta": 0.4,
+    "c0": 20000000.0,
+    "H": 100000000.0
+  },
+  "states": [
+    {
+      "name": "virgin",
+      "time": 0.0,
+      "F": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Fp": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "gamma": 0.0,
+      "J": 1.0,
+      "Je": 1.0,
+      "ap": 1.0
+    },
+    {
+      "name": "post_yield",
+      "time": 1.0,
+      "F": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.8,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Fp": [
+        [
+          1.0434480731393,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.94346134623744,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0434480731393
+        ]
+      ],
+      "gamma": 0.067153711724482,
+      "J": 0.8,
+      "Je": 0.7787968610374526,
+      "ap": 1.0272255064488862
+    },
+    {
+      "name": "unloaded",
+      "time": 2.0,
+      "F": [
+        [
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.9,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "Fp": [
+        [
+          1.0434480731393,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.94346134623744,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0434480731393
+        ]
+      ],
+      "gamma": 0.067153711724482,
+      "J": 0.9,
+      "Je": 0.8761464686671341,
+      "ap": 1.0272255064488862
+    }
+  ],
+  "pressure_range_Pa": [
+    0,
+    1000000000.0
+  ],
+  "pressure_points": 51,
+  "errors_normalized_by_G": {
+    "energy_stress": 1.875070830186208e-10,
+    "mean_increment": 2.0903142293294272e-10,
+    "q_increment": 2.894001317520936e-10,
+    "yield_increment": 4.148190220197042e-10,
+    "artificial_yield_shift": 8.862116374075413e-17
+  },
+  "tolerance": 2e-07,
+  "history_checks": {
+    "mass": 4.773959005888173e-14,
+    "eos": 8.671188767017668e-14,
+    "biot": 1.6701195981738692e-11,
+    "flow": 8.540976086102159e-14,
+    "yield_residual": 1.352528731028239e-14,
+    "stress": 1.373585065205892e-10,
+    "determinant": 1.676386893884052e-13,
+    "accumulated": 6.696032617270475e-16,
+    "drained_stress": 1.3735675811767578e-10,
+    "double_prime_stress": 1.373585065205892e-10,
+    "stress_transforms": 1.373585065205892e-10,
+    "pressure_tangent": 1.1880679079423473e-09,
+    "pressure_integral": 1.4756123224894207e-13
+  },
+  "source_commit": "04b9ef6f5c6f962c32de32b7df117f4993ac5ef1",
+  "application_library_sha256": "fd7f006bc22d703698de8cf1ca93f72844e97fb872254c75d598163a24eecfe3",
+  "source_hashes": {
+    "validation/scripts/check_matched_state_pressure.py": "79044bc61a2d4770ab7155b9a2645df660706c68a157c59cc03bbb372ee00be9",
+    "validation/scripts/check_implicit_poroplastic.py": "eb84ee6fc6d9133310a5dec6a518b44d94fa6da9e657d94ed3ddd5d7ea06c73c"
+  },
+  "history_provenance": {
+    "schema_version": 1,
+    "captured_at_utc": "2026-11-26T03:23:25.691314+00:00",
+    "python": "3.14.0",
+    "packages": {
+      "numpy": "2.4.2",
+      "scipy": "1.17.1",
+      "sympy": "1.14.0",
+      "pandas": "3.0.1",
+      "matplotlib": "3.10.8",
+      "pyyaml": "6.0.3"
+    },
+    "conda_packages": {
+      "moose-dev": {
+        "version": "2026.02.20",
+        "build": "openmpi"
+      },
+      "moose-libmesh": {
+        "version": "2026.02.18_f8a1758",
+        "build": "openmpi_0"
+      },
+      "moose-tools": {
+        "version": "2026.02.16",
+        "build": "py314hc4e95f2_0"
+      },
+      "openmpi": {
+        "version": "5.0.8",
+        "build": "h611b0e2_111"
+      }
+    },
+    "framework_commit": "abafb58b67a6037c6723ffeb19647c84484466da",
+    "executable": {
+      "path": ".agent-runtime/jmps-revision-2026-11-25/wp3/runtime/bin/nonlinear_biot_ad-opt",
+      "sha256": "420eb32a8ae9265d01d4c73cf68c466ee6c2761be20ceb9306d5d149e753881e"
+    },
+    "command": [
+      ".agent-runtime/jmps-revision-2026-11-25/wp3/runtime/bin/nonlinear_biot_ad-opt",
+      "-i",
+      ".agent-runtime/jmps-revision-2026-11-25/wp3/matched-state-installed/history.i",
+      "--no-color"
+    ],
+    "outputs": {
+      ".agent-runtime/jmps-revision-2026-11-25/wp3/matched-state-installed/history.i": "586ea9cb8f2b472dd6254d3024144961830fddc73072db2c0b287c071500bfc7",
+      ".agent-runtime/jmps-revision-2026-11-25/wp3/matched-state-installed/history_out.csv": "ab95324751755a1252223a7c4587afe81a4e9cd752fb878a7ee60e1770eb23a8"
+    }
+  },
+  "data_sha256": "2a6d451e0668799712154607dbf180796b9a46aebd3212f2ed72a5a4f1141728"
+}

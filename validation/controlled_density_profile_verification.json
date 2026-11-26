@@ -1,0 +1,44 @@
+{
+  "accepted": true,
+  "scope": "Common-time spatial samples from verified finite-deformation comparisons",
+  "times": [
+    0.2,
+    0.4,
+    0.7
+  ],
+  "samples_per_profile": 41,
+  "input_hashes": {
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.004/input_out_pressure_line_0050.csv": "9de414d851249e265f16d624dfc0ee5ca8deae3f6f1d23033f13a0a696008211",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.004/input_out_pressure_line_0100.csv": "67db724ad8bec390ec363db58a37612f9d20b97a99668f19ca2d0c4ca3c058fa",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.004/input_out_pressure_line_0175.csv": "7287a3de266647d80718afe5e45c6ffd53e84e8d54fa894257fbc759f1fa5772",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.004/input_out_pressure_line_0050.csv": "6ec9c06d1c3f95bcb98dbbcb8f6cfe29380a4e380c88d0ec108259af6ee98e9b",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.004/input_out_pressure_line_0100.csv": "c43185196601fbb0e6335fd3e38463706489db4ee096113d1f871fc8b7f40c99",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.004/input_out_pressure_line_0175.csv": "af7d2b1622455c16b3caadf52e01a1fb17c7d2426dd6e512a0b307b7c992056e",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.004/input_out_pressure_line_0050.csv": "1b6c03a8cca9d3177b876161f953fdbe7c73aa1aa7de67cf8a45b8ea73ac530e",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.004/input_out_pressure_line_0100.csv": "e3053671fd1b57fb160d3fc4ba238dc068d24702c4cc3a60c6a0640d02a192b7",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.004/input_out_pressure_line_0175.csv": "7176889b4ec386058bbd0fd20d7fc54a27990c7c3400332abf3ab1556a6066e2",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.002/input_out_pressure_line_0100.csv": "ca595838b2b987d2f1c62d37b2ba98918bb78230263e2c12b7109f73bff8ceef",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.002/input_out_pressure_line_0200.csv": "5e1c0e728db333d42aa6e67e0421aab8a55aa64fc0b13f3f84768cb4c8404dc8",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.002/input_out_pressure_line_0350.csv": "5b9fa8fc06a22ca3ae88f4334272c4e6655a6753197f76fa332855de701a50b0",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.002/input_out_pressure_line_0100.csv": "912144d125b7641305ddab3c6cfd2e454cba8d6d937876f294f48fa65144c77c",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.002/input_out_pressure_line_0200.csv": "1e09fcc144b898c5ce4dafd356b6ba1773228d8bb4b4603209ac64c0ed4f925e",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.002/input_out_pressure_line_0350.csv": "4084f495922ef7c9eea997e72e7f0f7b982f1654437c4dfc467226db0c6d943e",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.002/input_out_pressure_line_0100.csv": "512aa5b15d3d4fdb737d8ddba1c1ead958efcce9ff7a1ee3db78f8012fa1ca81",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.002/input_out_pressure_line_0200.csv": "f3625165e8fa90843f76ce4fca7eba7b12e4a12d9417de32c5e9bf3157d3e312",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.002/input_out_pressure_line_0350.csv": "8952f5d561da492c45130fea5eb83eec27278624fe6bca7e2ee072ef2a602a2c",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/A_40x4_0.002/input_out_pressure_line_0100.csv": "1add97c4e2ebec5e1ab002ebd1733a874dc9477f48c9c5dfa33ada1a1352a372",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/A_40x4_0.002/input_out_pressure_line_0200.csv": "225f10f258fad4ec26dd784a8261ec823999b4df666ca28eb977d7b0e612dbfb",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/A_40x4_0.002/input_out_pressure_line_0350.csv": "e85d72fa8e8ca9bab707213d1c575d2e88cda3a872105d40cb69fc93e36f7c01",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/B_40x4_0.002/input_out_pressure_line_0100.csv": "ff62a30e143708a3509c78d0d366b6015acf3e774ab4756540dad089874352fd",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/B_40x4_0.002/input_out_pressure_line_0200.csv": "68f0956cbf6f65812c20e54f69a623d9db167d0808806ebbba5ded8aaa677f37",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/B_40x4_0.002/input_out_pressure_line_0350.csv": "702421eb5f29073af2c0bce763d7fd8dfb8f346af30d0fa69b931412f9b97290",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/C_40x4_0.002/input_out_pressure_line_0100.csv": "2cdc476cab0c55c250dbb1a88306010fc157a1104db0006f9ff765d0f0d64ff7",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/C_40x4_0.002/input_out_pressure_line_0200.csv": "ee88c958692c9e02f9e168c9961270512931c1e18951e828b334a6c52551e165",
+    ".agent-runtime/jmps-revision-2026-11-25/wp3/density-spatial/C_40x4_0.002/input_out_pressure_line_0350.csv": "fea3b375b6294e083061ece16e0318646432ce6d22401066e3a6a9e3b451d842"
+  },
+  "curated_hashes": {
+    "validation/controlled_density_profiles.csv": "6ade7e0a4329fcc443f4a277acf457ced35ce3b5a413bbca68b71c4deb6fbd38",
+    "validation/controlled_density_profile_differences.csv": "8c587440861c79c79bc73a4e48a8efb5e8dc3a1085648e07be4190e233e51557",
+    "validation/controlled_density_metrics.csv": "d3954a3006c9efec4b3eae9b4ecee696b05b2377489a64119b1bb19c5f16dbfc"
+  }
+}

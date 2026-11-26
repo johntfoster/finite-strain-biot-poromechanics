@@ -1,0 +1,208 @@
+{
+  "accepted": true,
+  "scope": "Verified complete two-level matched comparison; finer historical A run failed and is excluded from accepted data",
+  "planned_three_level_study_completed": false,
+  "metrics": [
+    {
+      "case": "A",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.004,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 0.00017622511759848985,
+      "solid_mass_integral_error": 1.7622162555449e-05,
+      "eos_normalized_l2": 7.890866165958476e-17,
+      "relative_reaction_mass_defect": 0.0010265589766453864,
+      "relative_darcy_mass_defect": 0.012084070751590837,
+      "max_storage_rate_defect": 0.06703495519299807,
+      "final_reaction_discharge": 4.471266109948846,
+      "final_darcy_discharge": 4.360690992199392,
+      "min_J": 0.9242207783304,
+      "max_phi": 0.94044588116148,
+      "pressure_x0_peak": 72038775.367698,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.004/provenance.json"
+    },
+    {
+      "case": "B",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.004,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 6.395020733126012e-17,
+      "solid_mass_integral_error": 3.6836103440495e-18,
+      "eos_normalized_l2": 8.067380818629828e-17,
+      "relative_reaction_mass_defect": 0.0005516398834280345,
+      "relative_darcy_mass_defect": 0.010525352487142037,
+      "max_storage_rate_defect": 0.04621677077349995,
+      "final_reaction_discharge": 4.471543887694945,
+      "final_darcy_discharge": 4.36096197892988,
+      "min_J": 0.92422077852659,
+      "max_phi": 0.94027620112126,
+      "pressure_x0_peak": 72043961.946068,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.004/provenance.json"
+    },
+    {
+      "case": "C",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.004,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 6.729804133840935e-17,
+      "solid_mass_integral_error": 4.0793842926427e-18,
+      "eos_normalized_l2": 7.801861364201436e-17,
+      "relative_reaction_mass_defect": 1.1191048088221578e-13,
+      "relative_darcy_mass_defect": 0.011053513200752629,
+      "max_storage_rate_defect": 0.04614688134529965,
+      "final_reaction_discharge": 4.4662302526663265,
+      "final_darcy_discharge": 4.355695120659874,
+      "min_J": 0.92422077704491,
+      "max_phi": 0.94027620319661,
+      "pressure_x0_peak": 71954080.117319,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.004/provenance.json"
+    },
+    {
+      "case": "A",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.002,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 8.807626240393128e-05,
+      "solid_mass_integral_error": 8.8074590130824e-06,
+      "eos_normalized_l2": 7.969725824828128e-17,
+      "relative_reaction_mass_defect": 0.0005125611689352994,
+      "relative_darcy_mass_defect": 0.01156763772300371,
+      "max_storage_rate_defect": 0.033562746592000536,
+      "final_reaction_discharge": 4.469329615513147,
+      "final_darcy_discharge": 4.358778849972463,
+      "min_J": 0.92422071969143,
+      "max_phi": 0.94036104215495,
+      "pressure_x0_peak": 72234843.094936,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.002/provenance.json"
+    },
+    {
+      "case": "B",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.002,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 6.552220533590887e-17,
+      "solid_mass_integral_error": 3.8669342076836e-18,
+      "eos_normalized_l2": 8.164894457712231e-17,
+      "relative_reaction_mass_defect": 0.00027622613070419353,
+      "relative_darcy_mass_defect": 0.010788737160566875,
+      "max_storage_rate_defect": 0.02377293746029996,
+      "final_reaction_discharge": 4.469467066944483,
+      "final_darcy_discharge": 4.3589129452691315,
+      "min_J": 0.92422071978589,
+      "max_phi": 0.940276283398,
+      "pressure_x0_peak": 72237423.602757,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/B_20x2_0.002/provenance.json"
+    },
+    {
+      "case": "C",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.002,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 6.734042491015836e-17,
+      "solid_mass_integral_error": 4.084524214053e-18,
+      "eos_normalized_l2": 8.094688414782976e-17,
+      "relative_reaction_mass_defect": 2.079225680517993e-13,
+      "relative_darcy_mass_defect": 0.011053072906255679,
+      "max_storage_rate_defect": 0.0237545928827001,
+      "final_reaction_discharge": 4.4668073540207205,
+      "final_darcy_discharge": 4.3562766249601435,
+      "min_J": 0.92422071907893,
+      "max_phi": 0.94027628438823,
+      "pressure_x0_peak": 72192374.155873,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/C_20x2_0.002/provenance.json"
+    }
+  ],
+  "comparisons": [
+    {
+      "pair": "A-B",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.004,
+      "max_absolute_differences": {
+        "pressure_x0": 5186.578370004892,
+        "pressure_x03": 4809.497588001192,
+        "pressure_x08": 2120.80323600024,
+        "side_displacement": 1.036095563004824e-06
+      }
+    },
+    {
+      "pair": "B-C",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.004,
+      "max_absolute_differences": {
+        "pressure_x0": 90221.20375299454,
+        "pressure_x03": 81015.79776800424,
+        "pressure_x08": 29541.899353001267,
+        "side_displacement": 1.703317982200414e-05
+      }
+    },
+    {
+      "pair": "A-B",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.002,
+      "max_absolute_differences": {
+        "pressure_x0": 2580.507821008563,
+        "pressure_x03": 2393.24116499722,
+        "pressure_x08": 1056.140324998647,
+        "side_displacement": 5.157459250018648e-07
+      }
+    },
+    {
+      "pair": "B-C",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.002,
+      "max_absolute_differences": {
+        "pressure_x0": 45265.79807700217,
+        "pressure_x03": 40645.573811002076,
+        "pressure_x08": 14817.38051199913,
+        "side_displacement": 8.554270448997425e-06
+      }
+    }
+  ],
+  "failures": [
+    {
+      "case": "A-default",
+      "dt": 0.001,
+      "last_completed_time": 0.668,
+      "required_final_time": 0.7,
+      "status": "failed nonlinear solve",
+      "input_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.001/input.i",
+      "input_sha256": "7ae775e393dc7d3ee2b00d881fdf2ead3edd14af1ef17f67a4d546bc4ff25056",
+      "log_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.001/run.log",
+      "log_sha256": "41874b6eb9eb02bd3d771a82a9952792f6229e748275c1e3f2ed23604f331cbf"
+    },
+    {
+      "case": "C-default",
+      "dt": 0.001,
+      "last_completed_time": 0.697,
+      "required_final_time": 0.7,
+      "status": "failed nonlinear solve",
+      "input_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-controls/C_20x2_0.001/input.i",
+      "input_sha256": "e66f133d1064aa836b0fea46c405452c88439d6dab4594bd3ab53aad1f298395",
+      "log_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-controls/C_20x2_0.001/run.log",
+      "log_sha256": "b86d235e738c63f5b0ed9bdf7b3d90e13bd7ca4e4aa3aa59e841883aece4238c"
+    },
+    {
+      "case": "A-full-Newton",
+      "dt": 0.001,
+      "last_completed_time": 0.689,
+      "required_final_time": 0.7,
+      "status": "failed nonlinear solve",
+      "input_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-full-newton/A_20x2_0.001/input.i",
+      "input_sha256": "6c6d88350d13ba2d7a075a1ad334048c6d82e1bc323b173c4314b30aa0ccc43e",
+      "log_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-full-newton/A_20x2_0.001/run.log",
+      "log_sha256": "7412137fc392ef6da6af91400829c390a71c122493b3c6d78d31bca1dc56fd20"
+    }
+  ],
+  "provenance_correction": ".agent-runtime/jmps-revision-2026-11-25/wp3/driver-provenance-correction.json",
+  "fine_attempt_record": "validation/reviewer_density_fine_attempts.json"
+}

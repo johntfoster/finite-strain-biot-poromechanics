@@ -19,6 +19,16 @@ specialization:
     solid_spatial_mass: eliminated pointwise as 1/J
     pressure_enrichment: false
 implementation:
+  controlled_density_storage_comparison:
+    objects:
+    - ADReviewIndependentSolidMass
+    - ReviewSolidRate
+    - ReviewFluidBalance
+    role: diagnostic-only matched residuals isolate density elimination from fluid storage time discretization; production defaults unchanged
+    tests:
+    - independent_jacobian
+    - eliminated_jacobian
+    - conservative_smoke
   solid_mass_storage:
     objects:
     - ADBinarySolidSpatialMassMaterial

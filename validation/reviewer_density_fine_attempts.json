@@ -1,0 +1,62 @@
+{
+  "complete_common_set": false,
+  "scope": "Attempted third time level; not included in matched two-level dataset",
+  "completed_controls": [
+    {
+      "case": "B",
+      "nx": 20,
+      "ny": 2,
+      "dt": 0.001,
+      "end": 0.7,
+      "solid_mass_normalized_l2": 7.16314023487864e-17,
+      "solid_mass_integral_error": 4.6216460014296e-18,
+      "eos_normalized_l2": 8.12481543002424e-17,
+      "relative_reaction_mass_defect": 0.00013821425613884663,
+      "relative_darcy_mass_defect": 0.01092061391122554,
+      "max_storage_rate_defect": 0.012122193452999808,
+      "final_reaction_discharge": 4.4684232039223115,
+      "final_darcy_discharge": 4.357883067713645,
+      "min_J": 0.92422069076825,
+      "max_phi": 0.94027632404233,
+      "pressure_x0_peak": 72334762.571167,
+      "provenance": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-controls/B_20x2_0.001/provenance.json"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "case": "A-default",
+      "dt": 0.001,
+      "last_completed_time": 0.668,
+      "required_final_time": 0.7,
+      "status": "failed nonlinear solve",
+      "input_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.001/input.i",
+      "input_sha256": "7ae775e393dc7d3ee2b00d881fdf2ead3edd14af1ef17f67a4d546bc4ff25056",
+      "log_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-main/A_20x2_0.001/run.log",
+      "log_sha256": "41874b6eb9eb02bd3d771a82a9952792f6229e748275c1e3f2ed23604f331cbf"
+    },
+    {
+      "case": "C-default",
+      "dt": 0.001,
+      "last_completed_time": 0.697,
+      "required_final_time": 0.7,
+      "status": "failed nonlinear solve",
+      "input_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-controls/C_20x2_0.001/input.i",
+      "input_sha256": "e66f133d1064aa836b0fea46c405452c88439d6dab4594bd3ab53aad1f298395",
+      "log_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-controls/C_20x2_0.001/run.log",
+      "log_sha256": "b86d235e738c63f5b0ed9bdf7b3d90e13bd7ca4e4aa3aa59e841883aece4238c"
+    },
+    {
+      "case": "A-full-Newton",
+      "dt": 0.001,
+      "last_completed_time": 0.689,
+      "required_final_time": 0.7,
+      "status": "failed nonlinear solve",
+      "input_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-full-newton/A_20x2_0.001/input.i",
+      "input_sha256": "6c6d88350d13ba2d7a075a1ad334048c6d82e1bc323b173c4314b30aa0ccc43e",
+      "log_path": ".agent-runtime/jmps-revision-2026-11-25/wp3/density-fine-full-newton/A_20x2_0.001/run.log",
+      "log_sha256": "7412137fc392ef6da6af91400829c390a71c122493b3c6d78d31bca1dc56fd20"
+    }
+  ],
+  "tolerances_unchanged": true,
+  "diagnostic": "Monitored A-default reproduction stagnated near 6.416e-8 in the PETSc displayed residual and failed line search; full Newton also failed later. This diagnoses solver-limited completion, not a constitutive validity failure."
+}

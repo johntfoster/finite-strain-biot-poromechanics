@@ -14,6 +14,19 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "validation/provenance.yml"
 
 FILES = [
+    "scripts/plot_matched_state_pressure.py",
+    "scripts/plot_controlled_density_comparison.py",
+    "validation/matched_state_pressure.csv",
+    "validation/matched_state_pressure_verification.json",
+    "validation/controlled_comparison_notes.md",
+    "validation/controlled_density_profiles.csv",
+    "validation/controlled_density_profile_differences.csv",
+    "validation/controlled_density_metrics.csv",
+    "validation/controlled_density_profile_verification.json",
+    "validation/reviewer_density_fine_attempts.json",
+    "validation/reviewer_density_main.json",
+    "validation/reviewer_density_spatial.json",
+    "validation/reviewer_density_jacobians.json",
     "validation/conservative_formulation.json",
     "validation/conservative_initial_state.json",
     "validation/conservative_plastic_initial_state.json",

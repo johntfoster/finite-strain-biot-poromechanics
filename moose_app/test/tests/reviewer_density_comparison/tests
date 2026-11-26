@@ -1,0 +1,25 @@
+[Tests]
+  [independent_jacobian]
+    type = PetscJacobianTester
+    input = independent_rate_jacobian.i
+    cli_args = 'Executioner/num_steps=2 -snes_test_err 1e-9'
+    run_sim = true
+    ratio_tol = 1e-7
+    difference_tol = 1e-5
+    requirement = 'The archived independent density and chain-rule fluid residual shall retain the full outer AD Jacobian.'
+  []
+  [eliminated_jacobian]
+    type = PetscJacobianTester
+    input = eliminated_rate_jacobian.i
+    cli_args = 'Executioner/num_steps=2 -snes_test_err 1e-9'
+    run_sim = true
+    ratio_tol = 1e-7
+    difference_tol = 1e-5
+    requirement = 'Eliminating density at unchanged chain-rule fluid storage shall retain the full outer AD Jacobian.'
+  []
+  [conservative_smoke]
+    type = RunApp
+    input = eliminated_mass.i
+    requirement = 'The matched complete-mass comparison shall run with the same normalized fluid residual.'
+  []
+[]

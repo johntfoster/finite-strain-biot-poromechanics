@@ -1,6 +1,20 @@
 schema_version: 1
 scope: single-solid single-water finite-deformation Biot coefficient
 mappings:
+- id: controlled_density_storage_comparison
+  paper_equations:
+  - eq:reference-solid-mass-balance
+  - eq:conservative-solid-density
+  - eq:reference-fluid-mass-balance
+  moose_objects:
+  - ADReviewIndependentSolidMass
+  - ReviewSolidRate
+  - ReviewFluidBalance
+  configuration: comparison-only archived chain-rule rates versus pointwise solid elimination and complete fluid-mass difference
+  tests:
+  - independent_jacobian
+  - eliminated_jacobian
+  - conservative_smoke
 - id: optional_virgin_comparator
   paper_equations:
   - eq:verification-mineral-factors
@@ -327,6 +341,42 @@ mappings:
   - validation/scripts/check_conservative_initial_state.py
   - validation/scripts/check_conservative_plastic_initial_state.py
 supporting_mappings:
+- id: matched_frozen_state_pressure
+  paper_equations:
+  - eq:matched-state-mean-increment
+  - eq:matched-state-q-increment
+  - eq:matched-state-yield-increment
+  role: verification
+  sources:
+  - validation/scripts/check_matched_state_pressure.py
+  - validation/matched_state_pressure_verification.json
+  interpretation: Independent energy derivatives hold full deformation and plastic history fixed; pressure probes do not perform return mapping.
+- id: thermodynamic_energy_correspondence
+  paper_equations:
+  - eq:bridge-fluid-chemical-potential
+  - eq:bridge-fluid-mass-density
+  - eq:bridge-mass-legendre-transform
+  - eq:bridge-mineral-stationarity
+  - eq:bridge-natural-variable-work
+  - eq:bridge-pressure-potential-identity
+  - eq:bridge-total-helmholtz-energy
+  - eq:fixed-mineral-volume-pressure-variation
+  - eq:gajo-complete-solid-energy
+  - eq:gajo-complete-solid-energy-equality
+  - eq:gajo-double-prime-notation-map
+  - eq:gajo-elastic-energy-coordinate-map
+  - eq:gajo-present-solid-energy-reduction
+  - eq:gajo-reduced-solid-energy
+  - eq:gajo-total-piola-from-composed-energy
+  - eq:gajo-total-piola-from-drained-stress
+  - eq:isotropic-distention-first-definition
+  - eq:thermodynamic-pressure-mineral-mean-distinction
+  role: derivation
+  sources:
+  - paper/sections/fluid_mass_energy_appendix.tex
+  - paper/sections/gajo_equivalence_appendix.tex
+  - references/notes/thermodynamic-energy-correspondence-2026-11-25.md
+  interpretation: Energy normalization, natural variables and complete elastic energy correspondence clarify the existing constitutive law without changing production residuals.
 - id: pressure_legendre_and_drained_stress_reduction
   paper_equations:
   - eq:total-stress-pressure-potential

@@ -56,6 +56,59 @@ After yielding, the Biot coefficient remains above the virgin elastic value
 at equal total compression.  This agrees with \eqref{eq:poroplastic-biot-correction}:
 plastic dilation reduces the elastic mineral volume and increases \(B\).
 
+\subsection{Pressure response at a fixed plastic state}
+\label{sec:matched-state-pressure}
+
+A pressure sweep at fixed deformation and plastic history separates the
+instantaneous stress contribution from subsequent plastic evolution. We retain
+three states from the drained history: the undeformed virgin state, the loaded
+state at \(F_{yy}=0.8\), and the unloaded state at \(F_{yy}=0.9\).
+The latter two have the same stored plastic factor,
+\(\mbf F^p=\operatorname{diag}(1.0434480731,0.9434613462,1.0434480731)\),
+and accumulated multiplier \(0.0671537117\). The computations retain the full
+stored precision. At each state, we hold \(\mbf F\), \(\mbf F^p\), and
+hardening fixed and solve only mineral equilibrium at 51 pressures from zero
+to \(1\ \mathrm{GPa}\). All sampled states retain positive pore volume.
+
+The spherical pressure term in
+\eqref{eq:single-prime-drained-pressure-split} is unchanged by the transformation
+to Mandel stress. Consequently,
+\begin{align}
+ \frac{1}{3}\tr\left[\mbf M^{\prime}(p)-\mbf M^{\prime}(0)\right]
+ &=\frac{Kp\bar J(p)}{K_s},
+ \label{eq:matched-state-mean-increment}\\
+ q(p)-q(0)&=0,
+ \label{eq:matched-state-q-increment}\\
+ f(p)-f(0)&=\frac{MKp\bar J(p)}{K_s}.
+ \label{eq:matched-state-yield-increment}
+\end{align}
+Thus pressure raises the tensile-positive mean Mandel stress and the trial
+yield function at a fixed plastic state. The pressure response remains
+history dependent through the mineral volume. Independent centered differences
+of the reduced energy verify these identities and the stress to within
+\(4.2\times10^{-10}G\) over the sampled states and pressures; the prescribed
+acceptance tolerance is \(2\times10^{-7}G\).
+
+\Cref{fig:matched-state-pressure} also evaluates the modified transformation
+used in the evolving-path comparison below, but at exactly the same stored
+state as the consistent law. Replacing \(B\) by \(B_{\mathrm{el}}\) only in
+that transformation adds \((B-B_{\mathrm{el}})pJ\mbf I\) to the Mandel stress
+and \(M(B-B_{\mathrm{el}})pJ\) to the yield function. These dashed curves
+therefore isolate the artificial stress perturbation from changes in plastic
+history. A frozen trial state may have \(f>0\): the pressure sweep does not
+perform a plastic return and is not an admissible evolving plastic path.
+
+\begin{figure}[ht]
+ \centering
+ \figureinput{matched_state_pressure.pgf}
+ \caption{Pressure probes at fixed deformation, plastic factor, and hardening.
+ Left: tensile-positive mean Mandel stress increment relative to zero pressure.
+ Right: corresponding yield-function increment (solid) and the additional
+ yield shift from the modified stress transformation at the same state
+ (dashed). The virgin artificial shift is zero.}
+ \label{fig:matched-state-pressure}
+\end{figure}
+
 \subsection{Effect of pore pressure on plastic dilation}
 \label{sec:poroplastic-b-feedback}
 
