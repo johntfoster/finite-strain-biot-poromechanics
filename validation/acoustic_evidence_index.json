@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "scope": "Evidence selection and identity audit, not a new simulation or acoustic replay",
+  "current_aggregate": "validation/poroplastic_spatial_stability.json",
+  "current_aggregate_sha256": "4a8286f0af5fe62a127c5ee77606f6988ac8a304d7e71d531d5ace5592c25a7d",
+  "historical_records_preserved_unchanged": true,
+  "entries": [
+    {
+      "case": "baseline_perfect_plastic",
+      "historical_companion": ".agent-runtime/poroplastic-mandel/baseline_perfect_plastic_acoustic.json",
+      "historical_companion_sha256": "dbadec7300bd76c99f64c1d90c1896d496705a61b34168dcf78036b7a138e808",
+      "status": "superseded; not applicable to the current Exodus bytes",
+      "historical_exodus_sha256": "5d446f5262ea09e7e9a5f3433cd95d6170cc7b143e1cae88f3a3a9f888cdc3ce",
+      "historical_exodus_recovery": "original bytes not recovered",
+      "current_exodus": ".agent-runtime/poroplastic-mandel/baseline_perfect_plastic.e",
+      "current_exodus_sha256": "3f0a5e8af10d085b557b575c0662ccc1758e7e6550f8a45782fc226e38d29389",
+      "current_acoustic_aggregate": "validation/poroplastic_spatial_stability.json",
+      "current_acoustic_json_pointer": "/cases/baseline_perfect_plastic/acoustic",
+      "current_result_scope": "current curated acoustic record"
+    },
+    {
+      "case": "diagnostic_half_dt_mpi",
+      "historical_companion": ".agent-runtime/poroplastic-mandel/diagnostic_half_dt_mpi_acoustic.json",
+      "historical_companion_sha256": "cf66a96be5145980e06a86270a95f36e60e9e6e0be49f55d902690a943fd5d3e",
+      "status": "superseded; not applicable to the current Exodus bytes",
+      "historical_exodus_sha256": "6844690b10f1b1c5a86e7bba0c9ef376cdb1ba0014cf065716eeddaa2f17d914",
+      "historical_exodus_recovery": "original bytes not recovered",
+      "current_exodus": ".agent-runtime/poroplastic-mandel/diagnostic_half_dt_mpi.e",
+      "current_exodus_sha256": "3f249beffa52cbbf24e4ddf72a9ed7d6ac8d3d21dedeccb7a700ee2e6ada4ec7",
+      "current_acoustic_aggregate": "validation/poroplastic_spatial_stability.json",
+      "current_acoustic_json_pointer": "/cases/diagnostic_half_dt_mpi/acoustic",
+      "current_result_scope": "current curated acoustic record"
+    },
+    {
+      "case": "hardening_coarse",
+      "historical_companion": ".agent-runtime/poroplastic-mandel/hardening_coarse_acoustic.json",
+      "historical_companion_sha256": "eac849567e3fec746b55a017aaeaf5bc0858c4b6e9c4feecb6ac559427f696fe",
+      "status": "superseded; not applicable to the current Exodus bytes",
+      "historical_exodus_sha256": "bf7cf52e6b3eff75bbaf17533987512d51fbaeb62e6a3852d6dcb4e284d813e9",
+      "historical_exodus_recovery": "original bytes not recovered",
+      "current_exodus": ".agent-runtime/poroplastic-mandel/hardening_coarse.e",
+      "current_exodus_sha256": "c367ace683e976234210333e363c5777fc3d9d656040374e01fb41d78be1140e",
+      "current_acoustic_aggregate": "validation/poroplastic_spatial_stability.json",
+      "current_acoustic_json_pointer": "/cases/hardening_coarse/acoustic",
+      "current_result_scope": "current curated acoustic record"
+    },
+    {
+      "case": "hardening_fine",
+      "historical_companion": ".agent-runtime/poroplastic-mandel/hardening_fine_acoustic.json",
+      "historical_companion_sha256": "c13d73fbcb15b875d3a86a312188310eb5898f11419e0d4a4e7cf4d6ba1c1972",
+      "status": "superseded; not applicable to the current Exodus bytes",
+      "historical_exodus_sha256": "24556dcaef12cd55a12ea729068789d1fd8e6564f1ef8c28c02eecb8c16a3071",
+      "historical_exodus_recovery": "original bytes not recovered",
+      "current_exodus": ".agent-runtime/poroplastic-mandel/hardening_fine.e",
+      "current_exodus_sha256": "3066f1dd879cdc6bb410cac61c1920e9bd45ff8b14b77e59742cdad8e5d7d940",
+      "current_acoustic_aggregate": "validation/poroplastic_spatial_stability.json",
+      "current_acoustic_json_pointer": "/cases/hardening_fine/acoustic",
+      "current_result_scope": "current curated acoustic record"
+    },
+    {
+      "case": "hardening_half_dt",
+      "historical_companion": ".agent-runtime/poroplastic-mandel/hardening_half_dt_acoustic.json",
+      "historical_companion_sha256": "3cad13cad2ca169f92ec262772398234792cc2dea6b7e6f7fdc1e87d2ab3f77f",
+      "status": "superseded; not applicable to the current Exodus bytes",
+      "historical_exodus_sha256": "bae77392716d678f8bdff45e1e5aac58d04441096161f2021476d87ee1f94d73",
+      "historical_exodus_recovery": "original bytes not recovered",
+      "current_exodus": ".agent-runtime/poroplastic-mandel/hardening_half_dt.e",
+      "current_exodus_sha256": "55186f0868e2d680f8905d6ca0a870353ec29d01d864a1eaa8c57105514db757",
+      "current_acoustic_aggregate": "validation/poroplastic_spatial_stability.json",
+      "current_acoustic_json_pointer": "/cases/hardening_half_dt/acoustic",
+      "current_result_scope": "current curated acoustic record"
+    },
+    {
+      "case": "spatial_fine",
+      "historical_companion": ".agent-runtime/poroplastic-mandel/spatial_fine_acoustic.json",
+      "historical_companion_sha256": "34a6c6498b0d2a2de18be628dd41fd03f58ae4704b21e464c5bce2a8cdd60751",
+      "status": "superseded; not applicable to the current Exodus bytes",
+      "historical_exodus_sha256": "5d446f5262ea09e7e9a5f3433cd95d6170cc7b143e1cae88f3a3a9f888cdc3ce",
+      "historical_exodus_recovery": "original bytes not recovered",
+      "current_exodus": ".agent-runtime/poroplastic-mandel/spatial_fine.e",
+      "current_exodus_sha256": "7d49c674fe5431aacd34bf60f1e1f296c84000aa52c5c81bbdfd963a7ac7115a",
+      "current_acoustic_aggregate": null,
+      "current_acoustic_json_pointer": null,
+      "current_result_scope": "no current acoustic record in the curated aggregate; not used for current acoustic claims"
+    },
+    {
+      "case": "storage",
+      "historical_companion": ".agent-runtime/poroplastic-mandel/storage_acoustic.json",
+      "historical_companion_sha256": "2691faa094b4715f83950586caa991f323b4706518bbc884aae09947ed880735",
+      "status": "superseded; not applicable to the current Exodus bytes",
+      "historical_exodus_sha256": "a9d0aff1619ba56414b568e9b12e032a96204c75228984386bbab573abec3155",
+      "historical_exodus_recovery": "original bytes not recovered",
+      "current_exodus": ".agent-runtime/poroplastic-mandel/storage.e",
+      "current_exodus_sha256": "f27ce610227b821f4fcf860136b95f75de733e7b7b25980aefcb6ba5e2dc26b7",
+      "current_acoustic_aggregate": null,
+      "current_acoustic_json_pointer": null,
+      "current_result_scope": "no current acoustic record in the curated aggregate; not used for current acoustic claims"
+    }
+  ]
+}

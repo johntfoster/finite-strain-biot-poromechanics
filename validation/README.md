@@ -211,3 +211,6 @@ application, then passed `make test plastic figures paper provenance validate`.
 Its ordinary suite reported 21 passed, two heavy tests skipped, and zero failed;
 the skipped studies are covered by the full local runs above. This check used
 a newly installed Conda environment and the checked-in container configuration.
+
+For acoustic evidence, use [the explicit current/historical selection](acoustic_evidence_selection.md)
+and its hash-bound index; case-named raw companion reports may be superseded.

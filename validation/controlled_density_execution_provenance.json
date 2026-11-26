@@ -870,7 +870,7 @@
       "sha256": "b5746a94450184769b5c594597726d0c4701cca856e4eba9dd20f21043bd7046",
       "change": "After simulation completion, added explicit --time-steps selection for reproducing the reported complete two-level dataset; default attempted three-level set unchanged."
     },
-    "correction": "Use the preserved launched driver for main-coordinator provenance. Preserve original per-run records unchanged. Spatial coordinator used the final driver.",
+    "correction": "Use the preserved launched_driver for main-coordinator provenance. Preserve original per-run records unchanged. The spatial coordinator used spatial_and_fine_control_driver (SHA-256 e15287793976dc1bab747f5a33b59ad013a7edf7b45c6b65d162e161fa156593), captured after execution and matching the spatial run records. The separately named final_driver is the later, post-execution revision and was not the spatial execution driver.",
     "spatial_and_fine_control_driver": {
       "path": ".agent-runtime/jmps-revision-2026-11-25/wp3/driver-spatial-and-fine-controls.py",
       "sha256": "e15287793976dc1bab747f5a33b59ad013a7edf7b45c6b65d162e161fa156593",

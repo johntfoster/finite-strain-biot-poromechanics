@@ -13,15 +13,15 @@ current Biot coefficient from discretization error and constitutive instability.
 The Mandel problem considers a saturated plane-strain specimen compressed
 between impermeable, frictionless rigid platens.  Water drains through the
 lateral faces \citep{chengdetournay1988}.  Let \(X\) and \(Y\) denote the
-horizontal and vertical reference coordinates, and let \(L\) and \(H\) be the
+horizontal and vertical reference coordinates, and let \(L\) and \(H_0\) be the
 quarter-domain width and height, respectively.  Symmetry reduces the
 calculation to
 \begin{equation}
- \Omega_0=\left\{(X,Y):0\leq X\leq L,\ 0\leq Y\leq H\right\},
+ \Omega_0=\left\{(X,Y):0\leq X\leq L,\ 0\leq Y\leq H_0\right\},
  \qquad
  L=1\ \mathrm{m},
  \qquad
- H=0.1\ \mathrm{m}.
+ H_0=0.1\ \mathrm{m}.
  \label{eq:mandel-quarter-domain}
 \end{equation}
 The mechanical symmetry conditions and drained pressure condition are
@@ -144,7 +144,10 @@ and time-step comparisons measure numerical sensitivity.  Successive temporal
 refinements reduce the pressure difference, while the mesh comparison shows
 smaller spatial sensitivity on the tested grids.  These pairwise comparisons
 measure sensitivity over the reported transient rather than an asymptotic
-convergence order.
+convergence order.  Over the sampled history, the maximum pressure error
+at the three verification positions is \(3.71\%\) of the analytical
+pressure scale.  The maximum relative side-displacement and recovered-load
+errors are \(0.646\%\) and \(0.237\%\), respectively.
 
 \FloatBarrier
 
@@ -153,7 +156,7 @@ convergence order.
 
 A second calculation uses the same domain, phase balances, and elastic
 constitutive model at a larger imposed deformation.  The platen displacement
-increases linearly to \(-0.1H\) over \(0.2\ \mathrm{s}\) and is then held. The elastic calculation uses a \(40\times4\) mesh
+increases linearly to \(-0.1H_0\) over \(0.2\ \mathrm{s}\) and is then held. The elastic calculation uses a \(40\times4\) mesh
 and \(\Delta t=0.002\ \mathrm{s}\).
 The pressure, lateral displacement, nominal stress, and Biot coefficient are
 predictions of this displacement-controlled calculation.
@@ -164,7 +167,8 @@ is the reversible derivative \(B\), not the finite multiplier \(\alpha\).
 This elastic calculation therefore exercises the pressure coupling before
 plastic history is introduced.  The reported profiles characterize the
 combined effects of constitutive pressure coupling, finite kinematics, and
-fluid transport.
+fluid transport.  \Cref{fig:mandel-finite-deformation} shows the imposed
+compression, lateral expansion, and coefficient response.
 
 \begin{figure}[ht]
  \centering
@@ -290,7 +294,8 @@ completed. The failed attempts are retained in the numerical record and do not
 enter the comparisons. The completed two time levels establish sensitivity
 of the observed differences; they do not establish an asymptotic convergence
 rate. This finite-compression calculation is separate from the analytical
-small-load Mandel verification.
+small-load Mandel verification.  \Cref{fig:controlled-density-comparison}
+summarizes the pressure and mass-balance differences.
 
 \begin{figure}[ht]
  \centering

@@ -14,6 +14,9 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "validation/provenance.yml"
 
 FILES = [
+    "validation/acoustic_evidence_index.json",
+    "validation/acoustic_evidence_selection.md",
+    "validation/scripts/index_acoustic_evidence.py",
     "scripts/plot_matched_state_pressure.py",
     "scripts/plot_controlled_density_comparison.py",
     "validation/matched_state_pressure.csv",
