@@ -68,3 +68,15 @@ Eight exact checks covering these identities, energy stationarity, fluid
 chemical potential, fluid-volume pressure work, the rate coefficient, and
 first Piola stress mapping passed during the source audit and were rerun
 for the manuscript change. No production solver or numerical data changed.
+
+## Numerical-literature metadata added during revision integration
+
+The bibliography now includes Gajo and Denzer (2011), *Finite element
+modelling of saturated porous media at finite strains under dynamic conditions
+with compressible constituents*, IJNME 85(13), 1705–1736, DOI
+10.1002/nme.3051. The introduction cites only this documented scope. Publisher
+and university metadata establish the bibliographic identity; the original PDF
+remains unavailable. No exact equation (29) attribution is added on this basis.
+The original-PDF gate must be closed before claiming that specific notation
+comparison verified. The exact energy/stress algebra remains attributed to
+the separately inspected Gajo (2010) source.

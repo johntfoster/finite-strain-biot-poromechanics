@@ -14,22 +14,22 @@ response at fixed pore pressure.
 Let the solid motion map a reference position \(\mbf X\) to
 \(\mbf x=\bs\chi(\mbf X,t)\).  Its deformation gradient and solid-reference
 Jacobian are
-\begin{equation*}
+\begin{equation}
  \mbf F=\pder{\bs\chi}{\mbf X} = \nabla_{\mbf X} \mbf{u}_s + \mbf{I},
  \qquad J=\det\mbf F>0,
- % equation-id: eq:skeleton-kinematics
-\end{equation*}
+ \label{eq:skeleton-kinematics}
+\end{equation}
 where $\mbf{u}_s$ is the solid displacement field.  The determinant measures
 the current volume of a material region relative to its reference volume.
 Following Drumheller \citep[Sec.~3]{drumheller2000}, we separate the true
 motion of the solid material from the distention gradient,
-\begin{equation*}
+\begin{equation}
  \mbf F=\mbf A\bar{\mbf F},
  \qquad \bar J=\det\bar{\mbf F},
  \qquad a=\det\mbf A,
  \qquad J=a\bar J.
- % equation-id: eq:inelastic-multiplicative-split
-\end{equation*}
+ \label{eq:inelastic-multiplicative-split}
+\end{equation}
 Here \(\bar{\mbf F}\) is the true-deformation gradient of the solid
 material, \(\bar J\) is its Jacobian, \(\mbf A\) is the distention
 gradient, and \(a\) is the distention.  We choose a reference state with
@@ -50,20 +50,20 @@ Let \(\bar\rho_s\) be the solid intrinsic density, the mass of solid per
 unit volume of mineral, and let \(\phi_s\) be its volume fraction.  The
 solid partial density measures the same mass per unit current mixture
 volume, including the pore space, and is given by
-\begin{equation*}
+\begin{equation}
  \rho_s=\phi_s\bar\rho_s.
- % equation-id: eq:solid-volume-fraction-relation
-\end{equation*}
+ \label{eq:solid-volume-fraction-relation}
+\end{equation}
 For a solid moving with velocity \(\mbf v_s\), mass conservation
 in spatial and solid-reference forms is
-\begin{align*}
+\begin{align}
  \left.\pder{\rho_s}{t}\right|_{\mbf x}
  +\nabla_{\mbf x}\mathbin{\cdot}(\rho_s\mbf v_s)&=0,
- % equation-id: eq:spatial-solid-mass-balance
+ \label{eq:spatial-solid-mass-balance}
 \\
  \left.\pder{(J\rho_s)}{t}\right|_{\mbf X}&=0.
- % equation-id: eq:reference-solid-mass-balance
-\end{align*}
+ \label{eq:reference-solid-mass-balance}
+\end{align}
 For the uniform reference state used here,
 \(J\rho_s=\rho_{s0}=\phi_{s0}\bar\rho_{s0}\).  The true motion preserves
 mineral mass, giving
@@ -172,13 +172,13 @@ on deformation only through the total volume ratio when pressure and
 internal variables are held fixed.  Thus the dependence of \(\bar J\) on
 deformation is through \(J\).  Differentiating
 \eqref{eq:pressure-legendre-potential} with respect to $\mbf{F}$ gives
-\begin{equation*}
+\begin{equation}
  \mbf P^{\prime}
  =\mbf P^{\prime\prime}
  +\phi_{s0}p\left.\pder{\bar J}{J}\right|_p
  J\mbf F^{-T}.
- % equation-id: eq:single-prime-first-piola-mineral-transform
-\end{equation*}
+ \label{eq:single-prime-first-piola-mineral-transform}
+\end{equation}
 The corresponding Biot coefficient is
 \begin{equation}
  B=1-\phi_{s0}\left.\pder{\bar J}{J}\right|_p.
@@ -230,26 +230,26 @@ in hydrostatic unjacketed loading with vanishing effective stress.
 Subtracting the pore-pressure work from \(W^{\prime}\) gives a
 potential for total stress, while differentiating \(W^{\prime}\) with
 respect to pressure gives mineral volume, so
-\begin{align*}
+\begin{align}
  \mbf P
  &=\left.\pder{\left(W^{\prime}-pJ\right)}{\mbf F}\right|_p,
- % equation-id: eq:total-stress-pressure-potential
+ \label{eq:total-stress-pressure-potential}
 \\
  \left.\pder{W^{\prime}}{p}\right|_{\mbf F}
  &=\phi_{s0}\bar J.
- % equation-id: eq:legendre-pressure-volume-conjugate
-\end{align*}
+ \label{eq:legendre-pressure-volume-conjugate}
+\end{align}
 The second identity follows from local pressure equilibrium: the terms
 containing \(\partial\bar J/\partial p\) cancel.  On a smooth branch,
 interchanging pressure and deformation derivatives consequently gives
-\begin{align*}
+\begin{align}
  \left.\pder{\mbf P}{p}\right|_{\mbf F}
  &=\left.\pder{\left(\phi_{s0}\bar J-J\right)}{\mbf F}\right|_p,
- % equation-id: eq:legendre-mixed-pressure-deformation-derivative
+ \label{eq:legendre-mixed-pressure-deformation-derivative}
 \\
  &=-BJ\mbf F^{-T}.
- % equation-id: eq:legendre-biot-pressure-tangent
-\end{align*}
+ \label{eq:legendre-biot-pressure-tangent}
+\end{align}
 All internal variables, including the plastic deformation \(\mbf F^p\),
 remain fixed.  Pushing this derivative forward at
 fixed deformation establishes
@@ -296,24 +296,24 @@ this is the spherical-distention assumption.  Plastic deformation of the
 mineral changes its shape while preserving its volume, so its true-plastic
 flow is volume preserving, or isochoric.  The elastic and plastic factors
 satisfy
-\begin{equation*}
+\begin{equation}
  \bar{\mbf F}=\bar{\mbf F}^e\bar{\mbf F}^p,
  \qquad \mbf A=\mbf A^e\mbf A^p,
  \qquad \det\bar{\mbf F}^p=1,
  \qquad
  \mbf A^e=(a^e)^{1/3}\mbf I,
  \qquad \mbf A^p=(a^p)^{1/3}\mbf I.
- % equation-id: eq:inelastic-kinematic-splits
-\end{equation*}
+ \label{eq:inelastic-kinematic-splits}
+\end{equation}
 Because the plastic distention factor is spherical, the factors combine to
 give
-\begin{equation*}
+\begin{equation}
  \mbf F=\mbf F^e\mbf F^p,
  \qquad \mbf F^e=(a^e)^{1/3}\bar{\mbf F}^e,
  \qquad \mbf F^p=(a^p)^{1/3}\bar{\mbf F}^p,
  \qquad \det\mbf F^p=a^p.
- % equation-id: eq:aggregate-plastic-split
-\end{equation*}
+ \label{eq:aggregate-plastic-split}
+\end{equation}
 Consequently, \(J^e=\det\mbf F^e=J/a^p\).  Mass conservation of the solid
 material and the volume-preserving true-plastic flow give
 \(\det\bar{\mbf F}^e=\bar J=\bar\rho_{s0}/\bar\rho_s\), so that
@@ -347,8 +347,7 @@ part is the virtual strain, and its skew part is the virtual rotation.  The
 Jacobian variation gives
 \begin{align}
  \delta\ln J^e&=\frac{\delta J^e}{J^e},
- \notag
- % equation-id: eq:elastic-logarithmic-volume-variation
+ \label{eq:elastic-logarithmic-volume-variation}
 \\
  &=\tr\left[\delta\mbf F^e(\mbf F^e)^{-1}\right].
  \label{eq:elastic-volume-variation-trace}
@@ -363,11 +362,11 @@ deformation tensor is therefore spherical.  Since \(\tr\mbf I=3\),
 \end{equation}
 The factor \(1/3\) distributes the fractional volume change equally among
 the three directions.  With \(J=a^pJ^e\) and fixed plastic deformation,
-\begin{equation*}
+\begin{equation}
  \delta\ln J^e=\delta\ln J,
  \qquad \delta a^p=0.
- % equation-id: eq:fixed-plastic-log-volume-variation
-\end{equation*}
+ \label{eq:fixed-plastic-log-volume-variation}
+\end{equation}
 Multiplying \eqref{eq:elastic-spherical-deformation-variation} on the
 right by \(\mbf F^e\) gives
 \begin{equation}
@@ -378,8 +377,7 @@ Then taking the variation of \(\mbf F=\mbf F^e\mbf F^p\) at fixed
 \(\mbf F^p\) gives
 \begin{align}
  \delta\mbf F&=\delta\mbf F^e\mbf F^p,
- \notag
- % equation-id: eq:fixed-plastic-deformation-variation
+ \label{eq:fixed-plastic-deformation-variation}
 \\
  &=\frac13\mbf F\,\delta\ln J^e.
  \label{eq:total-volumetric-deformation-variation}
@@ -392,8 +390,7 @@ preserves the normalized elastic shape \((J^e)^{-1/3}\mbf F^e\), since
  -\frac13\mbf F^e\,\delta\ln J^e\right),
  \label{eq:elastic-shape-variation-expansion}\\
  &=\mbf0.
- \notag
- % equation-id: eq:elastic-shape-variation-zero
+ \label{eq:elastic-shape-variation-zero}
 \end{align}
 Thus, the elastic volume can vary, \(\delta J^e\ne0\), while the normalized
 elastic shape remains fixed.
@@ -411,18 +408,15 @@ energy variation is
 \begin{align}
  \delta W^{\prime\prime}
  &=\mbf P^{\prime\prime}:\delta\mbf F,
- \notag
- % equation-id: eq:drained-energy-first-piola-work
+ \label{eq:drained-energy-first-piola-work}
 \\
  &=\frac13\left(\mbf P^{\prime\prime}:\mbf F\right)
  \delta\ln J^e,
- \notag
- % equation-id: eq:drained-energy-contraction-work
+ \label{eq:drained-energy-contraction-work}
 \\
  &=\frac13\tr\left(\mbf P^{\prime\prime}\mbf F^T\right)
  \delta\ln J^e,
- \notag
- % equation-id: eq:drained-energy-volumetric-work
+ \label{eq:drained-energy-volumetric-work}
 \\
  &=\frac J3\tr\bs\sigma^{\prime\prime}\,\delta\ln J^e.
  \label{eq:drained-energy-cauchy-work}
@@ -433,11 +427,11 @@ equals \(\tr(\mbf P^{\prime\prime}\mbf F^T)\).  Equation
 \eqref{eq:drained-energy-cauchy-work} uses the Cauchy-stress transformation
 \(\bs\sigma^{\prime\prime}=J^{-1}\mbf P^{\prime\prime}\mbf F^T\).
 Rearranging this transformation defines the double-prime Kirchhoff stress as
-\begin{equation*}
+\begin{equation}
  \bs\tau^{\prime\prime}\equiv\mbf P^{\prime\prime}\mbf F^T
  =J\bs\sigma^{\prime\prime}.
- % equation-id: eq:drained-kirchhoff-volume-convention
-\end{equation*}
+ \label{eq:drained-kirchhoff-volume-convention}
+\end{equation}
 The factor \(J\) converts work per unit current mixture volume to work per
 unit original reference volume.  The elastic ratio \(J^e\) measures the
 recoverable volume change in the energy.
@@ -450,8 +444,7 @@ constant under this volumetric variation, so direct variation gives
 \begin{align}
  \delta W^{\prime\prime}
  &=\delta\left[\frac K2(\ln J^e)^2\right],
- \notag
- % equation-id: eq:drained-logarithmic-energy-variation
+ \label{eq:drained-logarithmic-energy-variation}
 \\
  &=K\ln J^e\,\delta\ln J^e.
  \label{eq:drained-logarithmic-energy-variation-result}
@@ -514,8 +507,7 @@ Equating reversible work and stored-energy change gives
  \label{eq:mineral-volumetric-stress-work}\\
  &=\bar J\bar{\bs\sigma}_s:
  \left(\frac13\mbf I\frac{\delta\bar J}{\bar J}\right),
- \notag
- % equation-id: eq:mineral-volumetric-work-substitution
+ \label{eq:mineral-volumetric-work-substitution}
 \\
  &=\frac13\tr\bar{\bs\sigma}_s\,\delta\bar J.
  \label{eq:mineral-volumetric-work-trace}
@@ -524,8 +516,7 @@ Direct variation of \eqref{eq:mineral-volumetric-reference-energy} gives
 \begin{align}
  \delta\bar W_s
  &=\frac{K_s}{2}\,2\ln\bar J\frac{\delta\bar J}{\bar J},
- \notag
- % equation-id: eq:mineral-logarithmic-energy-variation
+ \label{eq:mineral-logarithmic-energy-variation}
 \\
  &=\frac{K_s\ln\bar J}{\bar J}\,\delta\bar J.
  \label{eq:logarithmic-mineral-energy-derivative}
@@ -561,8 +552,7 @@ Substituting \eqref{eq:constitutive-phase-stress-sum} into
 \begin{align}
  \bs\sigma^{\prime}
  &=\phi_s\bar{\bs\sigma}_s-(1-\phi_s)p\mbf I+p\mbf I,
- \notag
- % equation-id: eq:constitutive-single-prime-phase-substitution
+ \label{eq:constitutive-single-prime-phase-substitution}
 \\
  &=\phi_s\left(\bar{\bs\sigma}_s+p\mbf I\right).
  \label{eq:constitutive-single-prime-phase-stress}
@@ -580,17 +570,14 @@ conservation \eqref{eq:distension}, \(J\phi_s=\phi_{s0}\bar J\), gives
 \begin{align}
  \frac13\tr\bs\tau^{\prime}
  &=J\phi_s\left(\frac13\tr\bar{\bs\sigma}_s+p\right),
- \notag
- % equation-id: eq:constitutive-kirchhoff-intrinsic-stress-trace
+ \label{eq:constitutive-kirchhoff-intrinsic-stress-trace}
 \\
  &=J\phi_s\left(p+\frac{K_s\ln\bar J}{\bar J}\right),
- \notag
- % equation-id: eq:constitutive-kirchhoff-mineral-substitution
+ \label{eq:constitutive-kirchhoff-mineral-substitution}
 \\
  &=\phi_{s0}\bar J
  \left(p+\frac{K_s\ln\bar J}{\bar J}\right),
- \notag
- % equation-id: eq:constitutive-kirchhoff-solid-mass-substitution
+ \label{eq:constitutive-kirchhoff-solid-mass-substitution}
 \\
  &=\phi_{s0}\left(p\bar J+K_s\ln\bar J\right).
  \label{eq:constitutive-single-prime-mineral-trace}
@@ -607,8 +594,7 @@ argument from the unreduced constitutive energy.  Its variation is
  \delta W_s
  &=\frac13\tr\bs\tau^{\prime}\,\delta\ln J^e
  -\phi_{s0}p\,\delta\bar J,
- \notag
- % equation-id: eq:coupled-volume-energy-work
+ \label{eq:coupled-volume-energy-work}
 \\
  &=\frac13\tr\bs\tau^{\prime}\,\delta\ln a^e
  +\phi_{s0}\frac13\tr\bar{\bs\sigma}_s\,\delta\bar J.
@@ -720,12 +706,12 @@ mass conservation \eqref{eq:distension} gives
 \(\bar\rho_s=\bar\rho_{s0}/\bar J\) and
 \(\phi_s=\phi_{s0}\bar J/J\).  Written as local pressure equilibrium,
 \eqref{eq:verification-mineral-factors} becomes
-\begin{equation*}
+\begin{equation}
  \bar p_s(\bar\rho_s,J^e)
  =\frac{(K/\phi_{s0})\ln J^e-K_s\ln\bar J}
  {\left(1-K/(\phi_{s0}K_s)\right)\bar J}=p.
- % equation-id: eq:elastic-mineral-pressure
-\end{equation*}
+ \label{eq:elastic-mineral-pressure}
+\end{equation}
 For \(p\geq0\), the residual in
 \eqref{eq:verification-mineral-factors} is strictly increasing from
 negative to positive infinity as \(\bar J\) increases, so its positive
@@ -765,8 +751,7 @@ Differentiating \eqref{eq:verification-mineral-factors} therefore gives
  +\left(1-\frac{K}{\phi_{s0}K_s}\right)p\right]
  \left.\pder{\bar J}{J}\right|_{p,\mbf F^p}
  &=\frac{K}{\phi_{s0}J},
- \notag
- % equation-id: eq:solid-pressure-implicit-tangent
+ \label{eq:solid-pressure-implicit-tangent}
 \\
  \left.\pder{\bar J}{J}\right|_{p,\mbf F^p}
  &=\frac{K\bar J}
@@ -827,32 +812,32 @@ shape and is unchanged by a purely volumetric elastic deformation.  Adding
 it to the volumetric energy
 \eqref{eq:distention-mineral-volumetric-energy} gives the
 complete solid stored energy per unit original mixture reference volume,
-\begin{align*}
+\begin{align}
  W_s(\mbf F^e,\bar J)
  &=\frac{G}{2}\left[(J^e)^{-2/3}
- \tr\left(\mbf F^e(\mbf F^e)^T\right)-3\right] \\
+ \tr\left(\mbf F^e(\mbf F^e)^T\right)-3\right] \notag\\
  &\quad+\frac{K}{2\left(1-K/(\phi_{s0}K_s)\right)}
  \left[\ln\left(\frac{J^e}{\bar J}\right)\right]^2
  +\frac{\phi_{s0}K_s}{2}(\ln\bar J)^2.
- % equation-id: eq:coupled-skeleton-mineral-energy
-\end{align*}
+ \label{eq:coupled-skeleton-mineral-energy}
+\end{align}
 The first term governs elastic changes in shape, while the remaining terms are
 the distention and mineral energies derived above.  Differentiation at fixed
 \(\bar J\) gives the single-prime Kirchhoff stress.  Using the mineral equation of state
 \eqref{eq:verification-mineral-factors} in the second line gives
-\begin{align*}
+\begin{align}
  \bs\tau^{\prime}
  &=G(J^e)^{-2/3}
  \operatorname{dev}\left(\mbf F^e(\mbf F^e)^T\right)
  +\frac{K}{1-K/(\phi_{s0}K_s)}
  \ln\left(\frac{J^e}{\bar J}\right)\mbf I,
- % equation-id: eq:single-prime-stress-from-energy
+ \label{eq:single-prime-stress-from-energy}
 \\
  &=G(J^e)^{-2/3}
  \operatorname{dev}\left(\mbf F^e(\mbf F^e)^T\right)
  +K\left(\ln J^e+\frac{p\bar J}{K_s}\right)\mbf I.
- % equation-id: eq:matched-logarithmic-single-prime-stress
-\end{align*}
+ \label{eq:matched-logarithmic-single-prime-stress}
+\end{align}
 Using the relation between the stresses defined at fixed mineral density
 and fixed pore pressure in
 \eqref{eq:single-double-prime-stress-relation} and
@@ -880,16 +865,16 @@ the momentum balance and constitutive computations is
 To separate the calibrated skeleton response from the pressure contribution,
 define the drained double-prime stress at zero pressure and the same total
 and plastic deformation by
-\begin{align*}
+\begin{align}
  \bs\sigma^{\prime\prime}_d(\mbf F,\mbf F^p)
  &\equiv\left.\bs\sigma^{\prime\prime}(\mbf F,p,\mbf F^p)\right|_{p=0},
- % equation-id: eq:drained-double-prime-stress-definition
+ \label{eq:drained-double-prime-stress-definition}
 \\
  &=\frac{G}{J}(J^e)^{-2/3}
  \operatorname{dev}\left(\mbf F^e(\mbf F^e)^T\right)
  +\frac{K}{J}\ln J^e\,\mbf I.
- % equation-id: eq:drained-double-prime-stress-law
-\end{align*}
+ \label{eq:drained-double-prime-stress-law}
+\end{align}
 The subscript \(d\) denotes this zero-pressure reference response.
 Plastic history is retained, and the mineral state at zero pressure is
 obtained from the same equation of state.  An experimental drained path
@@ -898,10 +883,10 @@ more generally holds pressure constant, possibly at a nonzero value.
 We now compare the current stress with the stress at zero pressure while
 holding total and plastic deformation fixed.  The multiplier of pore
 pressure in this finite stress difference is
-\begin{equation*}
+\begin{equation}
  \alpha\equiv 1-\frac{\bar{J} K}{JK_s}.
- % equation-id: eq:finite-drained-pressure-multiplier
-\end{equation*}
+ \label{eq:finite-drained-pressure-multiplier}
+\end{equation}
 The multiplier \(\alpha\) is evaluated at the current pressure, rather than
 at zero pressure.  Both \(\alpha\) and \(B\) reduce to \(B_0=1-K/K_s\) in the
 linearized undeformed, zero-pressure limit.
@@ -912,8 +897,7 @@ stress relations
 \begin{gather}
  \bs\sigma^{\prime\prime}
  =\bs\sigma^{\prime\prime}_d+(B-\alpha)p\mbf I,
- \notag
- % equation-id: eq:double-prime-drained-pressure-split
+ \label{eq:double-prime-drained-pressure-split}
 \\
  \boxed{\bs\sigma=\bs\sigma^{\prime\prime}_d-\alpha p\mbf I},
  \label{eq:total-stress-drained-pressure-split}\\
@@ -932,10 +916,10 @@ At fixed deformation and plastic state, \(\alpha\) varies with pressure
 through \(\bar J\).  Differentiating
 \eqref{eq:total-stress-drained-pressure-split} and applying
 \eqref{eq:total-stress-pressure-tangent} gives
-\begin{equation*}
+\begin{equation}
  B=\alpha+p\left.\pder{\alpha}{p}\right|_{\mbf F,\mbf F^p}.
- % equation-id: eq:biot-tangent-finite-pressure-multiplier
-\end{equation*}
+ \label{eq:biot-tangent-finite-pressure-multiplier}
+\end{equation}
 Thus \(\alpha\) measures a finite stress difference from zero pressure,
 whereas \(B\) measures the local reversible slope.  They coincide at zero
 pressure and generally differ at nonzero pressure.  On a smooth branch
@@ -981,8 +965,7 @@ relation.  First, pushing forward
 \begin{align}
  \bs\sigma^{\prime\prime}
  &=J^{-1}\mbf P^{\prime\prime}\mbf F^T,
- \notag
- % equation-id: eq:double-prime-cauchy-push-forward
+ \label{eq:double-prime-cauchy-push-forward}
 \\
  &=\frac{G}{J}(J^e)^{-2/3}
  \operatorname{dev}\left(\mbf F^e(\mbf F^e)^T\right) \notag\\
@@ -993,37 +976,37 @@ relation.  First, pushing forward
 Linearize about the undeformed, zero-pressure state with
 \(\mbf F^p=\mbf I\), so \(\mbf F^e=\mbf F\), and define the infinitesimal
 strain by
-\begin{equation*}
+\begin{equation}
  \bs\varepsilon=\frac12\left[
  \nabla_{\mbf X}\mbf u_s+(\nabla_{\mbf X}\mbf u_s)^T\right].
- % equation-id: eq:biot-limit-infinitesimal-strain
-\end{equation*}
+ \label{eq:biot-limit-infinitesimal-strain}
+\end{equation}
 To first order in displacement gradient and pressure,
-\begin{align*}
+\begin{align}
  \ln J^e&\simeq\tr\bs\varepsilon,
- % equation-id: eq:biot-limit-logarithmic-volume
+ \label{eq:biot-limit-logarithmic-volume}
 \\
  \operatorname{dev}\left(\mbf F^e(\mbf F^e)^T\right)
  &\simeq2\operatorname{dev}\bs\varepsilon.
- % equation-id: eq:biot-limit-isochoric-strain
-\end{align*}
+ \label{eq:biot-limit-isochoric-strain}
+\end{align}
 The coefficient multiplying \(p\) in
 \eqref{eq:matched-logarithmic-double-prime-cauchy-stress} is zero at
 \(J=\bar J=1\), since \(1-B_0=K/K_s\).  Its variation multiplied by
 \(p\) is second order.  Likewise, variations of the prefactors multiplying
 strain contribute only at second order.  The linearized effective and total
 stresses are therefore
-\begin{align*}
+\begin{align}
  \bs\sigma^{\prime\prime}
  &\simeq2G\operatorname{dev}\bs\varepsilon
  +K\tr\bs\varepsilon\,\mbf I,
- % equation-id: eq:biot-limit-effective-stress
+ \label{eq:biot-limit-effective-stress}
 \\
  \bs\sigma
  &\simeq2G\operatorname{dev}\bs\varepsilon
  +K\tr\bs\varepsilon\,\mbf I-B_0p\mbf I.
- % equation-id: eq:biot-limit-total-stress
-\end{align*}
+ \label{eq:biot-limit-total-stress}
+\end{align}
 Thus, with tensile stress positive, adding \(B_0p\mbf I\) to the total
 stress recovers the drained elastic stress in the linearized theory.
 
@@ -1058,21 +1041,18 @@ the deviatoric stress, giving
 \begin{align}
  \bs\tau^{\prime}
  &=\mbf P^{\prime}\mbf F^T,
- \notag
- % equation-id: eq:kirchhoff-stress-definition
+ \label{eq:kirchhoff-stress-definition}
 \\
  \bs\tau^{\prime}&=\mbf P^{\prime\prime}\mbf F^T+(1-B)pJ\mbf I,
  \label{eq:single-prime-kirchhoff-stress}\\
  \mbf M^{\prime}&=(\mbf F^e)^T
  \bs\tau^{\prime}(\mbf F^e)^{-T},
- \notag
- % equation-id: eq:complete-mandel-driving-stress
+ \label{eq:complete-mandel-driving-stress}
 \\
  \mbf S&=\operatorname{dev}\mbf M^{\prime}
  =(\mbf F^e)^T
  \operatorname{dev}\bs\tau^{\prime}(\mbf F^e)^{-T}.
- \notag
- % equation-id: eq:mandel-driving-stress
+ \label{eq:mandel-driving-stress}
 \end{align}
 At fixed total deformation, differentiating
 \(\mbf F=\mbf F^e\mbf F^p\) gives
@@ -1104,27 +1084,25 @@ are also obtained directly in the single-phase specialization
 \citep[Sec.~3, eq.~(8)]{foster2026nonassociated}.  For the isotropic energy,
 \(\mbf M^{\prime}\) and \(\mbf S\) are symmetric.  Define the
 compression-positive mean and equivalent shear stresses by
-\begin{equation*}
+\begin{equation}
  p^{\prime}=-\frac{1}{3}\tr\bs\tau^{\prime},
  \qquad q=\sqrt{\frac{3}{2}\mbf S:\mbf S}.
- % equation-id: eq:finite-plastic-stress-invariants
-\end{equation*}
+ \label{eq:finite-plastic-stress-invariants}
+\end{equation}
 The prime distinguishes the mean stress used in the plastic law from pore
 pressure \(p\).  We choose a Drucker--Prager yield surface, for which the
 shear stress required to initiate plastic flow increases with compressive
 mean stress.  The yield condition, flow rule, and complementarity conditions are
 \begin{align}
  f&=q-Mp^{\prime}-c\leq0,
- \notag
- % equation-id: eq:dp-yield-observable
+ \label{eq:dp-yield-observable}
 \\
  \dot{\mbf F}^p(\mbf F^p)^{-1}
  &=\dot\gamma\left(\frac{3\mbf S}{2q}+\frac{\beta}{3}\mbf I\right),
  \label{eq:dp-flow}\\
  \dot\gamma&\geq0,
  \qquad \dot\gamma f=0.
- \notag
- % equation-id: eq:plastic-complementarity
+ \label{eq:plastic-complementarity}
 \end{align}
 Here \(M\) is the friction slope, \(c\) is cohesion, and \(\beta\) is the
 dilation slope, with \(0\leq\beta\leq M\) and \(c\geq0\).  The dilation
@@ -1140,32 +1118,33 @@ flow, we introduce isotropic hardening.  Let
  \label{eq:plastic-isotropic-hardening}\\
  \gamma(t)&=\int_0^t\dot\gamma(s)\dd s,
  \qquad \gamma(0)=0.
- \notag
- % equation-id: eq:plastic-accumulated-multiplier
+ \label{eq:plastic-accumulated-multiplier}
 \end{align}
 Here \(H\) has units of stress.  This dissipative hardening law increases
 the yield strength with plastic history while retaining the nonassociated
 flow direction and the stated stored energy.  The choice \(H=0\) recovers
 perfect plasticity.  Taking the trace of the flow rule \eqref{eq:dp-flow} gives
-\begin{equation*}
+\begin{equation}
  \frac{\dot a^p}{a^p}=\beta\dot\gamma.
- % equation-id: eq:reconstruct-pore-allocation
-\end{equation*}
+ \label{eq:reconstruct-pore-allocation}
+\end{equation}
 The remaining plastic factor changes mineral shape without changing its
 volume.  Because
 \(\mbf M^{\prime}=\mbf S-p^{\prime}\mbf I\), the plastic dissipation per unit
 reference volume is
-\begin{align*}
+\begin{align}
  \mc D^p
- &=\mbf M^{\prime}:\left[\dot{\mbf F}^p(\mbf F^p)^{-1}\right], \\
+ &=\mbf M^{\prime}:\left[\dot{\mbf F}^p(\mbf F^p)^{-1}\right],
+ \label{eq:plastic-power-conjugacy}\\
  &=\dot\gamma\left(
- \frac{3}{2q}\mbf S:\mbf S-\beta p^{\prime}\right), \\
+ \frac{3}{2q}\mbf S:\mbf S-\beta p^{\prime}\right),
+ \label{eq:plastic-power-flow-substitution}\\
  &=\dot\gamma(q-\beta p^{\prime}),
- % equation-id: eq:plastic-power
+ \label{eq:plastic-power}
 \\
  \mc D^p&=\dot\gamma\left[c+(M-\beta)p^{\prime}\right]\geq0.
- % equation-id: eq:plastic-dissipation-on-yield
-\end{align*}
+ \label{eq:plastic-dissipation-on-yield}
+\end{align}
 The first result uses \(\mbf S:\mbf S=2q^2/3\).  On the yield surface, the
 inequality follows from the yield condition and the stated parameter
 restrictions, with \(c\) evaluated at the current accumulated multiplier.
@@ -1192,10 +1171,10 @@ its end, respectively.  Introduce the symmetric logarithmic plastic increment
 This exponential update evaluates the flow direction at the end of the
 increment, after the stress has been brought back to the yield surface.
 The accumulated multiplier is updated by
-\begin{equation*}
+\begin{equation}
  \gamma_{n+1}=\gamma_n+\Delta\gamma.
- % equation-id: eq:discrete-plastic-hardening
-\end{equation*}
+ \label{eq:discrete-plastic-hardening}
+\end{equation}
 Substitution into \eqref{eq:plastic-isotropic-hardening} updates cohesion
 within the same solve that enforces the yield condition.  The accumulated
 multiplier follows from its increment, so hardening requires no additional

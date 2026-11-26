@@ -552,6 +552,8 @@ supporting_mappings:
   - eq:plastic-isotropic-hardening
   - eq:plastic-accumulated-multiplier
   - eq:reconstruct-pore-allocation
+  - eq:plastic-power-conjugacy
+  - eq:plastic-power-flow-substitution
   - eq:plastic-power
   - eq:plastic-dissipation-on-yield
   role: implemented

@@ -38,10 +38,12 @@ material-point calculations show that unloading follows a different path
 from the virgin response at the same total deformation.  At nonzero
 pressure, the reduced single-prime stress combines the drained response
 with the mineral-compression contribution.  The same result follows from
-the double-prime stress and its Biot transformation.  Using
-the current Biot coefficient produces less dilation than substituting the virgin
-coefficient only in that transformation for the selected loading paths.
-This comparison measures sensitivity to the modified transformation.
+the double-prime stress and its Biot transformation.  At common deformation and plastic history, pressure raises the tensile-positive
+mean Mandel stress by \(Kp\bar J/K_s\) and changes the trial yield function
+by \(MKp\bar J/K_s\). The deviatoric stress remains fixed for the specified
+energy. These frozen-state probes separate pressure coupling from plastic
+history evolution; the supplementary modified-transformation paths test a
+deliberate perturbation rather than an additional physical mechanism.
 The constitutive update solves for plastic deformation and mineral volume
 together while enforcing the yield condition.  Automatic differentiation
 carries their mutual dependence into the derivatives used by Newton's
@@ -61,7 +63,12 @@ Newton solve.
 Solid mass conservation determines partial density directly from deformation.
 Backward Euler differences the complete stored water mass, including the
 converged plastic contribution.  Water-mass change is checked against
-boundary flow accumulated with the same time quadrature.
+boundary flow accumulated with the same time quadrature. The controlled
+three-case comparison isolates density elimination from this change in
+fluid time discretization. Two complete common time levels and a spatial
+refinement resolve their separate effects. The finer common time level
+remains solver-limited, so these results establish sensitivity rather than
+an asymptotic convergence rate.
 
 For the selected dilative material, the compression-and-hold calculation
 produces a positive plastic-history contribution to the Biot coefficient at

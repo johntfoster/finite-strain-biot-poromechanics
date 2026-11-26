@@ -1,0 +1,56 @@
+% !TeX root = ../main.tex
+\section{Local constitutive solution and differentiation}
+\label{sec:local-update-algorithm}
+
+At each integration point, the elastic or poroplastic constitutive update
+solves the nonlinear scalar residual
+\eqref{eq:verification-mineral-factors} using
+\(x=\ln\bar J\) as the numerical unknown, restricting the solution to satisfy
+\eqref{eq:trace-mineral-stability-domain}.  We first find an interval whose
+endpoints give opposite signs of the residual and throughout which its
+slope is positive.  Bisection then determines the mineral solution.  Newton updates evaluated
+with AD variables then recover the solution's derivatives with respect to
+elastic volume and pore pressure, which enter the constitutive and global
+Newton Jacobians.  After convergence,
+the update recovers \(\bar J=\exp x\).  Intrinsic density follows from
+\(\bar\rho_s=\bar\rho_{s0}/\bar J\), and the volume fraction is
+\(\phi_s=\phi_{s0}\bar J/J\), with solid partial density
+\(\rho_s=\rho_{s0}/J\) fixed by solid mass conservation.
+The update then evaluates \eqref{eq:poroplastic-biot-correction} and checks
+positive volumes, \(0<\phi_s<1\), positive mineral stiffness, and a positive
+scalar derivative.
+
+When plastic flow occurs, the seven equations
+\eqref{eq:implicit-plastic-flow-increment}--\eqref{eq:discrete-consistency}
+determine the six independent components of \(\bs\Delta^p\) and
+\(\Delta\gamma\).  Each Newton iteration recomputes \(J^e\), mineral
+volume, \(B\), and driving stress from the candidate plastic state.
+For positive \(H\), the cohesion is evaluated at
+\(\gamma_n+\Delta\gamma\); its derivative therefore enters the same
+Jacobian of the local plastic equations.  Both \(\mbf F^p_n\) and \(\gamma_n\) remain
+fixed during the current solve.
+Forward-mode AD carries derivatives alongside the calculated values and
+forms the local Jacobian with respect to these seven unknowns.  Newton
+iteration first determines their converged values.  We then differentiate
+the converged residual equations with respect to the global fields, holding
+the previous time step's history fixed.  Solving the resulting linear systems
+with the same local Jacobian gives the derivatives of the converged plastic
+update.  These are the outer AD derivatives passed to the global calculation.
+
+To evaluate the matrix exponential, we first scale its argument, evaluate a
+Taylor polynomial through order 20, and then recover the exponential by
+repeated squaring.  All operations retain AD derivatives.  This procedure
+avoids computing derivatives of eigenvectors, which are not uniquely defined
+when eigenvalues coincide.
+
+The elastic and poroplastic MOOSE materials share the scalar mineral solver
+and closed-form Biot coefficient.  The mineral solve uses \(J^e=J/a^p\), while
+the denominator of \eqref{eq:poroplastic-biot-correction} uses total \(J\).
+The elastic specialization sets \(a^p=1\).
+All current-state calculations retain their
+AD derivatives.  The converged plastic factor is stored as ordinary values
+for the next time step, while its current AD value remains in stress and
+Biot coefficient calculations.  Differentiating the converged discrete update
+supplies the derivative of the update that Newton iteration requires
+\citep{simotaylor1985,miehe1996}.  MOOSE carries that derivative into the
+assembled residual Jacobian \citep{lindsayetal2021ad}.

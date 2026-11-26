@@ -16,28 +16,28 @@ lateral faces \citep{chengdetournay1988}.  Let \(X\) and \(Y\) denote the
 horizontal and vertical reference coordinates, and let \(L\) and \(H\) be the
 quarter-domain width and height, respectively.  Symmetry reduces the
 calculation to
-\begin{equation*}
+\begin{equation}
  \Omega_0=\left\{(X,Y):0\leq X\leq L,\ 0\leq Y\leq H\right\},
  \qquad
  L=1\ \mathrm{m},
  \qquad
  H=0.1\ \mathrm{m}.
- % equation-id: eq:mandel-quarter-domain
-\end{equation*}
+ \label{eq:mandel-quarter-domain}
+\end{equation}
 The mechanical symmetry conditions and drained pressure condition are
 
 % equation-id: eq:mandel-boundary-conditions
 
- \begin{align*}
+ \begin{align}
   u_x(0,Y,t)&=0,
   &u_y(X,0,t)&=0,
- % equation-id: eq:mandel-symmetry-boundaries
+ \label{eq:mandel-symmetry-boundaries}
 \\
   p(L,Y,t)&=0,
   &\mbf W_f\mathbin{\cdot}\mbf N&=0
   \quad\text{on the remaining fluid boundaries}.
- % equation-id: eq:mandel-fluid-boundaries
- \end{align*}
+ \label{eq:mandel-fluid-boundaries}
+ \end{align}
 
 Here \(u_x\) and \(u_y\) are the components of \(\mbf u\), and \(\mbf N\) is
 the outward unit normal to the reference boundary.
@@ -188,15 +188,15 @@ and mineral. In the drained elastic limit, \(p=0\) and \(a^p=1\),
 \eqref{eq:verification-mineral-factors} gives
 \(\bar J=J^{K/(\phi_{s0}K_s)}\). Substitution into
 \eqref{eq:poroplastic-biot-correction} gives
-\begin{align*}
+\begin{align}
  \left.B\right|_{p=0,\,a^p=1}
  &=1-\frac{K}{K_s}J^{K/(\phi_{s0}K_s)-1},
- % equation-id: eq:drained-elastic-biot-volume
+ \label{eq:drained-elastic-biot-volume}
 \\
  &=1-0.4J^{-5/9}
  \quad\text{for the parameters in \cref{tab:mandel-parameters}}.
- % equation-id: eq:drained-elastic-biot-parameters
-\end{align*}
+ \label{eq:drained-elastic-biot-parameters}
+\end{align}
 Since \(K/(\phi_{s0}K_s)=4/9<1\), compression increases
 \(\bar J/J\): the porous specimen contracts more than the mineral, so the
 solid volume fraction increases and \(B\) falls below \(B_0\).
@@ -413,14 +413,14 @@ update during plastic loading as the load increment tends to zero, holding
 pressure and the previous plastic history fixed.  This gives the loading
 tangent.  Contracting it with a normal direction gives the acoustic tensor,
 which we use to test for a possible loss of ellipticity.  These tensors are
-\begin{align*}
+\begin{align}
  \mc A_{ijkl}
  &=\left.\frac{\mathrm dP_{ij}}{\mathrm dF_{kl}}\right|_{p,\mathrm{active}},
- % equation-id: eq:poroplastic-loading-tangent
+ \label{eq:poroplastic-loading-tangent}
 \\
  Q_{ik}(\mbf N)&=\mc A_{ijkl}N_jN_l.
- % equation-id: eq:poroplastic-acoustic-tensor
-\end{align*}
+ \label{eq:poroplastic-acoustic-tensor}
+\end{align}
 A sign change of \(\det\mbf Q\) between normal directions implies a
 singular acoustic tensor at an intervening direction.  At such a direction,
 the incremental equilibrium equations can admit a discontinuity in the
