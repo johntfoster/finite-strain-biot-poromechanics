@@ -40,9 +40,11 @@ dependency. Keep runtime evidence and private journal correspondence untracked.
 - Archived September 19 manuscript source matches commit
   `1af7656a070bead869d9b076f8a19dedc64329c2`: all 46 Git-backed archive files are
   byte-identical; the additional `paper/main.bbl` is generated bibliography output.
-- The archived submission is a **candidate reviewed baseline** until its identity
-  with the journal's uploaded manuscript is independently confirmed. Do not label
-  a candidate-only diff as a verified comparison to the journal submission.
+- The archived September 19 source is the **author-confirmed submitted baseline**
+  as of 2026-11-30, corroborated by the identical contemporaneous author-sent
+  PDF. This is author attestation, not independent retrieval of portal bytes.
+  Retain the subsequent September 23/24 density and fluid-storage changes in
+  the revision and compare against September 19, not September 24.
 - Sanitized baseline metadata: `provenance/jmps-revision-baseline-2026-11-25.json`.
 - Immutable private baseline: `.agent-runtime/jmps-revision-2026-11-25/baseline/`.
 - Live checkpoint: `.agent-runtime/jmps-revision-2026-11-25/checkpoint.json`.
@@ -125,3 +127,16 @@ Only then may the supervisor mark the goal complete and disable its continuation
 guard. Report an unresolved baseline, source, numerical, review, or orchestration
 blocker explicitly; do not substitute a checkpoint, favorable review count, or
 build success for the missing gate.
+
+## Source and baseline update — 2026-11-30
+
+The author supplied the original Gajo–Denzer paper and confirmed the September
+19 submission baseline. Original Eq. (29), its drained-stress definition and
+matched elastic assumptions have been checked; the existing constitutive map
+is unchanged. See `references/notes/gajo-denzer-original-verification-2026-11-30.md`.
+All 42 audited production headers/sources and principal input decks retain the
+September 24 bytes, including the September 23 density elimination and complete
+reference-fluid-mass update. The new author-review package still requires its
+fresh final review, build/package checks, and delivery; the source-access and
+author-identification questions are resolved without claiming portal-byte
+retrieval or journal submission.

@@ -10,10 +10,15 @@
     "git_files_different": 0,
     "additional_generated_file": "paper/main.bbl"
   },
-  "journal_upload_identity": "unconfirmed",
-  "latexdiff_baseline_status": "candidate-only until journal-upload identity is checked",
+  "journal_upload_identity": "author-confirmed September 19 submitted version on 2026-11-30; corroborated by identical contemporaneous author-sent PDF",
+  "latexdiff_baseline_status": "author-attested submitted baseline; independent portal-byte retrieval not performed",
   "private_evidence_directory": ".agent-runtime/jmps-revision-2026-11-25/baseline",
   "private_manifest_sha256": "2d9d5f186c49299edde8f5bdd25482589ae3b20c71dd6b492dc74f9a18963934",
   "original_package_checksums": "all six archived SHA256SUMS entries verified",
-  "full_source_archive_note": "tools/agentctl is an intentionally dereferenced symlink; packaged shared-workflow files are outside the superproject Git tree."
+  "full_source_archive_note": "tools/agentctl is an intentionally dereferenced symlink; packaged shared-workflow files are outside the superproject Git tree.",
+  "source_verification_2026_11_30": {
+    "reference_note": "references/notes/gajo-denzer-original-verification-2026-11-30.md",
+    "original_pdf_sha256": "4327345bb5e8c179323f5140ae0024446f88efba0bd9533abe49be99e2d9bf9e",
+    "scope": "Eq.29 and adjacent definitions, logarithmic elastic mapping"
+  }
 }
