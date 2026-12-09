@@ -61,34 +61,9 @@
 
 ## Agent skill registration
 
-- The canonical skills live in `agent_environment/skills/<name>/SKILL.md` and
-  are the single source of truth. Each harness discovery directory holds
-  one-way relative symlinks back to that source, so registered skills never
-  drift from the canonical files.
-- `agent_environment/dependencies.json` maps every harness to its discovery
-  directory: copilot -> `.github/skills`, codex -> `.codex/skills`, claude ->
-  `.claude/skills`, opencode -> `.opencode/skills`.
-- Register every canonical skill for a harness before relying on it there, and
-  re-register when switching harnesses (for example between Copilot and Codex)
-  or after a fresh checkout, because symlinks are not preserved by clone or
-  archive. From the repository root:
-
-  ```sh
-  # DIR is the harness discovery directory, for example:
-  #   .github/skills  (Copilot)   .codex/skills  (Codex)
-  DIR=.github/skills
-  mkdir -p "$DIR"
-  for skill in agent_environment/skills/*/; do
-    name="$(basename "$skill")"
-    ln -sfn "../../agent_environment/skills/$name" "$DIR/$name"
-  done
-  ```
-
-- `ln -sfn` is idempotent and keeps the link one-way to the canonical source.
-  Do not copy skill content into a discovery directory and never make a harness
-  directory canonical.
-- After first registration, reload the harness (for Copilot, reload the VS Code
-  window) so discovery observes the links.
+The pinned `.agent/shared/skills` catalog is canonical. Preserve paper-local
+skills in `agent_local/skills`. Use the managed shared workflow setup below;
+legacy `agent_environment` entry points are compatibility paths only.
 
 ## Project scope
 
@@ -248,3 +223,18 @@
   `tools/sync_biot_moose.py check` for shared-source integrity.
 - For source edits, run the smallest focused test first, then broader validation
   in proportion to risk.
+
+<!-- shared-research-workflow:start -->
+## Shared research workflow
+
+Read this repository's `AGENTS.md` and `.agent/shared/AGENTS.shared.md`.
+Local scientific scope, source authority, author decisions and acceptance rules
+remain controlling. Shared skills are canonical in `.agent/shared/skills/`;
+project-specific skills remain in `agent_local/skills/`.
+Route substantive work with `python3 .agent/shared/tools/agentctl route "<task>"`.
+Use the four conditional collaboration checkpoints in `AGENTS.shared.md` when
+resuming, applying author corrections, diagnosing numerics or repeating reviews.
+After cloning and initializing the pinned submodule, run
+`python3 .agent/shared/tools/sync_agent_workflows.py`; use `--check` to audit.
+Installation does not authorize manuscript edits, simulations or publication.
+<!-- shared-research-workflow:end -->
