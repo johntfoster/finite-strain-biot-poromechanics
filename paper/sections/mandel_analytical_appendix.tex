@@ -40,9 +40,6 @@ linearized storage modulus \(M_0\).  It measures the change in
 stored water, divided by reference water density, per unit pressure change
 at fixed deformation.  We use this modulus in the analytical comparison.
 Following \citet{chengdetournay1988}, the remaining poroelastic parameters are
-
-% equation-id: eq:mandel-derived-parameters
-
  \begin{gather}
   \frac{1}{M_0}
   =\frac{\phi_{s0}}{K_s}-\frac{K}{K_s^2}+\frac{\phi_{f0}}{K_f},
@@ -50,7 +47,7 @@ Following \citet{chengdetournay1988}, the remaining poroelastic parameters are
   K_u=K+B_0^2M_0,
   \label{eq:mandel-undrained-bulk-modulus}
 \\
-  S=\frac{B_0M_0}{K_u},
+  \mathcal S=\frac{B_0M_0}{K_u},
   \label{eq:mandel-skempton-coefficient}
 \\
   \nu=\frac{3K-2G}{2(3K+G)},
@@ -58,17 +55,16 @@ Following \citet{chengdetournay1988}, the remaining poroelastic parameters are
   \nu_u=\frac{3K_u-2G}{2(3K_u+G)},
   \label{eq:mandel-poisson-ratios}
 \\
-  c=\frac{
+  c_v=\frac{
    2G(1-\nu)(\nu_u-\nu)\kappa
   }{
    B_0^2(1-\nu_u)(1-2\nu)^2\mu_f
   }.
   \label{eq:mandel-consolidation-coefficient}
  \end{gather}
-
-Here \(K_u\) is the undrained bulk modulus, \(S\) is the Skempton
+Here \(K_u\) is the undrained bulk modulus, \(\mathcal S\) is the Skempton
 coefficient, \(\nu\) and \(\nu_u\) are the drained and undrained Poisson
-ratios, respectively, and \(c\) is the consolidation coefficient.
+ratios, respectively, and \(c_v\) is the consolidation coefficient.
 
 The storage in \eqref{eq:mandel-storage-modulus} also has the classical
 single-mineral Biot form,
@@ -82,50 +78,47 @@ reference Biot coefficient and the classical storage relation
 \citep{biotwillis1957}.  The analytical comparison verifies the small-strain
 limit of the implemented constitutive equations.
 
-The positive roots \(\alpha_n\) satisfy the Cheng--Detournay characteristic
+The positive roots \(\lambda_n\) satisfy the Cheng--Detournay characteristic
 equation \citep{chengdetournay1988}
 \begin{equation}
- \tan\alpha_n
- =\frac{1-\nu}{\nu_u-\nu}\alpha_n.
+ \tan\lambda_n
+ =\frac{1-\nu}{\nu_u-\nu}\lambda_n.
  \label{eq:mandel-root-equation}
 \end{equation}
 The corresponding analytical water pressure is
 \citep{chengdetournay1988}
 \begin{align}
  p(X,t)
- ={}&\frac{2P_0S(1+\nu_u)}{3}
+ ={}&\frac{2P_0\mathcal S(1+\nu_u)}{3}
  \sum_{n=1}^{\infty}
  \frac{
-  \sin\alpha_n\cos\left(\alpha_n X/L\right)
-  -\sin\alpha_n\cos\alpha_n
+  \sin\lambda_n\cos\left(\lambda_n X/L\right)
+  -\sin\lambda_n\cos\lambda_n
  }{
-  \alpha_n-\sin\alpha_n\cos\alpha_n
+  \lambda_n-\sin\lambda_n\cos\lambda_n
  }
  \notag\\
  &\mathbin{\times}
- \exp\left(-\frac{\alpha_n^2ct}{L^2}\right).
+ \exp\left(-\frac{\lambda_n^2c_vt}{L^2}\right).
  \label{eq:mandel-pressure-series}
 \end{align}
 The corresponding displacement fields are \citep{chengdetournay1988}
-
-% equation-id: eq:mandel-displacement-series
-
  \begin{align}
   u_x(X,Y,t)
   ={}&\left[
   \frac{P_0\nu}{2G}
   -\frac{P_0\nu_u}{G}
   \sum_{n=1}^{\infty}
-  \frac{\sin\alpha_n\cos\alpha_n}
-  {\alpha_n-\sin\alpha_n\cos\alpha_n}
-  \exp\left(-\frac{\alpha_n^2ct}{L^2}\right)
+  \frac{\sin\lambda_n\cos\lambda_n}
+  {\lambda_n-\sin\lambda_n\cos\lambda_n}
+  \exp\left(-\frac{\lambda_n^2c_vt}{L^2}\right)
   \right]X
   \notag\\
   &\mathbin{+}\frac{P_0L}{G}
   \sum_{n=1}^{\infty}
-  \frac{\cos\alpha_n\sin\left(\alpha_n X/L\right)}
-  {\alpha_n-\sin\alpha_n\cos\alpha_n}
-  \exp\left(-\frac{\alpha_n^2ct}{L^2}\right),
+  \frac{\cos\lambda_n\sin\left(\lambda_n X/L\right)}
+  {\lambda_n-\sin\lambda_n\cos\lambda_n}
+  \exp\left(-\frac{\lambda_n^2c_vt}{L^2}\right),
   \label{eq:mandel-horizontal-displacement-series}
 \\
   u_y(X,Y,t)
@@ -133,9 +126,9 @@ The corresponding displacement fields are \citep{chengdetournay1988}
   -\frac{P_0(1-\nu)}{2G}
   +\frac{P_0(1-\nu_u)}{G}
   \sum_{n=1}^{\infty}
-  \frac{\sin\alpha_n\cos\alpha_n}
-  {\alpha_n-\sin\alpha_n\cos\alpha_n}
-  \exp\left(-\frac{\alpha_n^2ct}{L^2}\right)
+  \frac{\sin\lambda_n\cos\lambda_n}
+  {\lambda_n-\sin\lambda_n\cos\lambda_n}
+  \exp\left(-\frac{\lambda_n^2c_vt}{L^2}\right)
   \right]Y.
   \label{eq:mandel-vertical-displacement-series}
  \end{align}

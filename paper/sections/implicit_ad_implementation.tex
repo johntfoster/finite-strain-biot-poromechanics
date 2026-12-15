@@ -15,6 +15,7 @@ unknowns; the global finite-element Jacobian contains derivatives of the
 assembled balance residuals with respect to the nodal fields.
 
 \subsection{Mineral state and plastic update}
+\label{sec:mineral-plastic-update}
 
 The local update solves the mineral equation
 \eqref{eq:verification-mineral-factors} on the admissible branch
@@ -46,9 +47,11 @@ solid mass conservation in time determines its current partial density:
  \label{eq:conservative-solid-density}
 \end{equation}
 Here \(\rho_{s0}=\phi_{s0}\bar\rho_{s0}\) is the solid mass per unit
-reference mixture volume.  A solid-reference control volume removes the need for an independently
-advanced solid-density field because its conserved mass is fixed. It does
-not remove the conservation law: the algebraic identity enforces that law.
+reference mixture volume.  Because a solid-reference control volume contains
+a fixed solid mass, no independently advanced solid-density field is needed,
+as in standard displacement--pressure formulations
+\citep{lewisschrefler1998,diebelsehlers1996}.  The conservation law still
+holds; the algebraic identity enforces it exactly.
 These identities hold at each integration point;
 mineral compression and plastic distention enter through the local solution
 for \(\bar J\).

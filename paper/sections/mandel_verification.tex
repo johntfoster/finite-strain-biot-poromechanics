@@ -25,9 +25,6 @@ calculation to
  \label{eq:mandel-quarter-domain}
 \end{equation}
 The mechanical symmetry conditions and drained pressure condition are
-
-% equation-id: eq:mandel-boundary-conditions
-
  \begin{align}
   u_x(0,Y,t)&=0,
   &u_y(X,0,t)&=0,
@@ -38,7 +35,6 @@ The mechanical symmetry conditions and drained pressure condition are
   \quad\text{on the remaining fluid boundaries}.
  \label{eq:mandel-fluid-boundaries}
  \end{align}
-
 Here \(u_x\) and \(u_y\) are the components of \(\mbf u\), and \(\mbf N\) is
 the outward unit normal to the reference boundary.
 For the small-load benchmark, the top displacement is spatially uniform and
@@ -88,7 +84,8 @@ The material parameters are listed in \cref{tab:mandel-parameters}.
 \end{table}
 
 The reference Biot coefficient from
-\eqref{eq:poroplastic-biot-correction} is \(B_0=0.6\).
+\eqref{eq:poroplastic-biot-correction} is \(B_0=0.6\).  These parameters are synthetic and chosen to
+make mineral compression and pressure coupling visible at moderate loads.
 
 
 \subsection{Pressure and displacement}
@@ -354,8 +351,8 @@ both the evolving mineral state and stored plastic distention.
 \end{figure}
 
 The pressure first rises under compression, then falls as plastic dilation
-increases pore volume.  It crosses below the prescribed zero pressure at the
-drained face, reversing fluid exchange from outflow to inflow
+increases pore volume.  Interior pressure falls below the zero pressure
+prescribed at the drained face, reversing fluid exchange from outflow to inflow
 (\cref{fig:poroplastic-mandel-history}).  The pressure continues to relax
 during the hold while the Biot coefficient retains the accumulated plastic
 contribution.  The single-phase barotropic water law is continued into tension
@@ -462,45 +459,3 @@ gradients is \(0.336\%\) of initial water mass.  These checks verify the
 plastic storage contribution and distinguish algebraic mass-balance error
 from spatial error in the reconstructed boundary flux.
 \FloatBarrier
-
-\subsection{Physical interpretation, scope, and reproducibility}
-\label{sec:verification-scope}
-
-The physical question is whether the selected dilative flow law can reproduce
-both fluid exchange and the evolution of the Biot coefficient in a real
-material. Experiments support the pressure-reduction mechanism:
-\citet{makhnenkolabuz2015} observed dilation-induced pore-pressure reduction
-and increased resistance to deformation in undrained Berea sandstone.
-\citet{brantut2020} measured pressure drops during shear failure of granite
-and subsequent fluid influx during pressure recovery. These observations
-support dilation-induced suction and fluid uptake, although their loading
-and drainage conditions differ from the present calculation. The resulting
-hydraulic strengthening, often termed dilatant hardening, is distinct from
-the prescribed isotropic hardening of the yield surface used here.
-
-The predicted increase in \(B\) requires a separate assessment. Measurements
-on high-porosity Castlegate sandstone show that the Biot coefficient can
-decrease under hydrostatic loading and stabilize after shear stress is
-applied along constant-shear-stress paths \citep{ingraham2017evolution}. Those
-experiments probe a different, predominantly compactive regime; they neither
-validate nor rule out the increase predicted by the present dilative law.
-They show that the stress path and the evolution of drained and unjacketed
-stiffness matter. Observing dilation or fluid influx alone would therefore
-not validate the relation between plastic distention and \(B\).
-
-Physical assessment requires joint measurements of volume change, pore
-pressure, boundary fluid exchange, and poroelastic response along matched
-loading paths. The present calculations establish internal consistency and
-numerical behavior for the chosen laws. They do not establish that a constant
-dilation slope and the selected hardening law reproduce those observations.
-The continuation of the water law into tension also needs assessment:
-\citet{brantut2020} observed pressure drops reaching vapor pressure, a regime
-outside the single-phase description used here.
-
-The source archive contains the MOOSE constitutive materials and balance
-residuals, simulation input files, independent constitutive checks,
-analytical reference calculations, retained numerical results, and
-figure-generation scripts.  The accompanying tables identify which software
-objects implement each equation and which tests check its assumptions.
-These calculations verify the implementation; comparison with material data
-remains future work.

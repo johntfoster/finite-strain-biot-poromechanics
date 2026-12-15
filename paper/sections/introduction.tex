@@ -24,9 +24,9 @@ construct a common energy that reproduces both laws and reduce mineral
 pressure equilibrium to one scalar equation.  Applying the pressure Legendre
 transformation to this energy identifies the same Biot coefficient through
 pore-volume change, the relation between effective stresses, and the
-pressure derivative of total stress.  The derivative of the scalar mineral equation both gives an explicit
-expression for the Biot coefficient and identifies the range in which
-the mineral solution is locally unique.
+pressure derivative of total stress.  Differentiating the scalar mineral
+equation gives an explicit expression for the Biot coefficient.  Its derivative
+also identifies the range in which the mineral solution is locally unique.
 
 Within this constitutive description, we distinguish the pressure
 contribution to a finite stress change from the Biot coefficient inferred through
@@ -48,7 +48,12 @@ An energy description connects mineral compression to the stress carried
 by the porous body.  Biot's finite-deformation theory uses deformation and
 fluid mass as independent variables, allowing fluid to enter or leave a
 volume moving with the skeleton.  Derivatives of the energy give the stress
-and fluid potential \citep{biot1972}.  Gajo constructs this energy from the
+and fluid potential \citep{biot1972}.  Coussy and coworkers derive this
+description from mixture theory and develop its finite-strain
+thermodynamics \citep{coussyetal1998,coussy2004}.  Mixture theories
+formulated with volume fractions treat compressible constituents through
+changes in their intrinsic densities \citep{bluhmdeboer1997,deboer2000}.
+Gajo constructs this energy from the
 responses of the skeleton, mineral, and pore fluid, including the work
 associated with their coupling \citep{gajo2010}.  His logarithmic elastic
 formulation describes mineral compression through separate deformation
@@ -61,17 +66,13 @@ pressure-loading factors recovers our
 scalar mineral equation, including its dependence on plastic distention
 \citep[Eqs.~(35)--(39), (47), and Appendix~C.1]{gajo2011}.
 Gajo's finite stress multiplier and rate coupling provide the constitutive
-foundation for this comparison.  Our derivation uses the pressure Legendre
-transformation to identify the reversible Biot coefficient and connect its
-experimental meaning to the scalar constitutive update.  We give the elastic
+foundation for this comparison.  We give the elastic
 correspondence explicitly in \cref{sec:gajo-elastic-equivalence}.
 
 The distinction between effective stresses for elastic and plastic
 response is already present at small strain.  For example,
 \citet[Eqs.~(2.1)--(2.3)]{suvorovselvadurai2019} use Terzaghi stress for
-plastic response and Biot stress for elastic response.  Our contribution
-is the finite-strain energy reduction, reversible derivative, and verified
-coupled mineral--plastic update for the constitutive laws specified here.
+plastic response and Biot stress for elastic response.
 Plastic loading also changes the incremental pressure response through
 the active plastic flow.  \citet{suvorovselvadurai2019} derive and plot an
 evolving tangent Biot coefficient for a composite-sphere model by
@@ -84,6 +85,31 @@ constitutive state evolves.  Drained and unjacketed measurements, including
 elastic unloading moduli, characterize this reversible response
 \citep{makhnenkolabuz2016}; a mechanical unload--reload loop alone supplies
 a stiffness rather than a complete measurement of pressure coupling.
+
+Several constitutive results below recover earlier work under matched
+assumptions.  The pressure Legendre transformation and the definition of
+the Biot coefficient through mineral-volume response at fixed pressure
+follow \citet{fosterxu2025}.  For reversible mineral volume change and
+logarithmic laws, the scalar mineral equation and the total stress coincide
+with Gajo's relations \citep{gajo2010,gajo2011}.  We denote by \(\alpha\)
+the multiplier of pore pressure in the finite stress change from the drained
+state at zero pressure, and by \(B\) the reversible Biot coefficient, the
+local pressure derivative of total stress.  The coefficient multiplying
+pore pressure in the finite-strain total first Piola stress of
+\citet[Eq.~(29)]{gajodenzer2011} is \(\alpha\).  In the elastic case,
+the coupling fraction in Gajo's rate relations reduces to \(B\).
+Linearization recovers classical Biot elasticity, in which the two
+coefficients coincide.  The central
+contribution of this paper is to identify \(B\) as the reversible Biot
+coefficient through the pressure Legendre transformation, to evaluate it in
+closed form from the scalar mineral equation, and to relate it to the finite
+multiplier through \(B=\alpha+p\,\partial\alpha/\partial p\) at fixed total
+and plastic deformation.  At nonzero pressure, these coefficients answer
+different experimental questions.  At fixed total volume and pressure,
+plastic distention changes \(B\) through the elastic volume, so the
+reversible coefficient carries loading history.  We solve the mineral and
+plastic updates together and verify the resulting coupled finite-element
+formulation.
 
 Drumheller's distention separates mineral deformation from changes in pore
 space \citep{drumheller2000}. We use this separation, phase-stress averaging,
@@ -103,11 +129,17 @@ During plastic loading, we solve for mineral volume and plastic deformation
 together, retaining their influence on the stress driving further flow.
 
 The numerical formulation couples this material response to fluid flow.
-Gajo and Denzer \citep{gajodenzer2011} developed a finite-element formulation
-for saturated media at finite strains under dynamic conditions with
-compressible constituents. Here the boundary-value examples are
-quasi-static, and the constitutive comparison is made explicitly with
-Gajo's logarithmic energy and stress relations
+Finite-element formulations of saturated media at finite strain commonly
+take the solid motion and pore pressure as primary fields and use the solid
+mass balance to eliminate solid density or volume fraction
+\citep{lewisschrefler1998,diebelsehlers1996}.  Finite-strain elastoplastic
+consolidation has been formulated in this way with multiplicative plasticity
+\citep{borjaalarcon1995,armero1999}.  Gajo and Denzer \citep{gajodenzer2011}
+developed a finite-element formulation for saturated media at finite strains
+under dynamic conditions with compressible constituents.  Here the
+boundary-value examples are quasi-static, solid density follows pointwise
+from mass conservation, and the constitutive comparison is made explicitly
+with Gajo's logarithmic energy and stress relations
 \citep{gajo2010,gajo2011}.
 Large-deformation models of gels and porous solids describe the interaction
 between deformation and fluid transport \citep{hongetal2008,macminnetal2016},

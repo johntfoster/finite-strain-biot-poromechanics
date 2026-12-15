@@ -84,12 +84,31 @@ and time step are refined.
 This hardening modulus is a constitutive choice for the synthetic test.
 
 Whether the dilative model reproduces both fluid exchange and Biot-coefficient
-evolution in a real material remains an open question. Experiments support
-dilation-induced pressure reduction and fluid uptake
-\citep{makhnenkolabuz2015,brantut2020}, while measured Biot coefficients also
-exhibit stress-path-dependent decreases and stabilization
-\citep{ingraham2017evolution}. The increase predicted here must therefore be tested
-alongside volumetric deformation and drainage, rather than inferred from
-dilatancy alone. Calibration and such joint comparisons, together with
-extension to cavitation or desaturation where required, are needed to assess
-the physical range of the constitutive specialization.
+evolution in a real material remains an open question.  Experiments support
+the pressure-reduction mechanism: \citet{makhnenkolabuz2015} observed
+dilation-induced pore-pressure reduction and increased resistance to
+deformation in undrained Berea sandstone, and \citet{brantut2020} measured
+pressure drops during shear failure of granite followed by fluid influx
+during pressure recovery.  Their loading and drainage conditions differ from
+the present calculation, and the resulting hydraulic strengthening, often
+termed dilatant hardening, is distinct from the isotropic hardening of the
+yield surface used here.  Measured Biot coefficients in high-porosity
+Castlegate sandstone decrease under hydrostatic loading and stabilize along
+constant-shear-stress paths \citep{ingraham2017evolution}.  Those experiments
+probe a predominantly compactive regime; they neither validate nor rule out
+the increase predicted by the present dilative law.  Observing dilation or
+fluid influx alone therefore would not test the relation between plastic
+distention and \(B\).
+
+Assessing that relation requires joint measurements of volume change, pore
+pressure, boundary fluid exchange, and poroelastic response along matched
+loading paths.  The present calculations establish internal consistency and
+numerical behavior for the chosen laws; calibration against such
+measurements remains future work.  Pressure drops that reach vapor pressure
+\citep{brantut2020} would also require extending the single-phase water law
+to cavitation or desaturation.  The source archive contains the MOOSE
+constitutive materials and balance residuals, simulation input files,
+independent constitutive checks, analytical reference calculations, retained
+numerical results, and figure-generation scripts, together with tables
+identifying which software objects implement each equation and which tests
+check its assumptions.
