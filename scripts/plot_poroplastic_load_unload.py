@@ -18,24 +18,14 @@ values at the same compression.
 import csv
 import os
 
-import matplotlib
-matplotlib.use("Agg")
-matplotlib.rcParams.update(
-    {
-        "pgf.texsystem": "lualatex",
-        "pgf.rcfonts": False,
-        "font.family": "serif",
-        "font.size": 9.0,
-        "axes.labelsize": 9.0,
-        "axes.titlesize": 9.0,
-        "xtick.labelsize": 8.0,
-        "ytick.labelsize": 8.0,
-        "legend.fontsize": 8.0,
-    }
-)
-import matplotlib.pyplot as plt
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, ".agent/shared/tools/figures"))
+import texfig
+
+texfig.setup()
+import matplotlib.pyplot as plt
 csv_path = os.path.join(ROOT, "validation", "poroplastic_load_unload.csv")
 
 mono = []
@@ -51,7 +41,7 @@ with open(csv_path, newline="") as fh:
 mono.sort(key=lambda r: r["compression"])
 unload.sort(key=lambda r: r["compression"])
 
-fig, ax = plt.subplots(figsize=(4.6, 3.2))
+fig, ax = texfig.figure(width=0.708, aspect=0.696)
 x_el = [r["compression"] for r in mono]
 ax.plot(x_el, [r["B_el"] for r in mono], "--", color="tab:gray", lw=1.6,
         label=r"$B_{\mathrm{el}}$ (virgin elastic)")
@@ -66,16 +56,14 @@ ax.set_title("Unload-loop coefficient (frozen plastic history)")
 ax.grid(alpha=0.3)
 ax.legend(loc="lower left", framealpha=0.9)
 
-fig.tight_layout()
+# The website (docs/) shows the same TeX-typeset figure as a PNG.
 png_path = os.path.join(ROOT, "figures", "poroplastic_load_unload.png")
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
 
-from matplotlib.backends.backend_pgf import FigureCanvasPgf  # noqa: E402
-
-pgf_path = os.path.join(ROOT, "figures", "poroplastic_load_unload.pgf")
-FigureCanvasPgf(fig).print_pgf(pgf_path)
+pgf_path, pdf_path = texfig.save(fig, os.path.join(ROOT, "figures", "poroplastic_load_unload"))
 print("wrote", pgf_path)
+print("wrote", pdf_path)
 
 # Publish the same image used by the repository figure set.
 import shutil

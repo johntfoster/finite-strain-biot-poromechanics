@@ -1,0 +1,2202 @@
+{
+ "generated": "2026-12-14",
+ "description": "Equation label -> MOOSE C++ implementation anchors for the companion site. section_file is relative to paper/; tex_line is the \\label line. line..line_end bracket the code that evaluates the expression.",
+ "summary": {
+  "labeled_equations": 174,
+  "by_best_confidence": {
+   "high": 32,
+   "none": 119,
+   "low": 4,
+   "medium": 19
+  }
+ },
+ "equations": [
+  {
+   "label": "eq:skeleton-kinematics",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 20,
+   "latex_excerpt": "\\mbf F=\\pder{\\bs\\chi}{\\mbf X} = \\nabla_{\\mbf X} \\mbf{u}_s + \\mbf{I}, \\qquad J=\\det\\mbf F>0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADSolidReferenceKinematics.C",
+     "line": 63,
+     "line_end": 71,
+     "object": "ADSolidReferenceKinematics",
+     "method": "computeQpProperties",
+     "role": "Assembles F = I + Grad u_s component by component and evaluates J = det F at each quadrature point.",
+     "confidence": "high",
+     "anchor_text": "_F[_qp].zero();"
+    },
+    {
+     "file": "moose_app/src/materials/ADConstantDeformationGradientMaterial.C",
+     "line": 54,
+     "line_end": 68,
+     "object": "ADConstantDeformationGradientMaterial",
+     "method": "computeQpProperties",
+     "role": "Prescribes a homogeneous (optionally rotated) AD deformation gradient and its determinant J for constitutive tests in place of Grad u_s.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal axial = _axial_var ? (*_axial_var)[_qp] : _axial_stretch;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:inelastic-multiplicative-split",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 31,
+   "latex_excerpt": "\\mbf F=\\mbf A\\bar{\\mbf F}, \\qquad \\bar J=\\det\\bar{\\mbf F}, \\qquad a=\\det\\mbf A, \\qquad J=a\\bar J",
+   "implementations": [],
+   "notes": "Kinematic definition: the code stores only the aggregate F^p and F^e = F (F^p)^{-1}; the mineral and true-plastic factors are reconstructed identities, not computed."
+  },
+  {
+   "label": "eq:isotropic-distention-first-definition",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 42,
+   "latex_excerpt": "\\mbf A=a^{1/3}\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 313,
+     "line_end": 313,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "initQpStatefulProperties",
+     "role": "Initializes the plastic factor as the spherical tensor (a^p_0)^{1/3} I, i.e. an isotropic initial plastic distention; the total distention A itself is not stored.",
+     "confidence": "low",
+     "anchor_text": "_Fp_history[_qp] = std::cbrt(_initial_ap) * RankTwoTensor(RankTwoTensor::initIdentity);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:solid-volume-fraction-relation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 55,
+   "latex_excerpt": "\\rho_s=\\phi_s\\bar\\rho_s",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 180,
+     "line_end": 183,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Local material-mass residual J phi_s (rhobar_s/rhobar_s0) - phi_s0 (J rho_s/rho_s0), i.e. rho_s = phi_s rhobar_s in reference-normalized form, published with its derivatives for the constrained tangent.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal reference_solid_mass = _J[_qp] * _solid_spatial_mass_ratio[_qp];"
+    },
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 482,
+     "line_end": 482,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Mass-error diagnostic J phi_s (rhobar_s/rhobar_s0) - phi_s0 that checks rho_s = phi_s rhobar_s with constant referential solid mass.",
+     "confidence": "medium",
+     "anchor_text": "_mass_error[_qp] = determinant(F) * state.phi * state.ratio - _phi0;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:spatial-solid-mass-balance",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 62,
+   "latex_excerpt": "\\left.\\pder{\\rho_s}{t}\\right|_{\\mbf x} +\\nabla_{\\mbf x}\\mathbin{\\cdot}(\\rho_s\\mbf v_s)=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADBinarySolidSpatialMassMaterial.C",
+     "line": 49,
+     "line_end": 50,
+     "object": "ADBinarySolidSpatialMassMaterial",
+     "method": "computeQpProperties",
+     "role": "Eliminates the solid balance pointwise: rho_s/rho_s0 = 1/J and its material rate -Jdot/J^2, which is the material-time form of the spatial balance.",
+     "confidence": "medium",
+     "anchor_text": "_solid_spatial_mass_ratio[_qp] = 1.0 / _J[_qp];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:reference-solid-mass-balance",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 65,
+   "latex_excerpt": "\\left.\\pder{(J\\rho_s)}{t}\\right|_{\\mbf X}=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADBinarySolidSpatialMassMaterial.C",
+     "line": 51,
+     "line_end": 52,
+     "object": "ADBinarySolidSpatialMassMaterial",
+     "method": "computeQpProperties",
+     "role": "Referential solid mass J rho_s/rho_s0 (identically one) with zero storage rate, i.e. d(J rho_s)/dt = 0 enforced by elimination.",
+     "confidence": "high",
+     "anchor_text": "_reference_component_accumulation[_qp] = _J[_qp] * _solid_spatial_mass_ratio[_qp];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:distension",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 74,
+   "latex_excerpt": "\\bar J\\equiv\\frac{\\bar\\rho_{s0}}{\\bar\\rho_s}, \\qquad \\phi_s=\\frac{\\phi_{s0}\\bar J}{J}, \\qquad \\phi_s a=\\phi_{s0}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 151,
+     "line_end": 153,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Intrinsic density ratio rhobar_s/rhobar_s0 = 1/Jbar from the mineral root and phi_s = phi_s0 Jbar/J (via rho_s/rho_s0 = 1/J).",
+     "confidence": "high",
+     "anchor_text": "_intrinsic_density_ratio[_qp] = 1.0 / z;"
+    },
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 131,
+     "line_end": 132,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Density ratio 1/Jbar and solid fraction phi_s = phi_s0 Jbar/J at the current plastic state.",
+     "confidence": "high",
+     "anchor_text": "s.ratio = 1. / z;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:local-pressure-equilibrium",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 97,
+   "latex_excerpt": "p=\\bar p_f=\\bar p_s =\\bar\\rho_s^2\\left.\\pder{\\psi_s}{\\bar\\rho_s}\\right|_{\\mbf F}",
+   "implementations": [],
+   "notes": "Theory step (energy conjugacy / Legendre transform); no energy is evaluated in code, only the resulting closed-form stresses."
+  },
+  {
+   "label": "eq:intrinsic-pressure-free-energy",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 121,
+   "latex_excerpt": "p=-\\frac{1}{\\phi_{s0}} \\left.\\pder{W_s}{\\bar J}\\right|_{\\mbf F}",
+   "implementations": [],
+   "notes": "Theory step (energy conjugacy / Legendre transform); no energy is evaluated in code, only the resulting closed-form stresses."
+  },
+  {
+   "label": "eq:pressure-legendre-potential",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 135,
+   "latex_excerpt": "W^{\\prime}(\\mbf F,p) =W^{\\prime\\prime}(\\mbf F,p)+\\phi_{s0}p\\bar J(\\mbf F,p)",
+   "implementations": [],
+   "notes": "Theory step (energy conjugacy / Legendre transform); no energy is evaluated in code, only the resulting closed-form stresses."
+  },
+  {
+   "label": "eq:single-prime-fixed-density-conjugate",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 146,
+   "latex_excerpt": "\\mbf P^{\\prime} =\\left.\\pder{W_s}{\\mbf F}\\right|_{\\bar J}",
+   "implementations": [],
+   "notes": "Theory step (energy conjugacy / Legendre transform); no energy is evaluated in code, only the resulting closed-form stresses."
+  },
+  {
+   "label": "eq:single-prime-energy-conjugate",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 148,
+   "latex_excerpt": "\\mbf P^{\\prime}=\\left.\\pder{W^{\\prime}}{\\mbf F}\\right|_p",
+   "implementations": [],
+   "notes": "Theory step (energy conjugacy / Legendre transform); no energy is evaluated in code, only the resulting closed-form stresses."
+  },
+  {
+   "label": "eq:double-prime-energy-conjugate",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 151,
+   "latex_excerpt": "\\mbf P^{\\prime\\prime} =\\left.\\pder{W^{\\prime\\prime}}{\\mbf F}\\right|_p",
+   "implementations": [],
+   "notes": "Theory step (energy conjugacy / Legendre transform); no energy is evaluated in code, only the resulting closed-form stresses."
+  },
+  {
+   "label": "eq:single-prime-first-piola-mineral-transform",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 190,
+   "latex_excerpt": "\\mbf P^{\\prime} =\\mbf P^{\\prime\\prime} +\\phi_{s0}p\\left.\\pder{\\bar J}{J}\\right|_p J\\mbf F^{-T}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceSolidStressMaterial.C",
+     "line": 113,
+     "line_end": 116,
+     "object": "ADReferenceSolidStressMaterial",
+     "method": "computeQpProperties",
+     "role": "P' = P'' + (1-B) p J F^{-T}; with B from eq:finite-deformation-biot-coefficient, (1-B) equals phi_s0 dJbar/dJ|_p.",
+     "confidence": "high",
+     "anchor_text": "_prime_first_piola[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:finite-deformation-biot-coefficient",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 195,
+   "latex_excerpt": "B=1-\\phi_{s0}\\left.\\pder{\\bar J}{J}\\right|_p",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADConstrainedSkeletonBiotMaterial.C",
+     "line": 387,
+     "line_end": 391,
+     "object": "ADConstrainedSkeletonBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Independent oracle: solves the two-state constraint tangent for d(Jbar)/dJ at fixed p and forms B = 1 - phi_s0 dJbar/dJ (reference_specific_volume = 1/phi_s0 in the inputs).",
+     "confidence": "high",
+     "anchor_text": "_intrinsic_specific_volume_jacobian_tangent[_qp] ="
+    },
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 215,
+     "line_end": 216,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Centered-difference diagnostic B = 1 - phi_s0 [Jbar(J+h) - Jbar(J-h)]/(2h) at fixed pressure.",
+     "confidence": "high",
+     "anchor_text": "_biot_finite_difference[_qp] = 1.0 -"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:single-double-prime-stress-relation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 218,
+   "latex_excerpt": "\\bs\\sigma^{\\prime} =\\bs\\sigma^{\\prime\\prime}+(1-B)p\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceSolidStressMaterial.C",
+     "line": 113,
+     "line_end": 116,
+     "object": "ADReferenceSolidStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Evaluates the first Piola form P' = P'' + (1-B) p J F^{-T} of sigma' = sigma'' + (1-B) p I.",
+     "confidence": "medium",
+     "anchor_text": "_prime_first_piola[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:total-cauchy-single-prime",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 221,
+   "latex_excerpt": "\\bs\\sigma =\\bs\\sigma^{\\prime}-p\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceSolidStressMaterial.C",
+     "line": 117,
+     "line_end": 117,
+     "object": "ADReferenceSolidStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Total first Piola stress P = P' - p J F^{-T}, the Piola form of sigma = sigma' - p I.",
+     "confidence": "medium",
+     "anchor_text": "_total_first_piola[_qp] = _prime_first_piola[_qp] - pressure * J_F_inv_T;"
+    },
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 175,
+     "line_end": 178,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Plastic branch: subtracts p J I from tau' and maps P = (tau' - pJ I) F^{-T}, the Kirchhoff/Piola form of sigma = sigma' - p I.",
+     "confidence": "medium",
+     "anchor_text": "auto total_tau = s.tau;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:total-cauchy-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 224,
+   "latex_excerpt": "\\bs\\sigma =\\bs\\sigma^{\\prime\\prime}-Bp\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceSolidStressMaterial.C",
+     "line": 113,
+     "line_end": 117,
+     "object": "ADReferenceSolidStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Combining P' = P'' + (1-B)pJF^{-T} and P = P' - pJF^{-T} gives P = P'' - B p J F^{-T}, the Piola form of sigma = sigma'' - B p I.",
+     "confidence": "medium",
+     "anchor_text": "_prime_first_piola[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:thermodynamic-pressure-mineral-mean-distinction",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 234,
+   "latex_excerpt": "p+\\frac13\\tr\\bar{\\bs\\sigma}_s =\\frac{\\tr\\bs\\sigma^{\\prime}}{3\\phi_s}",
+   "implementations": [],
+   "notes": "Theory step (energy conjugacy / Legendre transform); no energy is evaluated in code, only the resulting closed-form stresses."
+  },
+  {
+   "label": "eq:total-stress-pressure-potential",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 246,
+   "latex_excerpt": "\\mbf P =\\left.\\pder{\\left(W^{\\prime}-pJ\\right)}{\\mbf F}\\right|_p",
+   "implementations": [],
+   "notes": "Derivation identity identifying the Biot coefficient from the pressure Legendre potential; not separately evaluated."
+  },
+  {
+   "label": "eq:legendre-pressure-volume-conjugate",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 250,
+   "latex_excerpt": "\\left.\\pder{W^{\\prime}}{p}\\right|_{\\mbf F} =\\phi_{s0}\\bar J",
+   "implementations": [],
+   "notes": "Derivation identity identifying the Biot coefficient from the pressure Legendre potential; not separately evaluated."
+  },
+  {
+   "label": "eq:legendre-mixed-pressure-deformation-derivative",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 258,
+   "latex_excerpt": "\\left.\\pder{\\mbf P}{p}\\right|_{\\mbf F} =\\left.\\pder{\\left(\\phi_{s0}\\bar J-J\\right)}{\\mbf F}\\right|_p",
+   "implementations": [],
+   "notes": "Derivation identity identifying the Biot coefficient from the pressure Legendre potential; not separately evaluated."
+  },
+  {
+   "label": "eq:legendre-biot-pressure-tangent",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 261,
+   "latex_excerpt": "=-BJ\\mbf F^{-T}",
+   "implementations": [],
+   "notes": "Derivation identity identifying the Biot coefficient from the pressure Legendre potential; not separately evaluated."
+  },
+  {
+   "label": "eq:total-stress-pressure-tangent",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 269,
+   "latex_excerpt": "\\left.\\pder{\\bs\\sigma}{p}\\right|_{\\mbf F,\\mbf F^p} =-B\\mbf I",
+   "implementations": [],
+   "notes": "Pressure tangent of the total stress is not formed explicitly; AD differentiates the stress and validation/scripts/check_implicit_poroplastic.py checks it."
+  },
+  {
+   "label": "eq:reference-momentum-balance",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 285,
+   "latex_excerpt": "\\nabla_{\\mbf X}\\mathbin{\\cdot} \\left(\\mbf P^{\\prime\\prime}-BpJ\\mbf F^{-T}\\right) +J\\rho\\mbf g=\\mbf0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceSolidStressMaterial.C",
+     "line": 113,
+     "line_end": 117,
+     "object": "ADReferenceSolidStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Forms the total first Piola stress P'' - B p J F^{-T} whose reference divergence is balanced.",
+     "confidence": "high",
+     "anchor_text": "_prime_first_piola[_qp] ="
+    },
+    {
+     "file": "moose_app/src/kernels/ReferenceBalance.C",
+     "line": 7,
+     "line_end": 7,
+     "object": "ReferenceBalance",
+     "method": "ReferenceMomentum::computeQpResidual",
+     "role": "Weak (integrated-by-parts) form Grad(test):P of the balance; no body-force term is assembled (zero gravity in the reported problems).",
+     "confidence": "medium",
+     "anchor_text": "ADReal ReferenceMomentum::computeQpResidual(){ADReal r=0;for(unsigned j=0;j<3;++j)r+=_grad_test[_i][_qp](j)*_P[_qp](_component,j);return r;}"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:inelastic-kinematic-splits",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 316,
+   "latex_excerpt": "\\bar{\\mbf F}=\\bar{\\mbf F}^e\\bar{\\mbf F}^p, \\qquad \\mbf A=\\mbf A^e\\mbf A^p, \\qquad \\det\\bar{\\mbf F}^p=1, \\qquad \\mbf A^e=(a^e)^{1/3}\\mbf I, \\qquad \\mbf A^p=(a^p)^{1/3}\\mbf I",
+   "implementations": [],
+   "notes": "Kinematic definition: the code stores only the aggregate F^p and F^e = F (F^p)^{-1}; the mineral and true-plastic factors are reconstructed identities, not computed."
+  },
+  {
+   "label": "eq:aggregate-plastic-split",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 325,
+   "latex_excerpt": "\\mbf F=\\mbf F^e\\mbf F^p, \\qquad \\mbf F^e=(a^e)^{1/3}\\bar{\\mbf F}^e, \\qquad \\mbf F^p=(a^p)^{1/3}\\bar{\\mbf F}^p, \\qquad \\det\\mbf F^p=a^p",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 124,
+     "line_end": 126,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Updates F^p, evaluates a^p = det F^p and F^e = F (F^p)^{-1}.",
+     "confidence": "high",
+     "anchor_text": "s.Fp = multiply(exponential(W), Fpold);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:elastic-logarithmic-volume-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 360,
+   "latex_excerpt": "\\delta\\ln J^e=\\frac{\\delta J^e}{J^e}",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:elastic-volume-variation-trace",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 363,
+   "latex_excerpt": "=\\tr\\left[\\delta\\mbf F^e(\\mbf F^e)^{-1}\\right]",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:elastic-spherical-deformation-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 371,
+   "latex_excerpt": "\\delta\\mbf F^e(\\mbf F^e)^{-1} =\\frac13\\delta\\ln J^e\\,\\mbf I",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:fixed-plastic-log-volume-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 383,
+   "latex_excerpt": "\\delta\\ln J^e=\\delta\\ln J, \\qquad \\delta a^p=0",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:elastic-volumetric-deformation-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 389,
+   "latex_excerpt": "\\delta\\mbf F^e=\\frac13\\mbf F^e\\,\\delta\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:fixed-plastic-deformation-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 395,
+   "latex_excerpt": "\\delta\\mbf F=\\delta\\mbf F^e\\mbf F^p",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:total-volumetric-deformation-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 398,
+   "latex_excerpt": "=\\frac13\\mbf F\\,\\delta\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:elastic-shape-variation-expansion",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 406,
+   "latex_excerpt": "\\delta\\left[(J^e)^{-1/3}\\mbf F^e\\right] =(J^e)^{-1/3}\\left(\\delta\\mbf F^e -\\frac13\\mbf F^e\\,\\delta\\ln J^e\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:elastic-shape-variation-zero",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 408,
+   "latex_excerpt": "=\\mbf0",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-energy-first-piola-work",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 426,
+   "latex_excerpt": "\\delta W^{\\prime\\prime} =\\mbf P^{\\prime\\prime}:\\delta\\mbf F",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-energy-contraction-work",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 430,
+   "latex_excerpt": "=\\frac13\\left(\\mbf P^{\\prime\\prime}:\\mbf F\\right) \\delta\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-energy-volumetric-work",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 434,
+   "latex_excerpt": "=\\frac13\\tr\\left(\\mbf P^{\\prime\\prime}\\mbf F^T\\right) \\delta\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-energy-cauchy-work",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 437,
+   "latex_excerpt": "=\\frac J3\\tr\\bs\\sigma^{\\prime\\prime}\\,\\delta\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-kirchhoff-volume-convention",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 448,
+   "latex_excerpt": "\\bs\\tau^{\\prime\\prime}\\equiv\\mbf P^{\\prime\\prime}\\mbf F^T =J\\bs\\sigma^{\\prime\\prime}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 153,
+     "line_end": 153,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "tau = P_e (F^e)^T with P_e the double-prime stress relative to F^e, which equals P'' F^T before the (1-B)pJ correction is added.",
+     "confidence": "medium",
+     "anchor_text": "s.tau = multiply(Pe, transpose(s.Fe));"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:drained-logarithmic-energy-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 462,
+   "latex_excerpt": "\\delta W^{\\prime\\prime} =\\delta\\left[\\frac K2(\\ln J^e)^2\\right]",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-logarithmic-energy-variation-result",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 465,
+   "latex_excerpt": "=K\\ln J^e\\,\\delta\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-volumetric-energy-derivative",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 474,
+   "latex_excerpt": "\\left.\\frac13\\tr\\bs\\tau^{\\prime\\prime}\\right|_{p=0} =K\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:mineral-volumetric-reference-energy",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 484,
+   "latex_excerpt": "\\bar W_s(\\bar J)=\\frac{K_s}{2}(\\ln\\bar J)^2",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:mineral-spherical-deformation-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 496,
+   "latex_excerpt": "\\delta\\bar{\\mbf F}^e(\\bar{\\mbf F}^e)^{-1} =\\frac13\\frac{\\delta\\bar J}{\\bar J}\\mbf I",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:mineral-volumetric-deformation-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 503,
+   "latex_excerpt": "\\delta\\bar{\\mbf F}^e =\\frac13\\bar{\\mbf F}^e\\frac{\\delta\\bar J}{\\bar J}",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:mineral-volumetric-stress-work",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 522,
+   "latex_excerpt": "\\delta\\bar W_s =\\bar J\\bar{\\bs\\sigma}_s: \\left[\\delta\\bar{\\mbf F}^e(\\bar{\\mbf F}^e)^{-1}\\right]",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:mineral-volumetric-work-substitution",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 525,
+   "latex_excerpt": "=\\bar J\\bar{\\bs\\sigma}_s: \\left(\\frac13\\mbf I\\frac{\\delta\\bar J}{\\bar J}\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:mineral-volumetric-work-trace",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 528,
+   "latex_excerpt": "=\\frac13\\tr\\bar{\\bs\\sigma}_s\\,\\delta\\bar J",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:mineral-logarithmic-energy-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 534,
+   "latex_excerpt": "\\delta\\bar W_s =\\frac{K_s}{2}\\,2\\ln\\bar J\\frac{\\delta\\bar J}{\\bar J}",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:logarithmic-mineral-energy-derivative",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 537,
+   "latex_excerpt": "=\\frac{K_s\\ln\\bar J}{\\bar J}\\,\\delta\\bar J",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:matched-logarithmic-mineral-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 544,
+   "latex_excerpt": "\\frac13\\tr\\bar{\\bs\\sigma}_s=\\frac{K_s\\ln\\bar J}{\\bar J}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C",
+     "line": 96,
+     "line_end": 96,
+     "object": "ADVolumetricBarotropicSkeletonStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Mineral effective pressure -K_s ln(Jbar)/Jbar, the negative of (1/3) tr sigma_bar_s.",
+     "confidence": "high",
+     "anchor_text": "_mineral_effective_pressure[_qp] = -_mineral_bulk_modulus * log(z) / z;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:constitutive-phase-stress-sum",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 563,
+   "latex_excerpt": "\\bs\\sigma=\\phi_s\\bar{\\bs\\sigma}_s-(1-\\phi_s)p\\mbf I",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:constitutive-single-prime-phase-substitution",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 570,
+   "latex_excerpt": "\\bs\\sigma^{\\prime} =\\phi_s\\bar{\\bs\\sigma}_s-(1-\\phi_s)p\\mbf I+p\\mbf I",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:constitutive-single-prime-phase-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 573,
+   "latex_excerpt": "=\\phi_s\\left(\\bar{\\bs\\sigma}_s+p\\mbf I\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:constitutive-single-prime-phase-trace",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 580,
+   "latex_excerpt": "\\frac13\\tr\\bs\\sigma^{\\prime} =\\phi_s\\left(\\frac13\\tr\\bar{\\bs\\sigma}_s+p\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:constitutive-kirchhoff-intrinsic-stress-trace",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 588,
+   "latex_excerpt": "\\frac13\\tr\\bs\\tau^{\\prime} =J\\phi_s\\left(\\frac13\\tr\\bar{\\bs\\sigma}_s+p\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:constitutive-kirchhoff-mineral-substitution",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 591,
+   "latex_excerpt": "=J\\phi_s\\left(p+\\frac{K_s\\ln\\bar J}{\\bar J}\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:constitutive-kirchhoff-solid-mass-substitution",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 595,
+   "latex_excerpt": "=\\phi_{s0}\\bar J \\left(p+\\frac{K_s\\ln\\bar J}{\\bar J}\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:constitutive-single-prime-mineral-trace",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 598,
+   "latex_excerpt": "=\\phi_{s0}\\left(p\\bar J+K_s\\ln\\bar J\\right)",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:coupled-volume-energy-work",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 612,
+   "latex_excerpt": "\\delta W_s =\\frac13\\tr\\bs\\tau^{\\prime}\\,\\delta\\ln J^e -\\phi_{s0}p\\,\\delta\\bar J",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:contact-pressure-mineral-work-split",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 617,
+   "latex_excerpt": "=\\frac13\\tr\\bs\\tau^{\\prime}\\,\\delta\\ln a^e +\\phi_{s0}\\left(\\frac13\\tr\\bar{\\bs\\sigma}_s+p\\right)\\delta\\bar J -\\phi_{s0}p\\,\\delta\\bar J",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:distention-mineral-energy-work",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 621,
+   "latex_excerpt": "=\\frac13\\tr\\bs\\tau^{\\prime}\\,\\delta\\ln a^e +\\phi_{s0}\\frac13\\tr\\bar{\\bs\\sigma}_s\\,\\delta\\bar J",
+   "implementations": [],
+   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
+  },
+  {
+   "label": "eq:drained-mineral-volume-matching",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 652,
+   "latex_excerpt": "K\\ln J^e=\\phi_{s0}K_s\\ln\\bar J",
+   "implementations": [],
+   "notes": "Derivation step reducing the matched energy to the scalar mineral residual eq:verification-mineral-factors, which is what the code solves."
+  },
+  {
+   "label": "eq:drained-distention-volume-matching",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 654,
+   "latex_excerpt": "\\ln a^e=\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step reducing the matched energy to the scalar mineral residual eq:verification-mineral-factors, which is what the code solves."
+  },
+  {
+   "label": "eq:distention-mineral-volumetric-energy",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 665,
+   "latex_excerpt": "W_{s,\\mathrm{vol}}(J^e,\\bar J) =\\frac{K}{2\\left(1-K/(\\phi_{s0}K_s)\\right)} \\left[\\ln\\left(\\frac{J^e}{\\bar J}\\right)\\right]^2 +\\frac{\\phi_{s0}K_s}{2}(\\ln\\bar J)^2",
+   "implementations": [],
+   "notes": "Stored energy is not evaluated in C++; the code uses its closed-form derivatives (stresses and the mineral residual). validation/scripts/check_implicit_poroplastic.py differences the energy independently."
+  },
+  {
+   "label": "eq:matched-energy-density-derivative",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 689,
+   "latex_excerpt": "\\left.\\pder{W_{s,\\mathrm{vol}}}{\\bar J}\\right|_{J^e} =-\\frac{K\\ln(J^e/\\bar J)} {\\left(1-K/(\\phi_{s0}K_s)\\right)\\bar J} +\\frac{\\phi_{s0}K_s\\ln\\bar J}{\\bar J}",
+   "implementations": [],
+   "notes": "Derivation step reducing the matched energy to the scalar mineral residual eq:verification-mineral-factors, which is what the code solves."
+  },
+  {
+   "label": "eq:constitutive-characteristic-volume-relation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 698,
+   "latex_excerpt": "p\\bar J+K_s\\ln\\bar J =\\frac{KK_s}{\\phi_{s0}K_s-K}\\ln\\left(\\frac{J^e}{\\bar J}\\right)",
+   "implementations": [],
+   "notes": "Derivation step reducing the matched energy to the scalar mineral residual eq:verification-mineral-factors, which is what the code solves."
+  },
+  {
+   "label": "eq:verification-mineral-factors",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 709,
+   "latex_excerpt": "\\boxed{ K_s\\ln\\bar J +\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)p\\bar J -\\frac{K}{\\phi_{s0}}\\ln J^e=0.}",
+   "implementations": [
+    {
+     "file": "moose_app/include/utils/MatchedLogMineralState.h",
+     "line": 57,
+     "line_end": 58,
+     "object": "MatchedLogMineralState",
+     "method": "matchedLogMineralVolume",
+     "role": "AD Newton polishing of the scalar residual ln Jbar + (1-K/(phi_s0 K_s)) p Jbar/K_s - (K/(phi_s0 K_s)) ln J^e = 0 (the boxed residual divided by K_s) after raw bisection.",
+     "confidence": "high",
+     "anchor_text": "x -= (x + alpha * pressure * exp(x) / Ks - k * log(J)) /"
+    },
+    {
+     "file": "moose_app/src/materials/ADPoroplasticPoreVolumeMaterial.C",
+     "line": 51,
+     "line_end": 52,
+     "object": "ADPoroplasticPoreVolumeMaterial",
+     "method": "computeQpProperties",
+     "role": "Residual diagnostic of the mineral closure at J^e = J/a^p, scaled by 1/K_s.",
+     "confidence": "high",
+     "anchor_text": "_eos[_qp] = log(z) + alpha * _p[_qp] * z / _Ks -"
+    },
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 202,
+     "line_end": 204,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Elastic-state residual diagnostic (sign reversed and scaled by 1/K_s, J^e = J).",
+     "confidence": "medium",
+     "anchor_text": "_mineral_eos_residual[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:fixed-mineral-volume-pressure-variation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 728,
+   "latex_excerpt": "\\delta p= \\frac{K}{\\phi_{s0}\\left(1-K/(\\phi_{s0}K_s)\\right)\\bar J} \\delta\\ln J^e",
+   "implementations": [],
+   "notes": "Derivation step reducing the matched energy to the scalar mineral residual eq:verification-mineral-factors, which is what the code solves."
+  },
+  {
+   "label": "eq:elastic-mineral-pressure",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 741,
+   "latex_excerpt": "\\bar p_s(\\bar\\rho_s,J^e) =\\frac{(K/\\phi_{s0})\\ln J^e-K_s\\ln\\bar J} {\\left(1-K/(\\phi_{s0}K_s)\\right)\\bar J}=p",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 202,
+     "line_end": 204,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "The code never inverts the law for p; this residual is the same closure solved for Jbar, of which the pressure expression is an algebraic rearrangement.",
+     "confidence": "low",
+     "anchor_text": "_mineral_eos_residual[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:trace-mineral-stability-domain",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 757,
+   "latex_excerpt": "K_s+\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)p\\bar J>0",
+   "implementations": [
+    {
+     "file": "moose_app/include/utils/MatchedLogMineralState.h",
+     "line": 60,
+     "line_end": 63,
+     "object": "MatchedLogMineralState",
+     "method": "matchedLogMineralVolume",
+     "role": "Rejects roots outside the positive-modulus branch: 1 + (1-K/(phi_s0 K_s)) p Jbar/K_s > 0, i.e. K_s + (1-K/(phi_s0 K_s)) p Jbar > 0.",
+     "confidence": "high",
+     "anchor_text": "if (!(MetaPhysicL::raw_value(z) > 0.0) ||"
+    },
+    {
+     "file": "moose_app/include/utils/MatchedLogMineralState.h",
+     "line": 27,
+     "line_end": 31,
+     "object": "MatchedLogMineralState",
+     "method": "matchedLogMineralVolume",
+     "role": "For tensile pressure, bounds the bracket at the turning point where the stability condition fails.",
+     "confidence": "medium",
+     "anchor_text": "if (a < 0.0)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:solid-pressure-implicit-tangent",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 783,
+   "latex_excerpt": "\\left[\\frac{K_s}{\\bar J} +\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)p\\right] \\left.\\pder{\\bar J}{J}\\right|_{p,\\mbf F^p} =\\frac{K}{\\phi_{s0}J}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADConstrainedSkeletonBiotMaterial.C",
+     "line": 343,
+     "line_end": 348,
+     "object": "ADConstrainedSkeletonBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Solves the local constraint system R_y dy/dJ = -R_J for the state tangents; with the mineral residual derivatives this is the implicit relation for dJbar/dJ.",
+     "confidence": "medium",
+     "anchor_text": "rhs[i] = -(*_constraint_jacobian_derivatives[i])[_qp];"
+    },
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 190,
+     "line_end": 193,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Supplies the mineral residual derivatives D/(K_s rhobar_ratio) and K/(phi_s0 K_s J) that form the implicit tangent relation.",
+     "confidence": "medium",
+     "anchor_text": "_mineral_eos_intrinsic_density_derivative[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:solid-density-eos-tangent",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 788,
+   "latex_excerpt": "\\left.\\pder{\\bar J}{J}\\right|_{p,\\mbf F^p} =\\frac{K\\bar J} {\\phi_{s0}J\\left[K_s+\\left(1-\\dfrac{K}{\\phi_{s0}K_s}\\right)p\\bar J\\right]}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 197,
+     "line_end": 198,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Closed form dJbar/dJ = K Jbar / (phi_s0 J D) with D = K_s + (1-K/(phi_s0 K_s)) p Jbar.",
+     "confidence": "high",
+     "anchor_text": "_intrinsic_specific_volume_jacobian_tangent[_qp] ="
+    },
+    {
+     "file": "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C",
+     "line": 93,
+     "line_end": 94,
+     "object": "ADVolumetricBarotropicSkeletonStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Same closed-form tangent z_J, used for the mineral-pressure derivative.",
+     "confidence": "high",
+     "anchor_text": "const ADReal z_J = _skeleton_bulk_modulus * z /"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:poroplastic-biot-correction",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 795,
+   "latex_excerpt": "\\boxed{B=1-\\frac{K\\bar J} {J\\left[K_s+\\left(1-\\dfrac{K}{\\phi_{s0}K_s}\\right)p\\bar J\\right]}.}",
+   "implementations": [
+    {
+     "file": "moose_app/include/utils/MatchedLogMineralState.h",
+     "line": 75,
+     "line_end": 76,
+     "object": "MatchedLogMineralState",
+     "method": "matchedLogBiotCoefficient",
+     "role": "Closed form B = 1 - K Jbar / (J [K_s + (1-K/(phi_s0 K_s)) p Jbar]).",
+     "confidence": "high",
+     "anchor_text": "return 1.0 - K * mineral_volume /"
+    },
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 136,
+     "line_end": 136,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Evaluates B at the current plastic mineral state with total J in the denominator.",
+     "confidence": "high",
+     "anchor_text": "s.B = matchedLogBiotCoefficient(J, p, z, c.K, c.Ks, c.phi0);"
+    },
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 199,
+     "line_end": 201,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Production elastic Biot coefficient from the same closed form at the matched mineral state.",
+     "confidence": "high",
+     "anchor_text": "_biot_coefficient[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:biot-solid-volume-fraction-form",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 812,
+   "latex_excerpt": "B=1-\\frac{KK_s\\phi_{s0}\\phi_s} {\\phi_{s0}^2K_s^2+(\\phi_{s0}K_s-K)pJ\\phi_s}",
+   "implementations": [],
+   "notes": "Algebraically equivalent alternative form of eq:poroplastic-biot-correction; the code evaluates only the mineral-volume form (checked in validation/scripts/check_stress_trace_biot_fraction.py)."
+  },
+  {
+   "label": "eq:biot-porosity-form",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 819,
+   "latex_excerpt": "B=1-\\frac{KK_s(1-\\phi_0)(1-\\phi)} {(1-\\phi_0)^2K_s^2+\\left[(1-\\phi_0)K_s-K\\right]pJ(1-\\phi)}",
+   "implementations": [],
+   "notes": "Algebraically equivalent alternative form of eq:poroplastic-biot-correction; the code evaluates only the mineral-volume form (checked in validation/scripts/check_stress_trace_biot_fraction.py)."
+  },
+  {
+   "label": "eq:coupled-skeleton-mineral-energy",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 852,
+   "latex_excerpt": "\\quad+\\frac{K}{2\\left(1-K/(\\phi_{s0}K_s)\\right)} \\left[\\ln\\left(\\frac{J^e}{\\bar J}\\right)\\right]^2 +\\frac{\\phi_{s0}K_s}{2}(\\ln\\bar J)^2",
+   "implementations": [],
+   "notes": "Stored energy is not evaluated in C++; the code uses its closed-form derivatives (stresses and the mineral residual). validation/scripts/check_implicit_poroplastic.py differences the energy independently."
+  },
+  {
+   "label": "eq:single-prime-stress-from-energy",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 864,
+   "latex_excerpt": "\\bs\\tau^{\\prime} =G(J^e)^{-2/3} \\operatorname{dev}\\left(\\mbf F^e(\\mbf F^e)^T\\right) +\\frac{K}{1-K/(\\phi_{s0}K_s)} \\ln\\left(\\frac{J^e}{\\bar J}\\right)\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 149,
+     "line_end": 156,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Evaluates the equivalent matched form of tau' (second line of the display) rather than the ln(J^e/Jbar) energy-derivative form.",
+     "confidence": "medium",
+     "anchor_text": "const T volumetric = c.K * (logJe + alpha * p * p * z * z / (c.Ks * D));"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:matched-logarithmic-single-prime-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 869,
+   "latex_excerpt": "=G(J^e)^{-2/3} \\operatorname{dev}\\left(\\mbf F^e(\\mbf F^e)^T\\right) +K\\left(\\ln J^e+\\frac{p\\bar J}{K_s}\\right)\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 149,
+     "line_end": 156,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "tau' = P_e (F^e)^T + (1-B)pJ I with P_e = G (J^e)^{-2/3}(F^e - I1/3 F^{e,-T}) + K[ln J^e + (1-K/(phi_s0K_s)) p^2 Jbar^2/(K_s D)] F^{e,-T}; the sum reduces to K(ln J^e + p Jbar/K_s) I volumetrically.",
+     "confidence": "high",
+     "anchor_text": "const T volumetric = c.K * (logJe + alpha * p * p * z * z / (c.Ks * D));"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:matched-logarithmic-double-prime-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 882,
+   "latex_excerpt": "\\quad+\\left\\{K\\ln J^e +\\left[\\frac{K\\bar J}{K_s}-(1-B)J\\right]p\\right\\}\\mbf F^{-T}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C",
+     "line": 99,
+     "line_end": 101,
+     "object": "ADVolumetricBarotropicSkeletonStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Elastic P'' (J^e = J): drained Neo-Hookean/log part from lines 80-82 plus K(1-K/(phi_s0K_s)) p^2 Jbar^2/(K_s D) F^{-T}, algebraically equal to [K Jbar/K_s - (1-B)J] p F^{-T}.",
+     "confidence": "high",
+     "anchor_text": "_effective_first_piola[_qp] = skeleton_first_piola +"
+    },
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 149,
+     "line_end": 152,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Plastic branch: the same double-prime stress evaluated relative to F^e (P_e = P'' (F^p)^T).",
+     "confidence": "medium",
+     "anchor_text": "const T volumetric = c.K * (logJe + alpha * p * p * z * z / (c.Ks * D));"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:drained-double-prime-stress-definition",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 901,
+   "latex_excerpt": "\\bs\\sigma^{\\prime\\prime}_d(\\mbf F,\\mbf F^p) \\equiv\\left.\\bs\\sigma^{\\prime\\prime}(\\mbf F,p,\\mbf F^p)\\right|_{p=0}",
+   "implementations": [],
+   "notes": "Interpretive rearrangement with the finite drained multiplier alpha; alpha is not computed in code."
+  },
+  {
+   "label": "eq:drained-double-prime-stress-law",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 906,
+   "latex_excerpt": "=\\frac{G}{J}(J^e)^{-2/3} \\operatorname{dev}\\left(\\mbf F^e(\\mbf F^e)^T\\right) +\\frac{K}{J}\\ln J^e\\,\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C",
+     "line": 80,
+     "line_end": 82,
+     "object": "ADVolumetricBarotropicSkeletonStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Drained (p = 0) first Piola stress G J^{-2/3}(F - I1/3 F^{-T}) + K ln J F^{-T}, the Piola form of sigma''_d for elastic states.",
+     "confidence": "medium",
+     "anchor_text": "const ADRankTwoTensor skeleton_first_piola ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:finite-drained-pressure-multiplier",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 918,
+   "latex_excerpt": "\\alpha\\equiv 1-\\frac{\\bar{J} K}{JK_s}",
+   "implementations": [],
+   "notes": "Interpretive rearrangement with the finite drained multiplier alpha; alpha is not computed in code."
+  },
+  {
+   "label": "eq:double-prime-drained-pressure-split",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 930,
+   "latex_excerpt": "\\bs\\sigma^{\\prime\\prime} =\\bs\\sigma^{\\prime\\prime}_d+(B-\\alpha)p\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C",
+     "line": 99,
+     "line_end": 101,
+     "object": "ADVolumetricBarotropicSkeletonStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Adds (B-alpha) p J F^{-T} = K(1-K/(phi_s0K_s)) p^2 Jbar^2/(K_s D) F^{-T} to the drained stress: Piola form of sigma'' = sigma''_d + (B-alpha) p I.",
+     "confidence": "medium",
+     "anchor_text": "_effective_first_piola[_qp] = skeleton_first_piola +"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:total-stress-drained-pressure-split",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 933,
+   "latex_excerpt": "\\boxed{\\bs\\sigma=\\bs\\sigma^{\\prime\\prime}_d-\\alpha p\\mbf I}",
+   "implementations": [],
+   "notes": "Interpretive rearrangement with the finite drained multiplier alpha; alpha is not computed in code."
+  },
+  {
+   "label": "eq:single-prime-drained-pressure-split",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 936,
+   "latex_excerpt": "\\bs\\sigma^{\\prime} =\\bs\\sigma^{\\prime\\prime}_d+(1-\\alpha)p\\mbf I",
+   "implementations": [],
+   "notes": "Interpretive rearrangement with the finite drained multiplier alpha; alpha is not computed in code."
+  },
+  {
+   "label": "eq:biot-tangent-finite-pressure-multiplier",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 951,
+   "latex_excerpt": "B=\\alpha+p\\left.\\pder{\\alpha}{p}\\right|_{\\mbf F,\\mbf F^p}",
+   "implementations": [],
+   "notes": "Interpretive rearrangement with the finite drained multiplier alpha; alpha is not computed in code."
+  },
+  {
+   "label": "eq:double-prime-cauchy-push-forward",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1008,
+   "latex_excerpt": "\\bs\\sigma^{\\prime\\prime} =J^{-1}\\mbf P^{\\prime\\prime}\\mbf F^T",
+   "implementations": [],
+   "notes": "Push-forward definition; the code stays in first Piola / Kirchhoff form."
+  },
+  {
+   "label": "eq:matched-logarithmic-double-prime-cauchy-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1014,
+   "latex_excerpt": "\\quad+\\left\\{\\frac{K}{J}\\ln J^e +\\left[\\frac{K\\bar J}{JK_s}-(1-B)\\right]p\\right\\}\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C",
+     "line": 99,
+     "line_end": 101,
+     "object": "ADVolumetricBarotropicSkeletonStressMaterial",
+     "method": "computeQpProperties",
+     "role": "Only the first Piola form P'' is evaluated; the Cauchy form follows by push-forward and is not formed in code.",
+     "confidence": "low",
+     "anchor_text": "_effective_first_piola[_qp] = skeleton_first_piola +"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:biot-limit-infinitesimal-strain",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1022,
+   "latex_excerpt": "\\bs\\varepsilon=\\frac12\\left[ \\nabla_{\\mbf X}\\mbf u_s+(\\nabla_{\\mbf X}\\mbf u_s)^T\\right]",
+   "implementations": [],
+   "notes": "Small-strain limiting case used for the analytical comparison; the application retains finite-deformation kinematics."
+  },
+  {
+   "label": "eq:biot-limit-logarithmic-volume",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1027,
+   "latex_excerpt": "\\ln J^e\\simeq\\tr\\bs\\varepsilon",
+   "implementations": [],
+   "notes": "Small-strain limiting case used for the analytical comparison; the application retains finite-deformation kinematics."
+  },
+  {
+   "label": "eq:biot-limit-isochoric-strain",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1031,
+   "latex_excerpt": "\\operatorname{dev}\\left(\\mbf F^e(\\mbf F^e)^T\\right) \\simeq2\\operatorname{dev}\\bs\\varepsilon",
+   "implementations": [],
+   "notes": "Small-strain limiting case used for the analytical comparison; the application retains finite-deformation kinematics."
+  },
+  {
+   "label": "eq:biot-limit-effective-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1043,
+   "latex_excerpt": "\\bs\\sigma^{\\prime\\prime} \\simeq2G\\operatorname{dev}\\bs\\varepsilon +K\\tr\\bs\\varepsilon\\,\\mbf I",
+   "implementations": [],
+   "notes": "Small-strain limiting case used for the analytical comparison; the application retains finite-deformation kinematics."
+  },
+  {
+   "label": "eq:biot-limit-total-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1048,
+   "latex_excerpt": "\\bs\\sigma \\simeq2G\\operatorname{dev}\\bs\\varepsilon +K\\tr\\bs\\varepsilon\\,\\mbf I-B_0p\\mbf I",
+   "implementations": [],
+   "notes": "Small-strain limiting case used for the analytical comparison; the application retains finite-deformation kinematics."
+  },
+  {
+   "label": "eq:kirchhoff-stress-definition",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1084,
+   "latex_excerpt": "\\bs\\tau^{\\prime} =\\mbf P^{\\prime}\\mbf F^T",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 175,
+     "line_end": 178,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Code computes tau' first and recovers the Piola stress from P = (tau' - pJ I) F^{-T}, the inverse of tau' = P' F^T.",
+     "confidence": "medium",
+     "anchor_text": "auto total_tau = s.tau;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:single-prime-kirchhoff-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1087,
+   "latex_excerpt": "\\bs\\tau^{\\prime}=\\mbf P^{\\prime\\prime}\\mbf F^T+(1-B)pJ\\mbf I",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 153,
+     "line_end": 156,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "tau' = P'' F^T + (1-B) p J I (P_e (F^e)^T = P'' F^T).",
+     "confidence": "high",
+     "anchor_text": "s.tau = multiply(Pe, transpose(s.Fe));"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:complete-mandel-driving-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1090,
+   "latex_excerpt": "\\mbf M^{\\prime}=(\\mbf F^e)^T \\bs\\tau^{\\prime}(\\mbf F^e)^{-T}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 157,
+     "line_end": 157,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "M' = (F^e)^T tau' (F^e)^{-T}.",
+     "confidence": "high",
+     "anchor_text": "const auto M = multiply(multiply(transpose(s.Fe), s.tau), FeinvT);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:mandel-driving-stress",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1095,
+   "latex_excerpt": "\\mbf S=\\operatorname{dev}\\mbf M^{\\prime} =(\\mbf F^e)^T \\operatorname{dev}\\bs\\tau^{\\prime}(\\mbf F^e)^{-T}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 158,
+     "line_end": 161,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Deviatoric part S = dev M' by adding the mean back to the diagonal.",
+     "confidence": "high",
+     "anchor_text": "s.mean = -(M[0] + M[4] + M[8]) / 3.;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:finite-plastic-stress-invariants",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1130,
+   "latex_excerpt": "p^{\\prime}=-\\frac{1}{3}\\tr\\bs\\tau^{\\prime}, \\qquad q=\\sqrt{\\frac{3}{2}\\mbf S:\\mbf S}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 158,
+     "line_end": 165,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "p' = -tr(M')/3 (= -tr tau'/3) and q = sqrt(3/2 S:S).",
+     "confidence": "high",
+     "anchor_text": "s.mean = -(M[0] + M[4] + M[8]) / 3.;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:dp-yield-observable",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1138,
+   "latex_excerpt": "f=q-Mp^{\\prime}-c\\leq0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 166,
+     "line_end": 167,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "f = q - M p' - c(gamma) at the trial/iterated state.",
+     "confidence": "high",
+     "anchor_text": "s.yield = s.q - c.M * s.mean - c.cohesion -"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:dp-flow",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1142,
+   "latex_excerpt": "\\dot{\\mbf F}^p(\\mbf F^p)^{-1} =\\dot\\gamma\\left(\\frac{3\\mbf S}{2q}+\\frac{\\beta}{3}\\mbf I\\right)",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 171,
+     "line_end": 172,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Discrete flow residual Delta^p - Delta gamma (3S/(2q) + beta/3 I) for the six symmetric increment components.",
+     "confidence": "medium",
+     "anchor_text": "const T direction = raw_value(s.q) > 1.e-20 ? 1.5 * dev[index[k]] / s.q : T(0.);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:plastic-complementarity",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1145,
+   "latex_excerpt": "\\dot\\gamma\\geq0, \\qquad \\dot\\gamma f=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 342,
+     "line_end": 342,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Activates the return only when the trial f > 0 (elastic otherwise, Delta gamma = 0).",
+     "confidence": "medium",
+     "anchor_text": "if (!_initializing && raw_value(state.yield) > 1.e-11 * _G)"
+    },
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 384,
+     "line_end": 384,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Line search accepts only Delta gamma >= 0.",
+     "confidence": "medium",
+     "anchor_text": "if (raw_value(trial[6]) >= 0.)"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:plastic-isotropic-hardening",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1158,
+   "latex_excerpt": "c(\\gamma)=c_0+H\\gamma, \\qquad c_0\\geq0,\\quad H\\geq0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 166,
+     "line_end": 167,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Cohesion c = c_0 + H (gamma_n + Delta gamma) inside the yield function.",
+     "confidence": "high",
+     "anchor_text": "s.yield = s.q - c.M * s.mean - c.cohesion -"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:plastic-accumulated-multiplier",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1161,
+   "latex_excerpt": "\\gamma(t)=\\int_0^t\\dot\\gamma(s)\\dd s, \\qquad \\gamma(0)=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 473,
+     "line_end": 473,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Accumulates gamma as the sum of converged increments (time-discrete integral); initial value ln(a^p_0)/beta, zero for a^p_0 = 1.",
+     "confidence": "medium",
+     "anchor_text": "_accumulated[_qp] = (_t_step == 0 ? (_beta > 0. ? std::log(_initial_ap) / _beta : 0.) : _accumulated_old[_qp]) + x[6];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:reconstruct-pore-allocation",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1169,
+   "latex_excerpt": "\\frac{\\dot a^p}{a^p}=\\beta\\dot\\gamma",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADPoroplasticPoreVolumeMaterial.C",
+     "line": 45,
+     "line_end": 45,
+     "object": "ADPoroplasticPoreVolumeMaterial",
+     "method": "computeQpProperties",
+     "role": "Uses ln(a^p_{n+1}/a^p_n) = beta Delta gamma (det exp(Delta^p) = exp(tr Delta^p)) as the discrete plastic log-rate of a^p.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal plastic_log_rate = _dt > 0. ? _beta * _gamma[_qp] / _dt : ADReal(0.);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:plastic-power-conjugacy",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1178,
+   "latex_excerpt": "\\mc D^p =\\mbf M^{\\prime}:\\left[\\dot{\\mbf F}^p(\\mbf F^p)^{-1}\\right]",
+   "implementations": [],
+   "notes": "Dissipation identity; verification-only (validation/scripts/check_implicit_poroplastic.py, check_poroplastic_hardening.py), not evaluated in C++."
+  },
+  {
+   "label": "eq:plastic-power-flow-substitution",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1181,
+   "latex_excerpt": "=\\dot\\gamma\\left( \\frac{3}{2q}\\mbf S:\\mbf S-\\beta p^{\\prime}\\right)",
+   "implementations": [],
+   "notes": "Dissipation identity; verification-only (validation/scripts/check_implicit_poroplastic.py, check_poroplastic_hardening.py), not evaluated in C++."
+  },
+  {
+   "label": "eq:plastic-power",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1183,
+   "latex_excerpt": "=\\dot\\gamma(q-\\beta p^{\\prime})",
+   "implementations": [],
+   "notes": "Dissipation identity; verification-only (validation/scripts/check_implicit_poroplastic.py, check_poroplastic_hardening.py), not evaluated in C++."
+  },
+  {
+   "label": "eq:plastic-dissipation-on-yield",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1186,
+   "latex_excerpt": "\\mc D^p=\\dot\\gamma\\left[c+(M-\\beta)p^{\\prime}\\right]\\geq0",
+   "implementations": [],
+   "notes": "Dissipation identity; verification-only (validation/scripts/check_implicit_poroplastic.py, check_poroplastic_hardening.py), not evaluated in C++."
+  },
+  {
+   "label": "eq:plastic-exponential-update",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1203,
+   "latex_excerpt": "\\mbf F^p_{n+1}=\\exp\\left(\\bs\\Delta^p\\right)\\mbf F^p_n",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 123,
+     "line_end": 124,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Builds the symmetric increment Delta^p from the local unknowns and F^p_{n+1} = exp(Delta^p) F^p_n (scaling-and-squaring exponential, lines 73-97).",
+     "confidence": "high",
+     "anchor_text": "const Matrix<T> W{{x[0], x[3], x[4], x[3], x[1], x[5], x[4], x[5], x[2]}};"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:implicit-plastic-flow-increment",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1206,
+   "latex_excerpt": "\\bs\\Delta^p=\\Delta\\gamma\\left( \\frac{3\\mbf S_{n+1}}{2q_{n+1}}+\\frac{\\beta}{3}\\mbf I\\right)",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 171,
+     "line_end": 172,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Residual x_k - Delta gamma (3 S_{n+1}/(2 q_{n+1}) + beta/3 delta) for the six components of Delta^p.",
+     "confidence": "high",
+     "anchor_text": "const T direction = raw_value(s.q) > 1.e-20 ? 1.5 * dev[index[k]] / s.q : T(0.);"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:discrete-consistency",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1209,
+   "latex_excerpt": "f_{n+1}=0 \\quad\\text{during plastic flow}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 174,
+     "line_end": 174,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "ImplicitPoroplastic::evaluate",
+     "role": "Seventh local residual f_{n+1}/G = 0.",
+     "confidence": "high",
+     "anchor_text": "s.residual[6] = s.yield / c.G;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:discrete-plastic-hardening",
+   "section_file": "sections/finite_deformation_biot.tex",
+   "tex_line": 1216,
+   "latex_excerpt": "\\gamma_{n+1}=\\gamma_n+\\Delta\\gamma",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 473,
+     "line_end": 473,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "gamma_{n+1} = gamma_n + Delta gamma.",
+     "confidence": "high",
+     "anchor_text": "_accumulated[_qp] = (_t_step == 0 ? (_beta > 0. ? std::log(_initial_ap) / _beta : 0.) : _accumulated_old[_qp]) + x[6];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:conservative-solid-density",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 47,
+   "latex_excerpt": "\\rho_s=\\frac{\\rho_{s0}}{J},\\qquad \\phi_s=\\frac{\\phi_{s0}\\bar J}{J}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADBinarySolidSpatialMassMaterial.C",
+     "line": 49,
+     "line_end": 49,
+     "object": "ADBinarySolidSpatialMassMaterial",
+     "method": "computeQpProperties",
+     "role": "rho_s/rho_s0 = 1/J.",
+     "confidence": "high",
+     "anchor_text": "_solid_spatial_mass_ratio[_qp] = 1.0 / _J[_qp];"
+    },
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 152,
+     "line_end": 153,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "phi_s = phi_s0 (rho_s/rho_s0) Jbar = phi_s0 Jbar/J.",
+     "confidence": "high",
+     "anchor_text": "_solid_volume_fraction[_qp] = _reference_solid_volume_fraction *"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:barotropic-fluid-density",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 65,
+   "latex_excerpt": "\\bar\\rho_f(p)=\\bar\\rho_{f0} \\exp\\left(\\frac{p-p_0}{K_f}\\right)",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADBiotPressureStorageMaterial.C",
+     "line": 66,
+     "line_end": 67,
+     "object": "ADBiotPressureStorageMaterial",
+     "method": "computeQpProperties",
+     "role": "rhobar_f = rhobar_f0 exp((p - p_0)/K_f).",
+     "confidence": "high",
+     "anchor_text": "_intrinsic_density[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:reference-fluid-mass-balance",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 78,
+   "latex_excerpt": "\\left.\\pder{}{t}\\right|_{\\mbf X} \\left[\\bar\\rho_f(p)\\left(J-\\phi_{s0}\\bar J\\right)\\right] +\\nabla_{\\mbf X}\\mathbin{\\cdot}\\mbf W_f=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADBiotPressureStorageMaterial.C",
+     "line": 72,
+     "line_end": 73,
+     "object": "ADBiotPressureStorageMaterial",
+     "method": "computeQpProperties",
+     "role": "Stored water mass J (1 - phi_s) rhobar_f = rhobar_f (J - phi_s0 Jbar).",
+     "confidence": "high",
+     "anchor_text": "_reference_accumulation[_qp] ="
+    },
+    {
+     "file": "moose_app/src/kernels/ReferenceBalance.C",
+     "line": 10,
+     "line_end": 10,
+     "object": "ReferenceBalance",
+     "method": "ReferenceFluidMass::computeQpResidual",
+     "role": "Weak form of the balance: test*(m - m_old)/dt - Grad(test).W_f.",
+     "confidence": "high",
+     "anchor_text": "ADReal ReferenceFluidMass::computeQpResidual(){return _test[_i][_qp]*(_mass[_qp]-_old[_qp])/_dt-_grad_test[_i][_qp]*_flux[_qp];}"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:reference-darcy-flux",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 86,
+   "latex_excerpt": "\\mbf W_f=-\\bar\\rho_fJ\\mbf F^{-1} \\frac{\\kappa}{\\mu_f}\\mbf F^{-T}\\nabla_{\\mbf X}p",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADBiotDarcyReferenceFluxMaterial.C",
+     "line": 53,
+     "line_end": 57,
+     "object": "ADBiotDarcyReferenceFluxMaterial",
+     "method": "computeQpProperties",
+     "role": "W_f = -(rhobar_f kappa/mu_f) J F^{-1} F^{-T} Grad p.",
+     "confidence": "high",
+     "anchor_text": "const ADReal mobility = _intrinsic_density[_qp] * _permeability / _viscosity;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:momentum-weak-residual",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 108,
+   "latex_excerpt": "R_u(\\delta\\mbf u) =\\int_{\\Omega_0}\\nabla_{\\mbf X}\\delta\\mbf u: \\mbf P\\,\\dd V_0 -\\int_{\\Gamma_t}\\delta\\mbf u\\mathbin{\\cdot}\\mbf T_0\\dd A_0=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ReferenceBalance.C",
+     "line": 7,
+     "line_end": 7,
+     "object": "ReferenceBalance",
+     "method": "ReferenceMomentum::computeQpResidual",
+     "role": "Volume term Grad(delta u):P for one displacement component; the traction term is supplied by boundary conditions.",
+     "confidence": "high",
+     "anchor_text": "ADReal ReferenceMomentum::computeQpResidual(){ADReal r=0;for(unsigned j=0;j<3;++j)r+=_grad_test[_i][_qp](j)*_P[_qp](_component,j);return r;}"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:fluid-pressure-weak-residual",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 114,
+   "latex_excerpt": "\\quad+\\int_{\\Gamma_f}\\delta p\\,M_f\\dd A_0=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ReferenceBalance.C",
+     "line": 10,
+     "line_end": 10,
+     "object": "ReferenceBalance",
+     "method": "ReferenceFluidMass::computeQpResidual",
+     "role": "Volume terms delta p (m - m_old)/dt - Grad(delta p).W_f; the boundary flux term enters through boundary conditions (zero flux naturally).",
+     "confidence": "high",
+     "anchor_text": "ADReal ReferenceFluidMass::computeQpResidual(){return _test[_i][_qp]*(_mass[_qp]-_old[_qp])/_dt-_grad_test[_i][_qp]*_flux[_qp];}"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:finite-element-spaces",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 119,
+   "latex_excerpt": "\\mbf u^h\\in[\\mathcal Q_2]^2,\\qquad p^h\\in\\mathcal Q_1",
+   "implementations": [],
+   "notes": "Discretization choice made in the input deck (Q2 displacement, Q1 pressure), not in C++."
+  },
+  {
+   "label": "eq:conservative-fluid-mass-step",
+   "section_file": "sections/implicit_ad_implementation.tex",
+   "tex_line": 138,
+   "latex_excerpt": "\\qquad\\simeq \\frac{\\bar\\rho_f(p^n)\\left(J^n-\\phi_{s0}\\bar J^n\\right) -\\bar\\rho_f(p^{n-1})\\left(J^{n-1}-\\phi_{s0}\\bar J^{n-1}\\right)} {\\Delta t}",
+   "implementations": [
+    {
+     "file": "moose_app/src/kernels/ReferenceBalance.C",
+     "line": 10,
+     "line_end": 10,
+     "object": "ReferenceBalance",
+     "method": "ReferenceFluidMass::computeQpResidual",
+     "role": "Backward Euler difference of the complete stored water mass (m^n - m^{n-1})/Delta t.",
+     "confidence": "high",
+     "anchor_text": "ADReal ReferenceFluidMass::computeQpResidual(){return _test[_i][_qp]*(_mass[_qp]-_old[_qp])/_dt-_grad_test[_i][_qp]*_flux[_qp];}"
+    },
+    {
+     "file": "moose_app/src/materials/ADReferenceBalanceState.C",
+     "line": 39,
+     "line_end": 41,
+     "object": "ADReferenceBalanceState",
+     "method": "computeQpProperties",
+     "role": "Stores the current complete water mass at the integration point (old value kept as stateful property) and the discrete rate.",
+     "confidence": "medium",
+     "anchor_text": "_mass[_qp] = _accumulation[_qp];"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:matched-state-mean-increment",
+   "section_file": "sections/poroplastic_results.tex",
+   "tex_line": 79,
+   "latex_excerpt": "\\frac{1}{3}\\tr\\left[\\mbf M^{\\prime}(p)-\\mbf M^{\\prime}(0)\\right] =\\frac{Kp\\bar J(p)}{K_s}",
+   "implementations": [],
+   "notes": "Verification-only: frozen-state pressure probes in validation/scripts/check_matched_state_pressure.py."
+  },
+  {
+   "label": "eq:matched-state-q-increment",
+   "section_file": "sections/poroplastic_results.tex",
+   "tex_line": 81,
+   "latex_excerpt": "q(p)-q(0)=0",
+   "implementations": [],
+   "notes": "Verification-only: frozen-state pressure probes in validation/scripts/check_matched_state_pressure.py."
+  },
+  {
+   "label": "eq:matched-state-yield-increment",
+   "section_file": "sections/poroplastic_results.tex",
+   "tex_line": 83,
+   "latex_excerpt": "f(p)-f(0)=\\frac{MKp\\bar J(p)}{K_s}",
+   "implementations": [],
+   "notes": "Verification-only: frozen-state pressure probes in validation/scripts/check_matched_state_pressure.py."
+  },
+  {
+   "label": "eq:mandel-quarter-domain",
+   "section_file": "sections/mandel_verification.tex",
+   "tex_line": 25,
+   "latex_excerpt": "\\Omega_0=\\left\\{(X,Y):0\\leq X\\leq L,\\ 0\\leq Y\\leq H_0\\right\\}, \\qquad L=1\\ \\mathrm{m}, \\qquad H_0=0.1\\ \\mathrm{m}",
+   "implementations": [],
+   "notes": "Problem geometry and boundary conditions set in the MOOSE input deck (moose_app/test/tests/mandel_implicit_biot/mandel_water_q2_q1.i), not in C++."
+  },
+  {
+   "label": "eq:mandel-symmetry-boundaries",
+   "section_file": "sections/mandel_verification.tex",
+   "tex_line": 31,
+   "latex_excerpt": "u_x(0,Y,t)=0, u_y(X,0,t)=0",
+   "implementations": [],
+   "notes": "Problem geometry and boundary conditions set in the MOOSE input deck (moose_app/test/tests/mandel_implicit_biot/mandel_water_q2_q1.i), not in C++."
+  },
+  {
+   "label": "eq:mandel-fluid-boundaries",
+   "section_file": "sections/mandel_verification.tex",
+   "tex_line": 36,
+   "latex_excerpt": "p(L,Y,t)=0, \\mbf W_f\\mathbin{\\cdot}\\mbf N=0 \\quad\\text{on the remaining fluid boundaries}",
+   "implementations": [],
+   "notes": "Problem geometry and boundary conditions set in the MOOSE input deck (moose_app/test/tests/mandel_implicit_biot/mandel_water_q2_q1.i), not in C++."
+  },
+  {
+   "label": "eq:drained-elastic-biot-volume",
+   "section_file": "sections/mandel_verification.tex",
+   "tex_line": 195,
+   "latex_excerpt": "\\left.B\\right|_{p=0,\\,a^p=1} =1-\\frac{K}{K_s}J^{K/(\\phi_{s0}K_s)-1}",
+   "implementations": [],
+   "notes": "Verification-only closed-form reduction at p = 0, a^p = 1 (validation/scripts/check_stress_trace_biot_fraction.py)."
+  },
+  {
+   "label": "eq:drained-elastic-biot-parameters",
+   "section_file": "sections/mandel_verification.tex",
+   "tex_line": 199,
+   "latex_excerpt": "=1-0.4J^{-5/9} \\quad\\text{for the parameters in \\cref{tab:mandel-parameters}}",
+   "implementations": [],
+   "notes": "Verification-only closed-form reduction at p = 0, a^p = 1 (validation/scripts/check_stress_trace_biot_fraction.py)."
+  },
+  {
+   "label": "eq:poroplastic-loading-tangent",
+   "section_file": "sections/mandel_verification.tex",
+   "tex_line": 421,
+   "latex_excerpt": "\\mc A_{ijkl} =\\left.\\frac{\\mathrm dP_{ij}}{\\mathrm dF_{kl}}\\right|_{p,\\mathrm{active}}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
+     "line": 424,
+     "line_end": 430,
+     "object": "ADImplicitPoroplasticBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Implicit-function correction at the converged local root that gives P the consistent AD derivatives dP/dF at fixed p; the tensor A itself is not formed (acoustic analysis is in validation scripts).",
+     "confidence": "low",
+     "anchor_text": "auto differential = evaluate(F, old, _pressure[_qp], x, c).residual;"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:poroplastic-acoustic-tensor",
+   "section_file": "sections/mandel_verification.tex",
+   "tex_line": 424,
+   "latex_excerpt": "Q_{ik}(\\mbf N)=\\mc A_{ijkl}N_jN_l",
+   "implementations": [],
+   "notes": "Verification-only: acoustic tensors are sampled in validation/scripts/check_poroplastic_acoustic.py."
+  },
+  {
+   "label": "eq:trace-mineral-pressure-tangent",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 16,
+   "latex_excerpt": "\\left.\\pder{\\bar J}{p}\\right|_{J,\\mbf F^p} =-\\frac{\\left(1-\\dfrac{K}{\\phi_{s0}K_s}\\right)\\bar J^2} {K_s+\\left(1-\\dfrac{K}{\\phi_{s0}K_s}\\right)p\\bar J}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C",
+     "line": 161,
+     "line_end": 164,
+     "object": "ADLocalElasticMineralBiotMaterial",
+     "method": "computeQpProperties",
+     "role": "Rate of rhobar_s/rhobar_s0 = 1/Jbar contains (1-K/(phi_s0K_s)) pdot / D, equivalent to dJbar/dp = -(1-K/(phi_s0K_s)) Jbar^2 / D.",
+     "confidence": "medium",
+     "anchor_text": "_intrinsic_density_ratio_dot[_qp] ="
+    },
+    {
+     "file": "moose_app/src/materials/ADPoroplasticPoreVolumeMaterial.C",
+     "line": 46,
+     "line_end": 48,
+     "object": "ADPoroplasticPoreVolumeMaterial",
+     "method": "computeQpProperties",
+     "role": "Rate of Jbar with the pressure term -(1-K/(phi_s0K_s)) Jbar^2 pdot / D at fixed plastic state.",
+     "confidence": "medium",
+     "anchor_text": "const ADReal z_dot = z / D *"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:mandel-linearized-pore-volume-rate",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 26,
+   "latex_excerpt": "\\frac{\\partial}{\\partial t}\\left[J(1-\\phi_s)\\right] =B_0\\dot J+\\left(\\frac{\\phi_{s0}}{K_s}-\\frac{K}{K_s^2}\\right)\\dot p",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-linearized-water-balance",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 36,
+   "latex_excerpt": "B_0\\dot J +\\left( \\frac{\\phi_{s0}}{K_s}-\\frac{K}{K_s^2}+\\frac{\\phi_{f0}}{K_f} \\right)\\dot p +\\frac{1}{\\bar\\rho_{f0}} \\nabla_{\\mbf X}\\mathbin{\\cdot}\\mbf W_f=0",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-storage-modulus",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 46,
+   "latex_excerpt": "\\frac{1}{M_0} =\\frac{\\phi_{s0}}{K_s}-\\frac{K}{K_s^2}+\\frac{\\phi_{f0}}{K_f}",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-undrained-bulk-modulus",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 48,
+   "latex_excerpt": "K_u=K+B_0^2M_0",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-skempton-coefficient",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 51,
+   "latex_excerpt": "\\mathcal S=\\frac{B_0M_0}{K_u}",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-poisson-ratios",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 56,
+   "latex_excerpt": "\\nu=\\frac{3K-2G}{2(3K+G)}, \\qquad \\nu_u=\\frac{3K_u-2G}{2(3K_u+G)}",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-consolidation-coefficient",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 63,
+   "latex_excerpt": "c_v=\\frac{ 2G(1-\\nu)(\\nu_u-\\nu)\\kappa }{ B_0^2(1-\\nu_u)(1-2\\nu)^2\\mu_f }",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:classical-biot-storage-comparison",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 74,
+   "latex_excerpt": "\\frac{1}{M_0} =\\frac{B_0-\\phi_{f0}}{K_s}+\\frac{\\phi_{f0}}{K_f}",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-root-equation",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 86,
+   "latex_excerpt": "\\tan\\lambda_n =\\frac{1-\\nu}{\\nu_u-\\nu}\\lambda_n",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-pressure-series",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 103,
+   "latex_excerpt": "\\mathbin{\\times} \\exp\\left(-\\frac{\\lambda_n^2c_vt}{L^2}\\right)",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-horizontal-displacement-series",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 122,
+   "latex_excerpt": "\\mathbin{+}\\frac{P_0L}{G} \\sum_{n=1}^{\\infty} \\frac{\\cos\\lambda_n\\sin\\left(\\lambda_n X/L\\right)} {\\lambda_n-\\sin\\lambda_n\\cos\\lambda_n} \\exp\\left(-\\frac{\\lambda_n^2c_vt}{L^2}\\right)",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:mandel-vertical-displacement-series",
+   "section_file": "sections/mandel_analytical_appendix.tex",
+   "tex_line": 133,
+   "latex_excerpt": "u_y(X,Y,t) ={}\\left[ -\\frac{P_0(1-\\nu)}{2G} +\\frac{P_0(1-\\nu_u)}{G} \\sum_{n=1}^{\\infty} \\frac{\\sin\\lambda_n\\cos\\lambda_n} {\\lambda_n-\\sin\\lambda_n\\cos\\lambda_n} \\exp\\left(-\\frac{\\lambda_n^2c_vt}{L^2}\\right) \\right]Y",
+   "implementations": [],
+   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
+  },
+  {
+   "label": "eq:bridge-fluid-mass-density",
+   "section_file": "sections/fluid_mass_energy_appendix.tex",
+   "tex_line": 12,
+   "latex_excerpt": "\\bar\\rho_f=\\frac{m_f}{J-\\phi_{s0}\\bar J}",
+   "implementations": [],
+   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:bridge-total-helmholtz-energy",
+   "section_file": "sections/fluid_mass_energy_appendix.tex",
+   "tex_line": 20,
+   "latex_excerpt": "\\mathcal E(\\mbf F,m_f,\\bar J) =W_s(\\mbf F,\\bar J) +m_f\\psi_f\\left(\\frac{m_f}{J-\\phi_{s0}\\bar J}\\right)",
+   "implementations": [],
+   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:bridge-mineral-stationarity",
+   "section_file": "sections/fluid_mass_energy_appendix.tex",
+   "tex_line": 28,
+   "latex_excerpt": "\\left.\\pder{\\mathcal E}{\\bar J}\\right|_{\\mbf F,m_f} =\\left.\\pder{W_s}{\\bar J}\\right|_{\\mbf F}+\\phi_{s0}p",
+   "implementations": [],
+   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:bridge-natural-variable-work",
+   "section_file": "sections/fluid_mass_energy_appendix.tex",
+   "tex_line": 38,
+   "latex_excerpt": "\\mathrm d\\mathcal E_{\\mathrm{red}} =\\mbf P:\\mathrm d\\mbf F+g_f\\,\\mathrm d m_f",
+   "implementations": [],
+   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:bridge-fluid-chemical-potential",
+   "section_file": "sections/fluid_mass_energy_appendix.tex",
+   "tex_line": 40,
+   "latex_excerpt": "g_f=\\psi_f(\\bar\\rho_f)+\\frac{p}{\\bar\\rho_f}",
+   "implementations": [],
+   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:bridge-mass-legendre-transform",
+   "section_file": "sections/fluid_mass_energy_appendix.tex",
+   "tex_line": 55,
+   "latex_excerpt": "\\mathcal E_{\\mathrm{red}}-g_fm_f =W_s-p\\left(J-\\phi_{s0}\\bar J\\right)",
+   "implementations": [],
+   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:bridge-pressure-potential-identity",
+   "section_file": "sections/fluid_mass_energy_appendix.tex",
+   "tex_line": 57,
+   "latex_excerpt": "=W^{\\prime}-pJ",
+   "implementations": [],
+   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-elastic-energy-coordinate-map",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 29,
+   "latex_excerpt": "\\ln\\bar J=\\frac{K}{\\phi_{s0}K_s}\\ln J +\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)\\ln J_{s-f}",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-complete-solid-energy",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 38,
+   "latex_excerpt": "W^{\\mathrm G}_{s,\\mathrm{vol}} =\\frac K2\\left[\\ln\\left(\\frac{J}{J_{s-f}}\\right)\\right]^2 +\\frac{\\phi_{s0}K_s}{2}(\\ln J_{s-f})^2 +K\\ln\\left(\\frac{J}{J_{s-f}}\\right)\\ln J_{s-f}",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-reduced-solid-energy",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 41,
+   "latex_excerpt": "=\\frac K2(\\ln J)^2 +\\frac{\\phi_{s0}K_s-K}{2}(\\ln J_{s-f})^2",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-present-solid-energy-reduction",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 52,
+   "latex_excerpt": "W_{s,\\mathrm{vol}}(J,\\bar J) =\\frac K2(\\ln J)^2 +\\frac{\\phi_{s0}K_s-K}{2}(\\ln J_{s-f})^2",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-complete-solid-energy-equality",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 54,
+   "latex_excerpt": "=W^{\\mathrm G}_{s,\\mathrm{vol}}",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-skeleton-stress",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 72,
+   "latex_excerpt": "\\frac13\\tr\\bs\\tau^{\\prime} =K\\left[\\ln\\left(\\frac{J}{a^p}\\right)-\\ln J^e_{s-f}\\right]",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-mineral-factorization",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 75,
+   "latex_excerpt": "\\bar J=J^e_{s-m}J^e_{s-f}",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-contact-compression",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 78,
+   "latex_excerpt": "K_s\\ln J^e_{s-m}=\\frac{1}{3\\phi_{s0}}\\tr\\bs\\tau^{\\prime}",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-pressure-compression",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 81,
+   "latex_excerpt": "K_s\\ln J^e_{s-f}=-p\\bar J",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-eliminated-stress",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 87,
+   "latex_excerpt": "\\frac13\\tr\\bs\\tau^{\\prime} =K\\left[\\ln\\left(\\frac{J}{a^p}\\right)+\\frac{p\\bar J}{K_s}\\right]",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-volume-stress-elimination",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 94,
+   "latex_excerpt": "K_s\\ln\\bar J =\\frac{1}{3\\phi_{s0}}\\tr\\bs\\tau^{\\prime}-p\\bar J",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-volume-pressure-elimination",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 98,
+   "latex_excerpt": "=\\frac{K}{\\phi_{s0}}\\ln\\left(\\frac{J}{a^p}\\right) +\\frac{K}{\\phi_{s0}K_s}p\\bar J-p\\bar J",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-scalar-mineral-closure",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 105,
+   "latex_excerpt": "K_s\\ln\\bar J +\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)p\\bar J -\\frac{K}{\\phi_{s0}}\\ln\\left(\\frac{J}{a^p}\\right)=0",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADPoroplasticPoreVolumeMaterial.C",
+     "line": 51,
+     "line_end": 52,
+     "object": "ADPoroplasticPoreVolumeMaterial",
+     "method": "computeQpProperties",
+     "role": "Same scalar closure at J^e = J/a^p, divided by K_s.",
+     "confidence": "medium",
+     "anchor_text": "_eos[_qp] = log(z) + alpha * _p[_qp] * z / _Ks -"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:gajo-plastic-total-mean-stress",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 122,
+   "latex_excerpt": "\\frac13\\tr\\bs\\sigma =\\frac{K}{J}\\ln\\left(\\frac{J}{a^p}\\right) -\\left(1-\\frac{K\\bar J}{JK_s}\\right)p",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-drained-mean-stress",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 125,
+   "latex_excerpt": "=\\frac13\\tr\\bs\\sigma^{\\prime\\prime}_d-\\alpha p",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-mineral-pressure-tangent",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 140,
+   "latex_excerpt": "\\left[\\frac{K_s}{\\bar J} +\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)p\\right] \\left.\\pder{\\bar J}{p}\\right|_{\\mbf F,\\mbf F^p} =-\\left(1-\\frac{K}{\\phi_{s0}K_s}\\right)\\bar J",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-finite-tangent-relation",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 146,
+   "latex_excerpt": "-\\left.\\pder{}{p}\\left(\\frac13\\tr\\bs\\sigma\\right)\\right|_{\\mbf F,\\mbf F^p} =\\alpha+p\\left.\\pder{\\alpha}{p}\\right|_{\\mbf F,\\mbf F^p}",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  },
+  {
+   "label": "eq:gajo-plastic-biot-tangent-reduction",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 150,
+   "latex_excerpt": "=1-\\frac{K\\bar J} {J\\left[K_s+\\left(1-\\dfrac{K}{\\phi_{s0}K_s}\\right)p\\bar J\\right]}",
+   "implementations": [
+    {
+     "file": "moose_app/include/utils/MatchedLogMineralState.h",
+     "line": 75,
+     "line_end": 76,
+     "object": "MatchedLogMineralState",
+     "method": "matchedLogBiotCoefficient",
+     "role": "The reduced coefficient is the implemented closed form of B.",
+     "confidence": "medium",
+     "anchor_text": "return 1.0 - K * mineral_volume /"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:gajo-double-prime-notation-map",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 170,
+   "latex_excerpt": "\\mbf P^{\\prime\\prime} =\\mbf P^{\\prime\\prime}_d+(B-\\alpha)pJ\\mbf F^{-T}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADVolumetricBarotropicSkeletonStressMaterial.C",
+     "line": 99,
+     "line_end": 101,
+     "object": "ADVolumetricBarotropicSkeletonStressMaterial",
+     "method": "computeQpProperties",
+     "role": "P'' = P''_d + (B-alpha) p J F^{-T}: the code adds K(1-K/(phi_s0K_s)) p^2 Jbar^2/(K_s D) F^{-T}, which equals (B-alpha) p J F^{-T}, to the drained stress of lines 80-82.",
+     "confidence": "high",
+     "anchor_text": "_effective_first_piola[_qp] = skeleton_first_piola +"
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:gajo-total-piola-from-composed-energy",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 173,
+   "latex_excerpt": "\\mbf P =\\mbf P^{\\prime\\prime}-BpJ\\mbf F^{-T}",
+   "implementations": [
+    {
+     "file": "moose_app/src/materials/ADReferenceSolidStressMaterial.C",
+     "line": 113,
+     "line_end": 117,
+     "object": "ADReferenceSolidStressMaterial",
+     "method": "computeQpProperties",
+     "role": "P = P'' + (1-B)pJF^{-T} - pJF^{-T} = P'' - B p J F^{-T}.",
+     "confidence": "medium",
+     "anchor_text": "_prime_first_piola[_qp] ="
+    }
+   ],
+   "notes": ""
+  },
+  {
+   "label": "eq:gajo-total-piola-from-drained-stress",
+   "section_file": "sections/gajo_equivalence_appendix.tex",
+   "tex_line": 175,
+   "latex_excerpt": "=\\mbf P^{\\prime\\prime}_d-\\alpha pJ\\mbf F^{-T}",
+   "implementations": [],
+   "notes": "Correspondence with Gajo's formulation (appendix derivation); not a separate computation in code."
+  }
+ ]
+}

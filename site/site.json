@@ -1,0 +1,30 @@
+{
+ "repository": "https://github.com/johntfoster/finite-strain-biot-poromechanics",
+ "brand": "Finite-strain Biot poromechanics",
+ "main_tex": "paper/main.tex",
+ "macros_tex": "paper/defs.tex",
+ "bib": "all.bib",
+ "build_dir": "paper/build",
+ "input_macros": {
+  "paperinput": "paper/",
+  "figureinput": "figures/"
+ },
+ "html_drop_preamble_lines": [
+  "\\usepackage{microtype}"
+ ],
+ "code": {
+  "name": "C++",
+  "label": "C++",
+  "description": "the MOOSE source at the line that evaluates the equation",
+  "dirs": [
+   "moose_app/src",
+   "moose_app/include"
+  ],
+  "suffixes": [
+   ".C",
+   ".h"
+  ]
+ },
+ "exact_line_breaks": true,
+ "examples_dir": "examples"
+}

@@ -18,24 +18,14 @@ the panels rather than a legend in each panel.
 import csv
 import os
 
-import matplotlib
-matplotlib.use("Agg")
-matplotlib.rcParams.update(
-    {
-        "pgf.texsystem": "lualatex",
-        "pgf.rcfonts": False,
-        "font.family": "serif",
-        "font.size": 9.0,
-        "axes.labelsize": 9.0,
-        "axes.titlesize": 9.0,
-        "xtick.labelsize": 8.0,
-        "ytick.labelsize": 8.0,
-        "legend.fontsize": 8.0,
-    }
-)
-import matplotlib.pyplot as plt
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, ".agent/shared/tools/figures"))
+import texfig
+
+texfig.setup()
+import matplotlib.pyplot as plt
 csv_path = os.path.join(ROOT, "validation", "poroplastic_b_feedback.csv")
 png_path = os.path.join(ROOT, "figures", "poroplastic_b_feedback.png")
 pgf_path = os.path.join(ROOT, "figures", "poroplastic_b_feedback.pgf")
@@ -60,7 +50,7 @@ p_scan = sorted([r for r in rows if abs(r["compression"] - 0.20) < 1e-9],
 c_scan = sorted([r for r in rows if abs(r["pore_pressure"] - 2.0e8) < 1e6],
                 key=lambda r: r["compression"])
 
-fig, (ax_l, ax_r) = plt.subplots(1, 2, figsize=(8.0, 3.6))
+fig, (ax_l, ax_r) = texfig.figure(width=1.0, aspect=0.45, ncols=2)
 
 
 def panel(ax, data, xkey, xlabel):
@@ -86,18 +76,15 @@ _, ax_rr = panel(ax_r, c_scan, "compression", "Axial compression  $1-\\lambda_a$
 # Single shared legend above the panels (identical entries in both panels).
 handles = [ax_l.get_lines()[0], ax_l.get_lines()[1], ax_lr.get_lines()[0]]
 labels = [ln.get_label() for ln in handles]
-fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(0.5, 0.98),
-           ncol=3, framealpha=0.9)
-fig.subplots_adjust(top=0.78, bottom=0.14, left=0.10, right=0.90,
-                    wspace=0.85)
+fig.legend(handles, labels, loc="outside upper center", ncols=3)
 
+# The website (docs/) shows the same TeX-typeset figure as a PNG.
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
 
-from matplotlib.backends.backend_pgf import FigureCanvasPgf  # noqa: E402
-
-FigureCanvasPgf(fig).print_pgf(pgf_path)
+_, pdf_path = texfig.save(fig, os.path.splitext(pgf_path)[0])
 print("wrote", pgf_path)
+print("wrote", pdf_path)
 
 # Publish the same image used by the repository figure set.
 import shutil

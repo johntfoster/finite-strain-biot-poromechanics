@@ -1,0 +1,9 @@
+{
+  "texsystem": "lualatex",
+  "textwidth_pt": 469.755,
+  "font_size_pt": 9,
+  "preamble": [
+    "\\usepackage{amsmath,amssymb,bm}",
+    "\\usepackage{lmodern}"
+  ]
+}

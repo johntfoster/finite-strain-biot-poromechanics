@@ -16,24 +16,14 @@ and reload stages.
 import csv
 import os
 
-import matplotlib
-matplotlib.use("Agg")
-matplotlib.rcParams.update(
-    {
-        "pgf.texsystem": "lualatex",
-        "pgf.rcfonts": False,
-        "font.family": "serif",
-        "font.size": 9.0,
-        "axes.labelsize": 9.0,
-        "axes.titlesize": 9.0,
-        "xtick.labelsize": 8.0,
-        "ytick.labelsize": 8.0,
-        "legend.fontsize": 7.5,
-    }
-)
-import matplotlib.pyplot as plt
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, ".agent/shared/tools/figures"))
+import texfig
+
+texfig.setup()
+import matplotlib.pyplot as plt
 csv_path = os.path.join(ROOT, "validation", "tensorial_load_unload.csv")
 
 rows = []
@@ -46,7 +36,7 @@ t = [r["time"] for r in rows]
 ap = [r["a_p"] for r in rows]
 b = [r["B"] for r in rows]
 
-fig, ax1 = plt.subplots(figsize=(5.4, 3.2))
+fig, ax1 = texfig.figure(width=0.831, aspect=0.593)
 ax1.axvspan(0, 1, color="tab:blue", alpha=0.08)
 ax1.axvspan(1, 2, color="tab:red", alpha=0.08)
 ax1.axvspan(2, 3, color="tab:blue", alpha=0.08)
@@ -60,24 +50,22 @@ ax2 = ax1.twinx()
 ax2.plot(t, b, "-", color="tab:red", lw=1.6, label=r"$B$")
 ax2.set_ylabel("Biot coefficient  $B$")
 
-ax1.annotate("load", xy=(0.5, 1.031), fontsize=8, color="tab:blue", ha="center")
-ax1.annotate("unload\n(elastic, $a^p$ frozen)", xy=(1.5, 1.003), fontsize=7.5,
+ax1.annotate("load", xy=(0.5, 1.031), color="tab:blue", ha="center")
+ax1.annotate("unload\n(elastic, $a^p$ frozen)", xy=(1.5, 1.003),
              color="tab:red", ha="center")
-ax1.annotate("reload", xy=(2.5, 1.031), fontsize=8, color="tab:blue", ha="center")
+ax1.annotate("reload", xy=(2.5, 1.031), color="tab:blue", ha="center")
 
 lines = ax1.get_lines() + ax2.get_lines()
 ax1.legend(lines, [ln.get_label() for ln in lines], loc="upper left", framealpha=0.9)
-fig.tight_layout()
 
+# The website (docs/) shows the same TeX-typeset figure as a PNG.
 png_path = os.path.join(ROOT, "figures", "tensorial_load_unload.png")
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
 
-from matplotlib.backends.backend_pgf import FigureCanvasPgf  # noqa: E402
-
-pgf_path = os.path.join(ROOT, "figures", "tensorial_load_unload.pgf")
-FigureCanvasPgf(fig).print_pgf(pgf_path)
+pgf_path, pdf_path = texfig.save(fig, os.path.join(ROOT, "figures", "tensorial_load_unload"))
 print("wrote", pgf_path)
+print("wrote", pdf_path)
 
 # Publish the same image used by the repository figure set.
 import shutil

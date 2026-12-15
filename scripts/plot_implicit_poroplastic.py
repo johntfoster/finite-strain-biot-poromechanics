@@ -5,22 +5,14 @@ import csv
 import json
 from pathlib import Path
 import shutil
-import matplotlib
-
-matplotlib.use("Agg")
-matplotlib.rcParams.update(
-    {
-        "pgf.texsystem": "lualatex",
-        "pgf.rcfonts": False,
-        "font.family": "serif",
-        "font.size": 9,
-        "legend.fontsize": 8,
-    }
-)
-import matplotlib.pyplot as plt
-from matplotlib.backends.backend_pgf import FigureCanvasPgf
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".agent/shared/tools/figures"))
+import texfig
+
+texfig.setup()
+import matplotlib.pyplot as plt
 
 
 def read(name):
@@ -29,10 +21,10 @@ def read(name):
 
 
 def save(fig, name):
-    fig.tight_layout()
+    texfig.save(fig, ROOT / "figures" / name, close=False)
+    # The website (docs/) shows the same TeX-typeset figure as a PNG.
     png = ROOT / "figures" / f"{name}.png"
     fig.savefig(png, dpi=220)
-    FigureCanvasPgf(fig).print_pgf(ROOT / "figures" / f"{name}.pgf")
     shutil.copyfile(png, ROOT / "docs/assets/img" / png.name)
     plt.close(fig)
 
@@ -41,7 +33,7 @@ record = json.loads((ROOT / 'validation/implicit_poroplastic_verification.json')
 if not record.get('accepted') or record['parameters']['hardening_modulus_Pa'] != 1e8:
     raise ValueError('Publication figures require verified isotropic-hardening results')
 history = read("implicit_poroplastic_history.csv")
-fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.7))
+fig, axes = texfig.figure(width=0.985, aspect=0.42, ncols=2)
 for lo, hi, label, color, linestyle in [
     (0, 1, "loading", "#356e9d", "-"),
     (1, 2, "unloading", "#c57a26", "-"),
@@ -78,7 +70,7 @@ save(fig, "implicit_poroplastic_history")
 
 rows = read("implicit_poroplastic_feedback.csv")
 p = [r["pressure"] / 1e6 for r in rows]
-fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.7))
+fig, axes = texfig.figure(width=0.985, aspect=0.42, ncols=2)
 axes[0].plot(
     p,
     [r["B"] for r in rows],

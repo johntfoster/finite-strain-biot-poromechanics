@@ -7,31 +7,23 @@ import argparse
 import csv
 import math
 import shutil
+import sys
 from extract_mandel_density_contours import DEFAULT_TIMES
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / ".agent/shared/tools/figures"))
+import texfig
+
+# Paper fonts and sizes (figure-style.json); figure-level axis labels match
+# the axis labels.
+texfig.setup(**{"figure.labelsize": 9.0})
 import matplotlib.pyplot as plt
 from matplotlib.colors import Normalize
 from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 
 
-plt.rcParams.update(
-    {
-        "pgf.texsystem": "lualatex",
-        "pgf.rcfonts": False,
-        "font.family": "serif",
-        "font.size": 9.0,
-        "axes.labelsize": 9.0,
-        "axes.titlesize": 9.0,
-        "xtick.labelsize": 8.0,
-        "ytick.labelsize": 8.0,
-        "legend.fontsize": 8.0,
-    }
-)
-
-
-ROOT = Path(__file__).resolve().parents[1]
 SMALL_LOAD_CSV = ROOT / "validation/mandel_displacement_profiles.csv"
 PRESSURE_CSV = ROOT / "validation/mandel_pressure_profiles.csv"
 LARGE_DEFORMATION_CSV = ROOT / "validation/mandel_large_deformation.csv"
@@ -53,13 +45,10 @@ BIOT_RATIO_LIMITS = (0.965, 1.02)
 
 
 def save_figure(figure, output: Path) -> None:
-    output.parent.mkdir(parents=True, exist_ok=True)
-    options = {"metadata": {"Creator": "plot_mandel_extended_results.py"}} if output.suffix == ".pdf" else {}
-    figure.savefig(output, **options)
-    pgf_output = output.with_suffix(".pgf")
-    if pgf_output != output:
-        figure.savefig(pgf_output)
+    # Writes <stem>.pgf for the manuscript and <stem>.pdf from the same PGF.
+    texfig.save(figure, output.with_suffix(""), close=False)
     if output.parent.resolve() == ROOT / "figures":
+        # The website (docs/) shows the same TeX-typeset figure as a PNG.
         figure.savefig(output.with_suffix(".png"), dpi=180)
         site_output = ROOT / "docs/assets/img" / output.with_suffix(".png").name
         site_output.parent.mkdir(parents=True, exist_ok=True)
@@ -175,7 +164,7 @@ def plot_pressure(rows: list[dict[str, float]], output: Path) -> None:
         [index / max(len(times) - 1, 1) for index in range(len(times))]
     )
     analytical_coordinates = [WIDTH * index / 400.0 for index in range(401)]
-    figure, axis = plt.subplots(figsize=(5.98, 3.88), constrained_layout=True)
+    figure, axis = texfig.figure(width=0.92, aspect=0.649)
     # Instantaneous undrained uniform pressure p0 = P0 B_Sk (1+nu_u)/3.  Its
     # level marks the initial pressure that the early-time profile rises above
     # (the Mandel-Cryer overshoot near the undrained center).
@@ -184,10 +173,9 @@ def plot_pressure(rows: list[dict[str, float]], output: Path) -> None:
     axis.axhline(initial_kpa, color="0.4", linestyle="--", linewidth=1.0)
     axis.text(
         0.5 * WIDTH,
-        initial_kpa + 0.45,
+        initial_kpa + 0.8,
         r"$p_0$ (initial undrained)",
         ha="center",
-        fontsize=7.5,
         color="0.2",
     )
     for color, time in zip(colors, times):
@@ -214,7 +202,7 @@ def plot_pressure(rows: list[dict[str, float]], output: Path) -> None:
             markeredgecolor=color,
             markeredgewidth=0.8,
         )
-    time_legend = axis.legend(title="Profile time", loc="lower left", ncol=2)
+    time_legend = axis.legend(title="Profile time", loc="upper left", ncol=3)
     axis.add_artist(time_legend)
     axis.legend(
         handles=(
@@ -235,7 +223,8 @@ def plot_pressure(rows: list[dict[str, float]], output: Path) -> None:
     axis.set_xlabel(r"distance from the undrained center, $X$ [m]")
     axis.set_ylabel(r"water pressure, $p$ [kPa]")
     axis.set_xlim(0.0, WIDTH)
-    axis.set_ylim(bottom=0.0)
+    # Headroom above the early-time profile keeps both legends off the data.
+    axis.set_ylim(0.0, 1.3 * max(row["pressure"] for row in rows) / 1000.0)
     axis.grid(alpha=0.22)
     save_figure(figure, output)
     plt.close(figure)
@@ -246,7 +235,7 @@ def plot_small_load(rows: list[dict[str, float | str]], output: Path) -> None:
     colors = plt.get_cmap("viridis")(
         [index / max(len(times) - 1, 1) for index in range(len(times))]
     )
-    figure, axes = plt.subplots(1, 2, figsize=(5.98, 2.77), constrained_layout=True)
+    figure, axes = texfig.figure(width=0.92, aspect=0.463, ncols=2)
     configurations = (
         (axes[0], "ux", WIDTH, 401, r"distance from the undrained center, $X$ [m]", r"horizontal displacement, $u_x$ [$\mu$m]"),
         (axes[1], "uy", HEIGHT, 81, r"distance from the symmetry plane, $Y$ [m]", r"vertical displacement, $u_y$ [$\mu$m]"),
@@ -281,13 +270,12 @@ def plot_small_load(rows: list[dict[str, float | str]], output: Path) -> None:
         axis.set_ylabel(ylabel)
         axis.set_xlim(0.0, length)
         axis.grid(alpha=0.22)
-    axes[0].legend(title="Profile time", fontsize=8.0, title_fontsize=8.5)
+    axes[0].legend(title="Profile time")
     axes[1].legend(
         handles=(
             Line2D([0], [0], color="0.2", linewidth=1.8, label="analytical series"),
             Line2D([0], [0], color="0.2", linestyle="none", marker="o", markerfacecolor="white", markersize=4, label="Q2 finite element"),
         ),
-        fontsize=8.0,
     )
     save_figure(figure, output)
     plt.close(figure)
@@ -301,7 +289,7 @@ def plot_large_deformation(rows: list[dict[str, float]], output: Path) -> None:
     biot_average = [B0] + [row["biot_average"] for row in rows]
     biot_maximum = [B0] + [row["biot_maximum"] for row in rows]
 
-    figure, axes = plt.subplots(1, 2, figsize=(6.35, 2.87), constrained_layout=True)
+    figure, axes = texfig.figure(width=0.977, aspect=0.452, ncols=2)
     axes[0].plot(times, top, color="#b63679", linewidth=1.8, label="platen compression")
     axes[0].plot(times, side, color="#31688e", linewidth=1.8, label="lateral expansion")
     axes[0].axvline(0.2, color="0.55", linewidth=0.9, linestyle=":")
@@ -310,7 +298,7 @@ def plot_large_deformation(rows: list[dict[str, float]], output: Path) -> None:
     axes[0].set_xlim(0.0, max(times))
     axes[0].set_ylim(bottom=0.0)
     axes[0].grid(alpha=0.22)
-    axes[0].legend(fontsize=8.0)
+    axes[0].legend()
 
     axes[1].fill_between(times, biot_minimum, biot_maximum, color="#35b779", alpha=0.24, label="spatial range")
     axes[1].plot(times, biot_average, color="#1f7a5c", linewidth=1.9, label="spatial average")
@@ -320,7 +308,7 @@ def plot_large_deformation(rows: list[dict[str, float]], output: Path) -> None:
     axes[1].set_ylabel(r"Biot coefficient, $B$")
     axes[1].set_xlim(0.0, max(times))
     axes[1].grid(alpha=0.22)
-    axes[1].legend(fontsize=8.0)
+    axes[1].legend()
 
     save_figure(figure, output)
     plt.close(figure)
@@ -350,7 +338,7 @@ def plot_spatial_contours(
     maximum = max(values.values()) if limits is None else limits[1]
     normalization = Normalize(vmin=minimum, vmax=maximum)
 
-    figure = plt.figure(figsize=(6.35, 3.56), constrained_layout=True)
+    figure = plt.figure(figsize=texfig.size(width=0.977, aspect=0.561))
     grid = figure.add_gridspec(2, 4, width_ratios=(1.0, 1.0, 1.0, 0.08))
     axes = [
         figure.add_subplot(grid[row, column])
@@ -370,7 +358,12 @@ def plot_spatial_contours(
                         facecolor=colormap(
                             normalization(values[(time, x_coordinate, y_coordinate)])
                         ),
-                        edgecolor="none",
+                        # A matching hairline edge hides the anti-aliasing
+                        # seams PDF viewers draw between abutting vector cells.
+                        edgecolor=colormap(
+                            normalization(values[(time, x_coordinate, y_coordinate)])
+                        ),
+                        linewidth=0.3,
                     )
                 )
         if active_key is not None:
@@ -384,14 +377,14 @@ def plot_spatial_contours(
                     [[float(active[(x, y)]) for x in x_centers] for y in y_centers],
                     levels=[0.5], colors="k", linewidths=0.65,
                 )
-        axis.set_title(fr"$t={time:g}$ s", fontsize=9.0)
+        axis.set_title(fr"$t={time:g}$ s")
         axis.set_xlim(0.0, WIDTH)
         axis.set_ylim(0.0, HEIGHT)
         axis.set_xticks((0.0, 0.5, 1.0))
         axis.set_yticks((0.0, 0.05, 0.1))
         axis.set_box_aspect(0.38)
-    figure.supxlabel(r"reference coordinate, $X$ [m]", fontsize=10)
-    figure.supylabel(r"reference coordinate, $Y$ [m]", fontsize=10)
+    figure.supxlabel(r"reference coordinate, $X$ [m]")
+    figure.supylabel(r"reference coordinate, $Y$ [m]")
     color_edges = [
         minimum + (maximum - minimum) * index / 90.0 for index in range(91)
     ]
@@ -402,7 +395,8 @@ def plot_spatial_contours(
                 1.0,
                 upper - lower,
                 facecolor=colormap(normalization(0.5 * (lower + upper))),
-                edgecolor="none",
+                edgecolor=colormap(normalization(0.5 * (lower + upper))),
+                linewidth=0.3,
             )
         )
     colorbar_axis.set_xlim(0.0, 1.0)

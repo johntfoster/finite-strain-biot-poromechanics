@@ -4,15 +4,14 @@ import csv
 import json
 from pathlib import Path
 import shutil
+import sys
 import numpy as np
-import matplotlib
-matplotlib.use('Agg')
-matplotlib.rcParams.update({'pgf.texsystem':'lualatex','pgf.rcfonts':False,
-    'font.family':'serif','font.size':9,'legend.fontsize':8})
-import matplotlib.pyplot as plt
-from matplotlib.backends.backend_pgf import FigureCanvasPgf
-from plot_mandel_extended_results import B0, BIOT_RATIO_LIMITS, plot_spatial_contours
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'.agent/shared/tools/figures'))
+import texfig
+texfig.setup(**{'figure.labelsize':9})
+import matplotlib.pyplot as plt
+from plot_mandel_extended_results import B0, BIOT_RATIO_LIMITS, plot_spatial_contours
 
 def read(name):
     with (ROOT/'validation'/name).open() as f:
@@ -20,8 +19,9 @@ def read(name):
 
 def save(fig,name):
     path=ROOT/'figures'/name
+    texfig.save(fig,path,close=False)
+    # The website (docs/) shows the same TeX-typeset figure as a PNG.
     fig.savefig(path.with_suffix('.png'),dpi=220)
-    FigureCanvasPgf(fig).print_pgf(path.with_suffix('.pgf'))
     shutil.copyfile(path.with_suffix('.png'),ROOT/'docs/assets/img'/f'{name}.png')
     plt.close(fig)
 
@@ -44,7 +44,7 @@ def main():
     )
     history=read('poroplastic_mandel_history.csv')
     t=np.array([r['time'] for r in history])
-    fig,axes=plt.subplots(1,2,figsize=(6.4,2.7))
+    fig,axes=texfig.figure(width=0.985,aspect=0.42,ncols=2)
     axes[0].plot(t,[r['pressure_x0']/1e6 for r in history],label='$X=0$')
     axes[0].plot(t,[r['pressure_x08']/1e6 for r in history],label='$X=0.8$ m')
     axes[0].axhline(0,color='.5',lw=.7)
@@ -54,7 +54,6 @@ def main():
     axes[1].set_ylabel('Reference-volume average'); axes[1].legend(frameon=False)
     for ax in axes:
         ax.axvline(.2,color='.4',ls=':',lw=.8); ax.set_xlabel('Time (s)'); ax.grid(alpha=.2)
-    fig.tight_layout()
     save(fig,'poroplastic_mandel_history')
 
 if __name__=='__main__': main()

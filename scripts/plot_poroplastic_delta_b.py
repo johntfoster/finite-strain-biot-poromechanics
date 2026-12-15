@@ -7,27 +7,14 @@ Reads validation/poroplastic_delta_b.csv and writes figures/poroplastic_delta_b.
 import csv
 import os
 
-import matplotlib
-matplotlib.use("Agg")
-# Match the repository's manuscript-figure PGF conventions (see
-# plot_mandel_extended_results.py): rcfonts=False lets the \input'ed pgf inherit
-# the document fonts (lmodern), and lualatex is the installed TeX engine.
-matplotlib.rcParams.update(
-    {
-        "pgf.texsystem": "lualatex",
-        "pgf.rcfonts": False,
-        "font.family": "serif",
-        "font.size": 9.0,
-        "axes.labelsize": 9.0,
-        "axes.titlesize": 9.0,
-        "xtick.labelsize": 8.0,
-        "ytick.labelsize": 8.0,
-        "legend.fontsize": 8.0,
-    }
-)
-import matplotlib.pyplot as plt
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, ".agent/shared/tools/figures"))
+import texfig
+
+texfig.setup()
+import matplotlib.pyplot as plt
 csv_path = os.path.join(ROOT, "validation", "poroplastic_delta_b.csv")
 png_path = os.path.join(ROOT, "figures", "poroplastic_delta_b.png")
 
@@ -42,7 +29,7 @@ b_el = [r["B_el"] for r in rows]
 b_pl = [r["B_pl"] for r in rows]
 db = [r["delta_B"] for r in rows]
 
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(6.4, 3.0))
+fig, (ax1, ax2) = texfig.figure(width=0.985, aspect=0.469, ncols=2)
 ax1.plot(comp, b_el, "-o", color="tab:gray", label=r"$B_{\mathrm{el}}$ (elastic)")
 ax1.plot(comp, b_pl, "-s", color="tab:red", label=r"$B_{\mathrm{pl}}$ (poroplastic)")
 ax1.axhline(0.6, color="black", lw=0.8, ls=":", label=r"$B_0$ (small-strain limit)")
@@ -58,16 +45,13 @@ ax2.set_ylabel(r"$\Delta B = B_{\mathrm{pl}} - B_{\mathrm{el}}$")
 ax2.set_title("Plastic history contribution to $B$")
 ax2.grid(alpha=0.3)
 
-fig.tight_layout()
+# The website (docs/) shows the same TeX-typeset figure as a PNG.
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
 
-# Manuscript-convention .pgf (matplotlib PGF backend), consumed with \input{...}.
-from matplotlib.backends.backend_pgf import FigureCanvasPgf  # noqa: E402
-
-pgf_path = os.path.join(ROOT, "figures", "poroplastic_delta_b.pgf")
-FigureCanvasPgf(fig).print_pgf(pgf_path)
+pgf_path, pdf_path = texfig.save(fig, os.path.join(ROOT, "figures", "poroplastic_delta_b"))
 print("wrote", pgf_path)
+print("wrote", pdf_path)
 
 # Publish the same image used by the repository figure set.
 import shutil
