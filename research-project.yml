@@ -13,8 +13,8 @@
   "workflow": {
     "repository": "https://github.com/johntfoster/research-agent-workflows",
     "path": ".agent/shared",
-    "revision": "5e558887da2d1b66854e534ff2bfabf05457b447",
-    "release": "v0.13.3+devcontainer-optout (unreleased; becomes v0.14.0)"
+    "revision": "f5683ab12d80c015687b77750508abc719949b24",
+    "release": "v0.14.0"
   },
   "maintenance": {
     "objective": "2026-09-19 research infrastructure migration",
