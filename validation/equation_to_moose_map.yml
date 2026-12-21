@@ -173,7 +173,8 @@ mappings:
 - id: mandel_discretization
   paper_equations:
   - eq:finite-element-spaces
-  - eq:mandel-boundary-conditions
+  - eq:mandel-symmetry-boundaries
+  - eq:mandel-fluid-boundaries
   variables:
   - Q2 displacement
   - continuous Q1 water pressure
@@ -476,6 +477,7 @@ supporting_mappings:
   - eq:constitutive-kirchhoff-solid-mass-substitution
   - eq:constitutive-single-prime-mineral-trace
   - eq:coupled-volume-energy-work
+  - eq:contact-pressure-mineral-work-split
   - eq:distention-mineral-energy-work
   role: derivation
   sources:
@@ -568,7 +570,6 @@ supporting_mappings:
 - id: mandel_geometry_and_boundaries
   paper_equations:
   - eq:mandel-quarter-domain
-  - eq:mandel-boundary-conditions
   - eq:mandel-symmetry-boundaries
   - eq:mandel-fluid-boundaries
   role: input_deck
@@ -594,7 +595,6 @@ supporting_mappings:
   - eq:trace-mineral-pressure-tangent
   - eq:mandel-linearized-pore-volume-rate
   - eq:mandel-linearized-water-balance
-  - eq:mandel-derived-parameters
   - eq:mandel-storage-modulus
   - eq:mandel-undrained-bulk-modulus
   - eq:mandel-skempton-coefficient
@@ -603,7 +603,8 @@ supporting_mappings:
   - eq:classical-biot-storage-comparison
   - eq:mandel-root-equation
   - eq:mandel-pressure-series
-  - eq:mandel-displacement-series
+  - eq:mandel-horizontal-displacement-series
+  - eq:mandel-vertical-displacement-series
   - eq:mandel-horizontal-displacement-series
   - eq:mandel-vertical-displacement-series
   role: analytical_reference
