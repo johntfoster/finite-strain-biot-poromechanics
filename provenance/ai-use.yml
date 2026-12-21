@@ -19,8 +19,8 @@
     "ai_output_treated_as_scholarly_source": false,
     "complete_prompt_history_available": false,
     "development_record": "The repository commit workflow calls for sanitized summaries of the relevant development conversations, including decisions, alternatives, unsuccessful approaches, open questions, and next steps. The commit-message hook requires this structured narrative, and the pre-commit hook regenerates the AI-use disclosure. These records preserve a summary of the development history; the hooks do not collect or archive verbatim chats, and the public repository does not contain a complete prompt history.",
-    "session_coverage_record": "provenance/session_coverage_2026-09-19.md",
-    "model_record": "Recorded model versions were recovered from request and turn metadata on Euler and Hamilton. Some older sessions lack model metadata, so this list is not exhaustive."
+    "session_coverage_record": "provenance/session_coverage_2026-12-21.md",
+    "model_record": "Recorded model versions were recovered from request, turn, and session metadata on Euler, Hamilton, and Krige. Some older sessions lack model metadata, so this list is not exhaustive."
   },
   "uses": [
     "proposing and critiquing prose",
@@ -42,13 +42,26 @@
       "model_versions": [
         "GPT-5.6 Sol",
         "GPT-5.6 Terra",
-        "GPT-6 Astra"
+        "GPT-6 Astra",
+        "GPT-5.6 Luna"
       ],
       "model_versions_status": "recorded_versions_recovered_history_incomplete",
       "model_identifiers": [
         "gpt-5.6-sol",
         "gpt-5.6-terra",
-        "gpt-6-astra"
+        "gpt-6-astra",
+        "gpt-5.6-luna"
+      ]
+    },
+    {
+      "name": "Claude Code",
+      "provider": "Anthropic",
+      "model_versions": [
+        "Claude Opus 5.5"
+      ],
+      "model_versions_status": "recorded_versions_recovered_history_incomplete",
+      "model_identifiers": [
+        "claude-opus-5-5"
       ]
     },
     {
@@ -73,12 +86,14 @@
       "provider": "OpenClaw",
       "model_versions": [
         "GPT-5.6 Sol",
-        "DeepSeek V4 Flash"
+        "DeepSeek V4 Flash",
+        "Claude Opus 5.5"
       ],
       "model_versions_status": "recorded_versions_recovered_history_incomplete",
       "model_identifiers": [
         "gpt-5.6-sol",
-        "deepseek-v4-flash"
+        "deepseek-v4-flash",
+        "anthropic/claude-opus-5-5"
       ]
     }
   ]
