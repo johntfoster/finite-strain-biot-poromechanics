@@ -34,7 +34,7 @@ def main() -> int:
     args = parser.parse_args()
 
     root = repository_root()
-    requirements = root / "agent_environment" / "requirements" / f"{args.profile}.txt"
+    requirements = root / "tools" / "requirements" / f"{args.profile}.txt"
     venv = root / ".agent-runtime" / "venvs" / args.profile
     if not venv_python(venv).is_file():
         subprocess.run([sys.executable, "-m", "venv", str(venv)], cwd=root, check=True)

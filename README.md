@@ -77,8 +77,9 @@ from the same checkout as the pages by `make site`.
 - `moose/` — shared-source manifest and synchronization state
 - `validation/` — analytical comparisons, curated data, and traceability
 - `scripts/` — figure, extraction, provenance, and repository-validation tools
-- `agent_environment/` — portable manuscript, research, and MOOSE skills
-- `agent_workflows/` — Biot-specific routing, checklists, and failure triage
+- `agent_local/` — Biot-specific agent routing, checklists, failure triage
+  (`agent_local/workflows/`) and the author style profile; shared skills are
+  in the pinned `.agent/shared` submodule
 
 ## Agentic work
 

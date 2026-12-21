@@ -21,7 +21,7 @@ This is a symbolic companion to the numerical standard-library check in
 ``check_stress_trace_derivation.py``.  It requires SymPy, which is provided by
 the MOOSE conda environment; run with::
 
-    agent_environment/skills/setup-moose-conda/scripts/moose_conda_env.sh run -- \
+    .agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh run -- \
         python3 validation/scripts/check_stress_trace_biot_fraction.py
 """
 

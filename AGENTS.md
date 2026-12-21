@@ -27,7 +27,7 @@
 ## Commit messages as process logs
 
 - For every request to create a commit, use
-  `agent_environment/skills/commit/SKILL.md`, including when committing is one
+  `.agent/shared/skills/commit/SKILL.md`, including when committing is one
   step of a larger request. Synthesize the session history before invoking the
   skill's commit helper; the hooks validate the narrative but do not write it.
 - Every commit carries the full development narrative, not just a one-line
@@ -62,8 +62,12 @@
 ## Agent skill registration
 
 The pinned `.agent/shared/skills` catalog is canonical. Preserve paper-local
-skills in `agent_local/skills`. Use the managed shared workflow setup below;
-legacy `agent_environment` entry points are compatibility paths only.
+skills in `agent_local/skills`. Use the managed shared workflow setup below.
+Biot-specific routing, checklists and the MOOSE failure runbook are in
+`agent_local/workflows/`; where a shared skill names `agent_workflows/...`,
+read the same file under `agent_local/workflows/`. The former
+`agent_environment/` compatibility links were removed (recoverable at the
+`archive/pre-cleanup` tag).
 
 ## Project scope
 
@@ -82,7 +86,7 @@ legacy `agent_environment` entry points are compatibility paths only.
   file. Interpret `paper/sections/*.tex` only through that root.
 - Read `paper/main.tex` and `paper/defs.tex` before interpreting equations,
   notation, labels, citations, or section-local prose.
-- Read `author_style_profile_2026-07-27.md` before editing prose, captions,
+- Read `agent_local/author_style_profile_2026-07-27.md` before editing prose, captions,
   tables, documentation, or workflow instructions.
 - Prefer exact source evidence over memory, PDFs, generated files, or notes.
   Cite manuscript findings as `file:line`.
@@ -178,7 +182,7 @@ legacy `agent_environment` entry points are compatibility paths only.
 ## MOOSE implementation
 
 - Before building or running `moose_app/`, use
-  `agent_environment/skills/setup-moose-conda/SKILL.md`. Run its non-mutating
+  `.agent/shared/skills/setup-moose-conda/SKILL.md`. Run its non-mutating
   diagnostic before setup, build, or test operations.
 - The formulation uses Q2 displacement and continuous Q1 water pressure.
   Solid partial density equals its reference value divided by the deformation

@@ -140,7 +140,7 @@ The supplementary figures written by `make figures` (`poroplastic_delta_b`,
   check (J^e = J/a^p, F^p ≠ I) would cover `eq:matched-logarithmic-single-prime-stress`
   in the plastic case.
 - The docstring of `check_stress_trace_biot_fraction.py` gives the run command
-  through `agent_environment/skills/...`; the wrapper now lives at
+  through the shared skill path; the wrapper lives at
   `.agent/shared/skills/setup-moose-conda/scripts/moose_conda_env.sh`
   (the script also runs with any Python that has SymPy).
 - `scripts/curate_mandel_profiles.py` raises after writing when its outputs

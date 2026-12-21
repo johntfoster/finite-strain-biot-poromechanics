@@ -80,5 +80,13 @@
   "devcontainer": {
     "managed": false,
     "reason": "Codespaces use the prebuilt MOOSE image ghcr.io/johntfoster/finite-strain-biot-poromechanics built and tested by .github/workflows/container.yml; a conda-built template container cannot provide the MOOSE stack (decision: John, 2026-12-21)."
+  },
+  "layout": {
+    "code": ["moose_app", "moose"],
+    "allow": {
+      "VISION.md": "the scientific claim AGENTS.md names as authority",
+      "figure-style.json": "figure style read by scripts/plot_mandel_extended_results.py",
+      "research-dependencies.yml": "declares the pinned upstream simulator source AGENTS.md permits"
+    }
   }
 }

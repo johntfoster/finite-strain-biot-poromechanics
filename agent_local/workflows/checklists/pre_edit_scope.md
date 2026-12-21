@@ -3,7 +3,7 @@
 ## Common
 
 - Identify the immediate track owner and narrowest requested scope.
-- Read `AGENTS.md`, `VISION.md`, and `author_style_profile_2026-07-27.md`.
+- Read `AGENTS.md`, `VISION.md`, and `agent_local/author_style_profile_2026-07-27.md`.
 - Check `git status --short`; preserve unrelated work.
 - Identify downstream tracks without editing them unless authorized.
 
