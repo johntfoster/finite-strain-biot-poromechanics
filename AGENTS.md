@@ -124,8 +124,8 @@ legacy `agent_environment` entry points are compatibility paths only.
 
 ## Manuscript build
 
-- After every manuscript-source edit, use the `latex-workshop-recompile` skill
-  and build from the repository root:
+- After every manuscript-source edit, use the `latex-build` skill and build
+  from the repository root with `make paper`, which runs:
 
   ```sh
   latexmk -lualatex -interaction=nonstopmode -halt-on-error \
@@ -140,7 +140,8 @@ legacy `agent_environment` entry points are compatibility paths only.
   renamed manuscript PDFs or source copies to work around a stale preview;
   record revisions with Git commits and reopen the canonical preview.
 - Preserve the `% !TeX root` directives in section and macro files. Keep
-  SyncTeX enabled so command-line builds retain LaTeX Workshop navigation.
+  SyncTeX enabled (`make paper` passes `-synctex=1`) so PDF viewers retain
+  source navigation. Use `latexmk -pvc` for interactive rebuild-on-save.
 - Put temporary page renders and review extracts in
   `.agent-runtime/manuscript-review/`, and remove them after inspection.
 
@@ -230,7 +231,8 @@ legacy `agent_environment` entry points are compatibility paths only.
 Read this repository's `AGENTS.md` and `.agent/shared/AGENTS.shared.md`.
 Local scientific scope, source authority, author decisions and acceptance rules
 remain controlling. Shared skills are canonical in `.agent/shared/skills/`;
-project-specific skills remain in `agent_local/skills/`.
+project-specific skills remain in `agent_local/skills/`. OpenCode loads both in
+place through `opencode.json`; no copies are made.
 Route substantive work with `python3 .agent/shared/tools/agentctl route "<task>"`.
 Use the four conditional collaboration checkpoints in `AGENTS.shared.md` when
 resuming, applying author corrections, diagnosing numerics or repeating reviews.

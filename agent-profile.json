@@ -3,21 +3,7 @@
   "manuscript_root": "paper/main.tex",
   "build_directory": "paper/build",
   "harnesses": {
-    "claude": {
-      "skills_dir": ".claude/skills"
-    },
-    "codex": {
-      "skills_dir": ".agents/skills"
-    },
-    "copilot": {
-      "skills_dir": ".github/skills"
-    },
-    "opencode": {
-      "skills_dir": ".opencode/skills"
-    },
-    "codex-legacy": {
-      "skills_dir": ".codex/skills"
-    }
+    "opencode": {}
   },
   "routes": [
     {

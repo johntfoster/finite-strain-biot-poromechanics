@@ -1,10 +1,7 @@
 {
   "version": 1,
   "harnesses": {
-    "claude": {"skills_dir": ".claude/skills"},
-    "codex": {"skills_dir": ".codex/skills"},
-    "copilot": {"skills_dir": ".github/skills"},
-    "opencode": {"skills_dir": ".opencode/skills"}
+    "opencode": {}
   },
   "routes": [
     {

@@ -19,35 +19,11 @@
   },
   "customizations": {
     "vscode": {
-      "extensions": [
-        "ms-vscode.cpptools",
-        "ms-python.python",
-        "James-Yu.latex-workshop"
-      ],
+      "extensions": [],
       "settings": {
         "files.watcherExclude": {
           "**/.agent-runtime/**": true
-        },
-        "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%/paper/build",
-        "latex-workshop.latex.tools": [
-          {
-            "name": "paper",
-            "command": "make",
-            "args": [
-              "-C",
-              "%WORKSPACE_FOLDER%",
-              "paper"
-            ]
-          }
-        ],
-        "latex-workshop.latex.recipes": [
-          {
-            "name": "Canonical manuscript",
-            "tools": [
-              "paper"
-            ]
-          }
-        ]
+        }
       }
     }
   },
