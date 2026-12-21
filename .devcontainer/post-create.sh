@@ -11,6 +11,18 @@ if [[ -n "${BIOT_IMAGE_ROOT:-}" && -d "$BIOT_IMAGE_ROOT/.agent-runtime/moose" ]]
   if [[ ! -e .agent-runtime/moose ]]; then
     ln -s "$BIOT_IMAGE_ROOT/.agent-runtime/moose" .agent-runtime/moose
   fi
+  image_moose="$(realpath "$BIOT_IMAGE_ROOT/.agent-runtime/moose")"
+  if [[ "$(realpath .agent-runtime/moose)" == "$image_moose" ]]; then
+    # The devcontainer CLI updates the user's home ownership, but the MOOSE
+    # checkout lives under /opt. A source build may need to write there.
+    image_owner="$(stat -c %u "$image_moose")"
+    if [[ "$image_owner" != "$(id -u)" ]]; then
+      printf 'Updating image MOOSE checkout ownership: UID %s -> %s\n' "$image_owner" "$(id -u)"
+      sudo -n chown -hR "$(id -u):$(id -g)" "$image_moose"
+    fi
+    # Surface the actual Git diagnostic rather than the helper's generic error.
+    git -C "$image_moose" rev-parse --show-toplevel
+  fi
 else
   bash tools/setup_reproduction.sh
 fi
