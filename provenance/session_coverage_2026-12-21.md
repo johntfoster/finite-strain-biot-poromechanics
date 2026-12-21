@@ -12,7 +12,7 @@ responses, or transcript text.
 Sessions were matched to this repository by recorded working directory, using
 every historical path: `~/projects/research/finite-strain-biot-poromechanics`,
 `~/projects/research/reactive_transport/finite-strain-biot-poromechanics`, the
-`/home/jfoster/...` equivalents on Euler, and the `jmps-refresh-*` and
+equivalent paths under the Euler account's home directory, and the `jmps-refresh-*` and
 `finite-strain-shared-*` worktrees. OpenClaw sessions without a recorded working
 directory were matched by their task label. Only the fields `cwd`, `timestamp`,
 `model`, provider, and session ID were read.
