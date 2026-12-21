@@ -73,7 +73,7 @@ setup:
 	bash tools/setup_reproduction.sh
 
 site:
-	$(PYTHON) scripts/build_site.py
+	$(PYTHON) .agent/shared/tools/preprint_site/build_site.py
 
 serve: site
 	$(PYTHON) -m http.server 8000 --directory .agent-runtime/site
