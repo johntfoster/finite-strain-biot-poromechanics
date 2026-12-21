@@ -76,6 +76,10 @@
     "physical_validation": "not-run-in-this-migration"
   },
   "next_milestone": "Finish candidate-image CI; retain manuscript freeze. Pinned runtime verification is recorded separately.",
+  "review": {
+    "baseline": "1af7656a070bead869d9b076f8a19dedc64329c2",
+    "annotations": ".agent-runtime/jmps-revision-2026-11-25/preview-annotations.json"
+  },
   "title": "Pressure coupling and the Biot coefficient in finite-strain poroelasticity and poroplasticity",
   "devcontainer": {
     "managed": false,
