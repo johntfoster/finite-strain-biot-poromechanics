@@ -1,4 +1,4 @@
-name: Tested computational environment
+name: Published Codespaces image (MOOSE build, tests, GHCR)
 on:
   push:
     branches: [main]
