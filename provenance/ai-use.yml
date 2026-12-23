@@ -115,5 +115,6 @@
         "anthropic/claude-opus-5-5"
       ]
     }
-  ]
+  ],
+  "local_generator": "tools/update_ai_disclosure.py"
 }

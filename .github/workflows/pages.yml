@@ -13,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   site:
-    uses: johntfoster/research-agent-workflows/.github/workflows/research-site.yml@86823c120ee8e3c97a2788dfb32b1ff336059fbc
+    uses: johntfoster/research-agent-workflows/.github/workflows/research-site.yml@80c8ce842accaed09b215256eee620ffa413552b
     with:
       build-argv: '["python3", ".agent/shared/tools/preprint_site/build_site.py"]'
       build-pdf: true
