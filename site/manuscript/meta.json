@@ -471,7 +471,7 @@
   "tr": "\\operatorname{tr}",
   "dd": "\\,\\mathrm d"
  },
- "source_sha256": "6ae59fd283107cbb697981390413f7a9250e473c59b7a57b15d816c95d6a6575",
+ "source_sha256": "de23fb552c15475f801a6819cf5d00afb127a5c43649c146bdd405805fbc8b35",
  "tex_errors": [],
  "unresolved_references": 0,
  "line_breaks": {
@@ -479,7 +479,7 @@
    "compared": true,
    "identical": true,
    "differing_lines": 0,
-   "lines": 3246
+   "lines": 3245
   },
   "paragraphs": 203,
   "lines": 904,

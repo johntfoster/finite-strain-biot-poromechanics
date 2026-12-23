@@ -69,6 +69,21 @@
       ]
     },
     {
+      "name": "OpenCode",
+      "provider": "Anomaly",
+      "model_versions": [
+        "Claude Opus 5.5",
+        "Claude Sonnet 5.5",
+        "GPT-6.2 Sol"
+      ],
+      "model_versions_status": "recorded_versions_recovered_history_incomplete",
+      "model_identifiers": [
+        "claude-opus-5-5",
+        "claude-sonnet-5-5",
+        "gpt-6.2-sol"
+      ]
+    },
+    {
       "name": "GitHub Copilot",
       "provider": "GitHub",
       "model_versions": [
