@@ -124,19 +124,24 @@ href="#x1-29000A">A<!--tex4ht:ref: sec:gajo-elastic-equivalence --></a>.
 </span></p><!--l. 72--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   The distinction between effective stresses for elastic and plastic response is already present at</span><span class="tl"> small
 strain. For example, Suvorov and Selvadurai <span class="cite">[<a
 href="#Xsuvorovselvadurai2019">30</a>, Eqs. (2.1)–(2.3)]</span> use Terzaghi stress for</span><span class="tl"> plastic response
-and Biot stress for elastic response. Plastic loading also changes the incremental</span><span class="tl"> pressure response through
-the active plastic flow. Suvorov and Selvadurai <span class="cite">[<a
-href="#Xsuvorovselvadurai2019">30</a>]</span> derive and plot an</span><span class="tl"> evolving tangent Biot coefficient for
-a composite-sphere model by eliminating the plastic-strain</span><span class="tl"> increment through the consistency condition.
-Here the Biot coefficient is evaluated with the plastic</span><span class="tl"> configuration held fixed. Comparing this
-reversible Biot coefficient at matched total volume and</span><span class="tl"> pore pressure isolates the effect of
-accumulated plastic deformation on subsequent elastic pressure</span><span class="tl"> coupling. The plastic flow
+and Biot stress for elastic response. The mixture-theoretic derivation of Foster and</span><span class="tl"> Xu <span class="cite">[<a
+href="#Xfosterxu2025">15</a>]</span> yields both
+stresses at finite strain. The single-prime stress, a deformation derivative at</span><span class="tl"> fixed mineral density, satisfies
+\(\bs \sigma ^{\prime }=\bs \sigma +p\mbf I\), Terzaghi’s form. The double-prime stress, a derivative</span><span class="tl"> that allows the mineral volume to equilibrate at
+fixed pore pressure, is Biot’s effective stress,</span><span class="tl"> \(\bs \sigma ^{\prime \prime }=\bs \sigma +Bp\mbf I\). In the present model the single-prime stress drives plastic
+flow. Plastic loading also</span><span class="tl"> changes the incremental pressure response through the active plastic flow.
+Suvorov and Selvadurai</span><span class="tl"> <span class="cite">[<a
+href="#Xsuvorovselvadurai2019">30</a>]</span> derive and plot an evolving tangent Biot coefficient for a composite-sphere
+model by eliminating</span><span class="tl"> the plastic-strain increment through the consistency condition. Here
+the Biot coefficient is evaluated</span><span class="tl"> with the plastic configuration held fixed. Comparing this
+reversible Biot coefficient at matched total</span><span class="tl"> volume and pore pressure isolates the effect of
+accumulated plastic deformation on subsequent elastic</span><span class="tl"> pressure coupling. The plastic flow
 law determines how that constitutive state evolves. Drained and</span><span class="tl"> unjacketed measurements,
 including elastic unloading moduli, characterize this reversible response</span><span class="tl"> <span class="cite">[<a
 href="#Xmakhnenkolabuz2016">25</a>]</span>; a mechanical
 unload–reload loop alone supplies a stiffness rather than a complete measurement</span><span class="tl last"> of pressure
 coupling.
-</span></p><!--l. 89--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   Several constitutive results below recover earlier work under matched assumptions. The pressure</span><span class="tl">
+</span></p><!--l. 97--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   Several constitutive results below recover earlier work under matched assumptions. The pressure</span><span class="tl">
 Legendre transformation and the definition of the Biot coefficient through mineral-volume response</span><span class="tl"> at
 fixed pressure follow Foster and Xu <span class="cite">[<a
 href="#Xfosterxu2025">15</a>]</span>. For reversible mineral volume change and logarithmic</span><span class="tl"> laws, the
@@ -157,7 +162,7 @@ answer different experimental questions. At fixed total volume</span><span class
 changes \(B\) through the elastic volume, so the reversible coefficient</span><span class="tl"> carries loading history. We
 solve the mineral and plastic updates together and verify the resulting</span><span class="tl last"> coupled finite-element
 formulation.
-</span></p><!--l. 114--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   Drumheller’s distention separates mineral deformation from changes in pore space <span class="cite">[<a
+</span></p><!--l. 122--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   Drumheller’s distention separates mineral deformation from changes in pore space <span class="cite">[<a
 href="#Xdrumheller2000">13</a>]</span>. We</span><span class="tl"> use
 this separation, phase-stress averaging, and reversible work to construct the energy from the</span><span class="tl">
 prescribed skeleton and mineral laws. The fixed-pressure mineral response then determines
@@ -165,13 +170,13 @@ intrinsic</span><span class="tl"> density, solid volume fraction, and the Biot c
 pressure</span><span class="tl last"> derivative in Foster and Xu’s general formulation <span class="cite">[<a
 href="#Xfosterxu2025">15</a>]</span> for the matched logarithmic
 laws.
-</span></p><!--l. 122--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   The scalar mineral equation has a unique positive root at nonnegative pressure. At negative</span><span class="tl"> pressure,
+</span></p><!--l. 130--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   The scalar mineral equation has a unique positive root at nonnegative pressure. At negative</span><span class="tl"> pressure,
 more than one root can exist. We follow the solution continuously from zero pressure</span><span class="tl"> and retain it while
 the derivative of the residual with respect to mineral volume remains positive.</span><span class="tl"> This condition permits
 both the mineral volume and its sensitivity to loading to be evaluated along</span><span class="tl"> the selected solution. During
 plastic loading, we solve for mineral volume and plastic deformation</span><span class="tl last"> together, retaining their influence on
 the stress driving further flow.
-</span></p><!--l. 131--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   The numerical formulation couples this material response to fluid flow. Finite-element for<span class="hy">-</span></span><span class="tl">mulations of
+</span></p><!--l. 139--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   The numerical formulation couples this material response to fluid flow. Finite-element for<span class="hy">-</span></span><span class="tl">mulations of
 saturated media at finite strain commonly take the solid motion and pore pressure</span><span class="tl"> as primary fields and
 use the solid mass balance to eliminate solid density or volume fraction</span><span class="tl"> <span class="cite">[<a
 href="#Xdiebelsehlers1996">12</a>, <a
@@ -200,7 +205,7 @@ href="#Xsunostien2013">29</a>]</span> and within MOOSE’s finite-element assemb
 href="#Xlindsayetal2021ad">22</a>]</span>. We use it to carry changes in</span><span class="tl"> mineral
 volume, plastic deformation, and the Biot coefficient into the derivatives used by Newton’s</span><span class="tl last">
 method.
-</span></p><!--l. 155--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   We first derive the energy, Biot coefficient, and elastic stress response, then introduce plastic</span><span class="tl"> flow.
+</span></p><!--l. 163--><p class="indent tex-lines" ><span class="tl" style="text-indent:16.936pt">   We first derive the energy, Biot coefficient, and elastic stress response, then introduce plastic</span><span class="tl"> flow.
 Material-point calculations examine how loading and unloading carry plastic history into the</span><span class="tl"> Biot
 coefficient. We then couple the material response to solid and water mass conservation and</span><span class="tl"> momentum
 balance. Pressure and displacement profiles are compared with the Mandel solution to</span><span class="tl"> test the elastic
