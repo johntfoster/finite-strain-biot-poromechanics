@@ -16,7 +16,7 @@
  "files": [
   {
    "path": "scripts/plot_poroplastic_mandel.py",
-   "role": "plot script: writes figures/poroplastic_mandel_biot_ratio.{pgf,pdf,png} and figures/poroplastic_mandel_history.{pgf,pdf,png}; PNG copies in docs/assets/img/"
+   "role": "plot script: writes figures/poroplastic_mandel_biot_ratio.{pgf,pdf,png} and figures/poroplastic_mandel_history.{pgf,pdf,png}"
   },
   {
    "path": "scripts/plot_mandel_extended_results.py",

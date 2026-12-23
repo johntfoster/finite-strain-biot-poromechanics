@@ -13,7 +13,7 @@
  "files": [
   {
    "path": "scripts/plot_matched_state_pressure.py",
-   "role": "plot script: writes figures/matched_state_pressure.{pgf,pdf,png}; copies the PNG to docs/assets/img/"
+   "role": "plot script: writes figures/matched_state_pressure.{pgf,pdf,png}"
   },
   {
    "path": "validation/matched_state_pressure.csv",

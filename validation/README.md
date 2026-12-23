@@ -157,7 +157,7 @@ checks and their results.
 Input decks and verification drivers are source. Solver output and logs belong
 under ignored `.agent-runtime/` directories. Curated CSV and JSON/YAML records
 in this directory contain accepted results. Publication plots live in
-`figures/`, with identical PNG copies under `docs/assets/img/`.
+`figures/`.
 
 Run `make reproduce` to regenerate all evidence, figures, and the canonical
 manuscript before refreshing [content hashes](provenance.yml) and running the

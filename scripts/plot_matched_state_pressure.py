@@ -4,7 +4,6 @@
 import csv
 import json
 from pathlib import Path
-import shutil
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'.agent/shared/tools/figures'))
@@ -30,7 +29,6 @@ axes[1].set(xlabel='Pore pressure (MPa)',ylabel='Yield-function increment (MPa)'
 axes[0].legend(frameon=False)
 for ax in axes:ax.grid(alpha=.2)
 texfig.save(fig,ROOT/'figures/matched_state_pressure',close=False)
-# The website (docs/) shows the same TeX-typeset figure as a PNG.
+# PNG copy of the TeX-typeset figure for the companion-site examples.
 path=ROOT/'figures/matched_state_pressure.png'
 fig.savefig(path,dpi=220);plt.close(fig)
-shutil.copyfile(path,ROOT/'docs/assets/img'/path.name)

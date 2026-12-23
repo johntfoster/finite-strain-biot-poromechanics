@@ -3,7 +3,6 @@
 import csv
 import json
 from pathlib import Path
-import shutil
 import sys
 import numpy as np
 ROOT=Path(__file__).resolve().parents[1]
@@ -20,9 +19,8 @@ def read(name):
 def save(fig,name):
     path=ROOT/'figures'/name
     texfig.save(fig,path,close=False)
-    # The website (docs/) shows the same TeX-typeset figure as a PNG.
+    # PNG copy of the TeX-typeset figure for the companion-site examples.
     fig.savefig(path.with_suffix('.png'),dpi=220)
-    shutil.copyfile(path.with_suffix('.png'),ROOT/'docs/assets/img'/f'{name}.png')
     plt.close(fig)
 
 def main():

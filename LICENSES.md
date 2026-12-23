@@ -17,7 +17,5 @@ Third-party material retains its own licensing:
   with the pinned framework and Conda packages. No framework archive is embedded
   in this repository.
 - The workflow Git submodule retains its upstream licensing.
-- The vendored highlight.js library and GitHub Dark theme retain their BSD
-  3-Clause license; see [the vendored notice](docs/assets/vendor/LICENSE).
 - Cited articles and downloaded reference PDFs remain subject to their original
   copyright and licensing; they are not relicensed by this repository.

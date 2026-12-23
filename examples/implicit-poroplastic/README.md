@@ -57,8 +57,7 @@ python3 scripts/plot_implicit_poroplastic.py
 ```
 
 Outputs: `figures/implicit_poroplastic_history.{pgf,pdf,png}`,
-`figures/implicit_poroplastic_feedback.{pgf,pdf,png}`, and PNG copies in
-`docs/assets/img/`. Needs Matplotlib and LuaLaTeX (the PGF is typeset by
+and `figures/implicit_poroplastic_feedback.{pgf,pdf,png}`. Needs Matplotlib and LuaLaTeX (the PGF is typeset by
 `.agent/shared/tools/figures/texfig.py`).
 
 ## What was rerun on 14 December 2026

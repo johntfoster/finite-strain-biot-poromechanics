@@ -15,7 +15,7 @@
  "files": [
   {
    "path": "scripts/plot_implicit_poroplastic.py",
-   "role": "plot script: writes figures/implicit_poroplastic_history.{pgf,pdf,png} and figures/implicit_poroplastic_feedback.{pgf,pdf,png}; copies the PNGs to docs/assets/img/"
+   "role": "plot script: writes figures/implicit_poroplastic_history.{pgf,pdf,png} and figures/implicit_poroplastic_feedback.{pgf,pdf,png}"
   },
   {
    "path": "validation/implicit_poroplastic_history.csv",

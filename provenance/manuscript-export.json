@@ -19,7 +19,6 @@
     "provenance",
     "agent_local",
     "tools",
-    "docs",
     ".devcontainer",
     ".github/workflows",
     ".gitmodules",

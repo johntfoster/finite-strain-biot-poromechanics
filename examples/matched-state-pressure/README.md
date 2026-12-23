@@ -45,8 +45,7 @@ launcher under `.agent-runtime/jmps-revision-2026-11-25/wp3/runtime/bin/`
 because the prebuilt framework had been relocated (see
 `validation/controlled_comparison_notes.md`).
 
-Outputs of the plot script: `figures/matched_state_pressure.{pgf,pdf,png}` and
-`docs/assets/img/matched_state_pressure.png`.
+Outputs of the plot script: `figures/matched_state_pressure.{pgf,pdf,png}`.
 
 ## What was rerun on 14 December 2026
 

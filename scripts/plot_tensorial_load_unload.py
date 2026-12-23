@@ -58,7 +58,7 @@ ax1.annotate("reload", xy=(2.5, 1.031), color="tab:blue", ha="center")
 lines = ax1.get_lines() + ax2.get_lines()
 ax1.legend(lines, [ln.get_label() for ln in lines], loc="upper left", framealpha=0.9)
 
-# The website (docs/) shows the same TeX-typeset figure as a PNG.
+# PNG copy of the TeX-typeset figure for the companion-site examples.
 png_path = os.path.join(ROOT, "figures", "tensorial_load_unload.png")
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
@@ -66,7 +66,3 @@ print("wrote", png_path)
 pgf_path, pdf_path = texfig.save(fig, os.path.join(ROOT, "figures", "tensorial_load_unload"))
 print("wrote", pgf_path)
 print("wrote", pdf_path)
-
-# Publish the same image used by the repository figure set.
-import shutil
-shutil.copyfile(png_path, os.path.join(ROOT, "docs/assets/img", os.path.basename(png_path)))

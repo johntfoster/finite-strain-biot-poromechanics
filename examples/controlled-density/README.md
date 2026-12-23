@@ -52,8 +52,7 @@ Each run directory `<case>_<nx>x<ny>_<dt>/` holds the generated `input.i`
 `--curate` writes `validation/reviewer_density_{main,spatial}.json`; the
 summary writes `validation/controlled_density_{profiles,profile_differences,metrics}.csv`
 and `validation/controlled_density_profile_verification.json`. The plot script
-writes `figures/controlled_density_comparison.{pgf,pdf,png}` and
-`docs/assets/img/controlled_density_comparison.png`.
+writes `figures/controlled_density_comparison.{pgf,pdf,png}`.
 
 Without `--time-steps` the main study also attempts dt = 0.001 s; with the
 recorded strict tolerances A and C stop before 0.7 s (see

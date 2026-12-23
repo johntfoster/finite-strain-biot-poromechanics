@@ -47,8 +47,7 @@ python3 scripts/plot_poroplastic_mandel.py
 Raw output goes to `.agent-runtime/poroplastic-mandel/`; `--curate` writes
 `validation/poroplastic_mandel_{history,contours}.csv` and
 `validation/poroplastic_mandel_verification.json`. The plot script writes
-`figures/poroplastic_mandel_{biot_ratio,history}.{pgf,pdf,png}` and PNG copies in
-`docs/assets/img/`; it imports the contour plotting and colour limits from
+`figures/poroplastic_mandel_{biot_ratio,history}.{pgf,pdf,png}`; it imports the contour plotting and colour limits from
 `scripts/plot_mandel_extended_results.py`.
 
 ## What was rerun on 14 December 2026

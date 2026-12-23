@@ -13,7 +13,7 @@
  "files": [
   {
    "path": "scripts/plot_controlled_density_comparison.py",
-   "role": "plot script: writes figures/controlled_density_comparison.{pgf,pdf,png}; copies the PNG to docs/assets/img/"
+   "role": "plot script: writes figures/controlled_density_comparison.{pgf,pdf,png}"
   },
   {
    "path": "validation/controlled_density_metrics.csv",

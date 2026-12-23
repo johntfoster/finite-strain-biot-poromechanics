@@ -195,10 +195,6 @@ def audit_implicit_poroplastic_results() -> None:
         for metric, limit in limits.items():
             require(0 <= record[name][metric] <= limit, f"failed {name} {metric}")
     require(record["objectivity_stress_error"] <= 1e-10, "objectivity check failed")
-    for stem in ("implicit_poroplastic_history", "implicit_poroplastic_feedback"):
-        require(sha256(ROOT / "figures" / (stem + ".png")) ==
-                sha256(ROOT / "docs/assets/img" / (stem + ".png")),
-                f"manuscript and website figure mismatch: {stem}")
 
 
 def audit_poroplastic_mandel_results() -> None:
@@ -238,10 +234,6 @@ def audit_poroplastic_mandel_results() -> None:
         for field, limit in [('delta_b', 1e-8), ('ap', 1e-7), ('gamma', 1e-8)]:
             require(record['spatial_structure'][case][field]['maximum_transverse_rms'] <= limit,
                     f'unresolved spatial variation: {case} {field}')
-    for stem in ("poroplastic_mandel_biot_ratio", "poroplastic_mandel_history"):
-        require(sha256(ROOT / "figures" / (stem + ".png")) ==
-                sha256(ROOT / "docs/assets/img" / (stem + ".png")),
-                f"manuscript and website figure mismatch: {stem}")
 
 
 def audit_poroplastic_spatial_stability() -> None:
@@ -284,13 +276,6 @@ def audit_formulation_consistency() -> None:
     for name in retired:
         require(not (ROOT / f"moose_app/src/materials/{name}.C").exists(),
                 f"obsolete compiled constitutive model: {name}")
-    for png in (ROOT / "figures").glob("*.png"):
-        site = ROOT / "docs/assets/img" / png.name
-        require(site.is_file() and sha256(png) == sha256(site),
-                f"manuscript and website image mismatch: {png.name}")
-    for page in (ROOT / "docs").glob("*.html"):
-        for source in re.findall(r'<img[^>]+src="([^"]+)"', page.read_text()):
-            require((page.parent / source).is_file(), f"missing image in {page.name}: {source}")
     with (ROOT / "validation/implicit_poroplastic_feedback.csv").open() as stream:
         final = list(csv.DictReader(stream))[-1]
     prose = (ROOT / "paper/sections/poroplastic_results.tex").read_text()

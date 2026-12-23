@@ -78,8 +78,7 @@ and updates `validation/mandel_implicit_biot.yml` and
 --artifacts-dir <run>` repeats only the curation.
 
 Figures only: `python3 scripts/plot_mandel_extended_results.py` writes
-`figures/mandel_{pressure_profiles,displacements,finite_deformation,normalized_biot_contours}.{pgf,pdf,png}`
-and PNG copies in `docs/assets/img/`.
+`figures/mandel_{pressure_profiles,displacements,finite_deformation,normalized_biot_contours}.{pgf,pdf,png}`.
 
 ## What was rerun on 14 December 2026
 

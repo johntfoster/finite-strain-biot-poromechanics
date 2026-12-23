@@ -78,14 +78,10 @@ handles = [ax_l.get_lines()[0], ax_l.get_lines()[1], ax_lr.get_lines()[0]]
 labels = [ln.get_label() for ln in handles]
 fig.legend(handles, labels, loc="outside upper center", ncols=3)
 
-# The website (docs/) shows the same TeX-typeset figure as a PNG.
+# PNG copy of the TeX-typeset figure for the companion-site examples.
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
 
 _, pdf_path = texfig.save(fig, os.path.splitext(pgf_path)[0])
 print("wrote", pgf_path)
 print("wrote", pdf_path)
-
-# Publish the same image used by the repository figure set.
-import shutil
-shutil.copyfile(png_path, os.path.join(ROOT, "docs/assets/img", os.path.basename(png_path)))

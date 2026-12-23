@@ -45,14 +45,10 @@ ax2.set_ylabel(r"$\Delta B = B_{\mathrm{pl}} - B_{\mathrm{el}}$")
 ax2.set_title("Plastic history contribution to $B$")
 ax2.grid(alpha=0.3)
 
-# The website (docs/) shows the same TeX-typeset figure as a PNG.
+# PNG copy of the TeX-typeset figure for the companion-site examples.
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
 
 pgf_path, pdf_path = texfig.save(fig, os.path.join(ROOT, "figures", "poroplastic_delta_b"))
 print("wrote", pgf_path)
 print("wrote", pdf_path)
-
-# Publish the same image used by the repository figure set.
-import shutil
-shutil.copyfile(png_path, os.path.join(ROOT, "docs/assets/img", os.path.basename(png_path)))

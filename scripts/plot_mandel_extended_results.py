@@ -6,7 +6,6 @@ from __future__ import annotations
 import argparse
 import csv
 import math
-import shutil
 import sys
 from extract_mandel_density_contours import DEFAULT_TIMES
 from pathlib import Path
@@ -48,11 +47,8 @@ def save_figure(figure, output: Path) -> None:
     # Writes <stem>.pgf for the manuscript and <stem>.pdf from the same PGF.
     texfig.save(figure, output.with_suffix(""), close=False)
     if output.parent.resolve() == ROOT / "figures":
-        # The website (docs/) shows the same TeX-typeset figure as a PNG.
+        # PNG copy of the TeX-typeset figure for the companion-site examples.
         figure.savefig(output.with_suffix(".png"), dpi=180)
-        site_output = ROOT / "docs/assets/img" / output.with_suffix(".png").name
-        site_output.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(output.with_suffix(".png"), site_output)
 
 
 def read_rows(path: Path) -> list[dict[str, float]]:

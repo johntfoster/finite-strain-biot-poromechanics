@@ -19,7 +19,7 @@
  "files": [
   {
    "path": "scripts/plot_mandel_extended_results.py",
-   "role": "plot script: writes figures/mandel_{pressure_profiles,displacements,finite_deformation,normalized_biot_contours}.{pgf,pdf,png} and PNG copies in docs/assets/img/"
+   "role": "plot script: writes figures/mandel_{pressure_profiles,displacements,finite_deformation,normalized_biot_contours}.{pgf,pdf,png}"
   },
   {
    "path": "validation/mandel_pressure_profiles.csv",

@@ -56,7 +56,7 @@ ax.set_title("Unload-loop coefficient (frozen plastic history)")
 ax.grid(alpha=0.3)
 ax.legend(loc="lower left", framealpha=0.9)
 
-# The website (docs/) shows the same TeX-typeset figure as a PNG.
+# PNG copy of the TeX-typeset figure for the companion-site examples.
 png_path = os.path.join(ROOT, "figures", "poroplastic_load_unload.png")
 fig.savefig(png_path, dpi=200)
 print("wrote", png_path)
@@ -64,7 +64,3 @@ print("wrote", png_path)
 pgf_path, pdf_path = texfig.save(fig, os.path.join(ROOT, "figures", "poroplastic_load_unload"))
 print("wrote", pgf_path)
 print("wrote", pdf_path)
-
-# Publish the same image used by the repository figure set.
-import shutil
-shutil.copyfile(png_path, os.path.join(ROOT, "docs/assets/img", os.path.basename(png_path)))

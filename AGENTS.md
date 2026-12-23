@@ -122,7 +122,7 @@ read the same file under `agent_local/workflows/`. The former
   `paper/defs.tex`). Never emit a plain-text, non-hyperlinked DOI.
 - A plotted quantity, figure set, or figure filename is consumed in three
   places at once: the generating script under `scripts/`, the manuscript
-  figures under `figures/` and `paper/`, and the website under `docs/`.
+  figures under `figures/` and `paper/`, and the companion site under `site/` and `examples/`.
   Change all three together in one coordinated edit; never update only the
   script or only the figure.
 

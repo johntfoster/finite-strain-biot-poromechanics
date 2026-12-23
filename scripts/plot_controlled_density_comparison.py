@@ -3,7 +3,6 @@
 """Plot verified density/storage comparisons at common loading and sample times."""
 import csv
 from pathlib import Path
-import shutil
 import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'.agent/shared/tools/figures'))
@@ -25,6 +24,5 @@ axes[0].set(xlabel='Time step (s)',ylabel='Relative reaction mass defect')
 axes[1].set(xlabel='Time step (s)',ylabel='Profile difference at 0.2 s (MPa)')
 for ax in axes:ax.grid(alpha=.2);ax.legend(frameon=False)
 texfig.save(fig,ROOT/'figures/controlled_density_comparison',close=False)
-# The website (docs/) shows the same TeX-typeset figure as a PNG.
+# PNG copy of the TeX-typeset figure for the companion-site examples.
 p=ROOT/'figures/controlled_density_comparison.png';fig.savefig(p,dpi=220);plt.close(fig)
-shutil.copyfile(p,ROOT/'docs/assets/img'/p.name)

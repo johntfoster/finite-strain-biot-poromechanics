@@ -25,7 +25,9 @@ class CommitSkillTest(unittest.TestCase):
         self.git("config", "user.name", "Commit Test")
         self.git("config", "user.email", "commit-test@example.invalid")
         for name in ("tools/agentctl", "tools/validate_process_log.py",
-                     "tools/update_ai_disclosure.py", "provenance/ai-use.yml",
+                     "tools/update_ai_disclosure.py", "tools/merge_ai_models.py",
+                     ".agent/shared/tools/ai_disclosure.py",
+                     ".agent/shared/tools/ai_models.json", "provenance/ai-use.yml",
                      "AGENTS.md", "research-project.yml",
                      ".agent/shared/tools/research_project.py"):
             destination = self.root / name
