@@ -1,28 +1,28 @@
 Dear Editors,
 
-Please consider "Pressure coupling and the Biot coefficient in finite-strain
-poroelasticity and poroplasticity" for publication in the Journal of the
-Mechanics and Physics of Solids.
+Please find the revised manuscript "Pressure coupling and the Biot
+coefficient in finite-strain poroelasticity and poroplasticity"
+(MPS-D-26-01459) for further consideration in the Journal of the Mechanics
+and Physics of Solids.
 
-The manuscript derives pressure coupling from a common stored energy for
-mineral compression and permanent pore-volume change. It distinguishes the
-reversible Biot coefficient from the multiplier of a finite pressure change,
-and implements the coupled mineral and plastic update with automatic
-differentiation. Constitutive checks, assembled Jacobian comparisons, the
-analytical Mandel benchmark, and refinement studies support the numerical
-results. The calculations use synthetic material parameters; experimental
-validation remains future work.
+I thank the editor and both reviewers for their careful reports. The
+revision clarifies the energy variables and the meanings of pressure, gives
+a complete elastic energy comparison with Gajo, identifies the two
+effective stresses with the Terzaghi and Biot forms, and states the
+pressure response at a common deformation and plastic state. Supporting
+implementation details are reorganized, and every displayed relation is
+numbered. The accompanying response gives each change and its location;
+a marked-up copy shows all changes from the original submission.
 
-The accompanying public repository provides the implementation, input decks,
-curated numerical data, verification drivers, figure scripts, and development
-history. A versioned release identifies the submission package. The companion
-website and configured development container support inspection and
-reproduction. The manuscript discloses the use of generative AI tools and
-describes the author's responsibility for the work.
+The public repository provides the implementation, input decks, curated
+numerical data, verification drivers, figure scripts and development
+history. The release jmps-revision-2026-12-23 identifies the revised source
+and provides checksummed archives. The manuscript discloses the use of
+generative AI tools and the author's responsibility for the work.
 
 The manuscript is not under consideration elsewhere. I have no competing
-financial interests or personal relationships that could have influenced this
-work.
+financial interests or personal relationships that could have influenced
+this work.
 
 Sincerely,
 John T. Foster

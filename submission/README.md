@@ -4,6 +4,11 @@ The submission release freezes the manuscript, source, curated numerical
 records, and companion website at one Git revision. It is a preparation
 snapshot; creating the release does not submit the article to the journal.
 
+The highlights and cover letter here are for the first revision. They were
+updated after the `jmps-revision-2026-12-23` release was cut, so that
+release's `manuscript-source.zip` still holds the September 2026 versions;
+the manuscript itself is unchanged.
+
 Run `make paper validate`, then `python3 tools/package_submission.py --tag TAG`
 from the committed checkout. The packager requires a clean worktree, verifies
 content hashes, includes the pinned workflow submodule, and writes checksums
