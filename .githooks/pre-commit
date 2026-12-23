@@ -11,8 +11,11 @@ if [ "$(git config --bool --get research.manuscriptFreeze || printf true)" = "tr
 fi
 
 pending_date=$(date +%Y-%m-%d)
+# Add models named in commit history and the pending message to the registry;
+# the local generator then renders the paper's own wording.
+python3 tools/merge_ai_models.py
 python3 tools/update_ai_disclosure.py --pending-date "$pending_date"
-git add -- provenance/AI_USE.md provenance/ai_use_statement.tex
+git add -- provenance/ai-use.yml provenance/AI_USE.md provenance/ai_use_statement.tex
 python3 tools/update_ai_disclosure.py --check --pending-date "$pending_date"
 if [ -f validation/provenance.yml ]; then
     python3 scripts/update_validation_provenance.py --check-staged
