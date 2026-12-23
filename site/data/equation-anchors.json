@@ -511,22 +511,6 @@
    "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
   },
   {
-   "label": "eq:drained-energy-contraction-work",
-   "section_file": "sections/finite_deformation_biot.tex",
-   "tex_line": 430,
-   "latex_excerpt": "=\\frac13\\left(\\mbf P^{\\prime\\prime}:\\mbf F\\right) \\delta\\ln J^e",
-   "implementations": [],
-   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
-  },
-  {
-   "label": "eq:drained-energy-volumetric-work",
-   "section_file": "sections/finite_deformation_biot.tex",
-   "tex_line": 434,
-   "latex_excerpt": "=\\frac13\\tr\\left(\\mbf P^{\\prime\\prime}\\mbf F^T\\right) \\delta\\ln J^e",
-   "implementations": [],
-   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
-  },
-  {
    "label": "eq:drained-energy-cauchy-work",
    "section_file": "sections/finite_deformation_biot.tex",
    "tex_line": 437,
@@ -606,14 +590,6 @@
    "section_file": "sections/finite_deformation_biot.tex",
    "tex_line": 522,
    "latex_excerpt": "\\delta\\bar W_s =\\bar J\\bar{\\bs\\sigma}_s: \\left[\\delta\\bar{\\mbf F}^e(\\bar{\\mbf F}^e)^{-1}\\right]",
-   "implementations": [],
-   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
-  },
-  {
-   "label": "eq:mineral-volumetric-work-substitution",
-   "section_file": "sections/finite_deformation_biot.tex",
-   "tex_line": 525,
-   "latex_excerpt": "=\\bar J\\bar{\\bs\\sigma}_s: \\left(\\frac13\\mbf I\\frac{\\delta\\bar J}{\\bar J}\\right)",
    "implementations": [],
    "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
   },
@@ -701,22 +677,6 @@
    "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
   },
   {
-   "label": "eq:constitutive-kirchhoff-mineral-substitution",
-   "section_file": "sections/finite_deformation_biot.tex",
-   "tex_line": 591,
-   "latex_excerpt": "=J\\phi_s\\left(p+\\frac{K_s\\ln\\bar J}{\\bar J}\\right)",
-   "implementations": [],
-   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
-  },
-  {
-   "label": "eq:constitutive-kirchhoff-solid-mass-substitution",
-   "section_file": "sections/finite_deformation_biot.tex",
-   "tex_line": 595,
-   "latex_excerpt": "=\\phi_{s0}\\bar J \\left(p+\\frac{K_s\\ln\\bar J}{\\bar J}\\right)",
-   "implementations": [],
-   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
-  },
-  {
    "label": "eq:constitutive-single-prime-mineral-trace",
    "section_file": "sections/finite_deformation_biot.tex",
    "tex_line": 598,
@@ -729,14 +689,6 @@
    "section_file": "sections/finite_deformation_biot.tex",
    "tex_line": 612,
    "latex_excerpt": "\\delta W_s =\\frac13\\tr\\bs\\tau^{\\prime}\\,\\delta\\ln J^e -\\phi_{s0}p\\,\\delta\\bar J",
-   "implementations": [],
-   "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
-  },
-  {
-   "label": "eq:contact-pressure-mineral-work-split",
-   "section_file": "sections/finite_deformation_biot.tex",
-   "tex_line": 617,
-   "latex_excerpt": "=\\frac13\\tr\\bs\\tau^{\\prime}\\,\\delta\\ln a^e +\\phi_{s0}\\left(\\frac13\\tr\\bar{\\bs\\sigma}_s+p\\right)\\delta\\bar J -\\phi_{s0}p\\,\\delta\\bar J",
    "implementations": [],
    "notes": "Derivation step (virtual work / mineral stress identity) leading to the energy closure; not a separate computation in code."
   },
@@ -1440,14 +1392,6 @@
    "section_file": "sections/finite_deformation_biot.tex",
    "tex_line": 1178,
    "latex_excerpt": "\\mc D^p =\\mbf M^{\\prime}:\\left[\\dot{\\mbf F}^p(\\mbf F^p)^{-1}\\right]",
-   "implementations": [],
-   "notes": "Dissipation identity; verification-only (validation/scripts/check_implicit_poroplastic.py, check_poroplastic_hardening.py), not evaluated in C++."
-  },
-  {
-   "label": "eq:plastic-power-flow-substitution",
-   "section_file": "sections/finite_deformation_biot.tex",
-   "tex_line": 1181,
-   "latex_excerpt": "=\\dot\\gamma\\left( \\frac{3}{2q}\\mbf S:\\mbf S-\\beta p^{\\prime}\\right)",
    "implementations": [],
    "notes": "Dissipation identity; verification-only (validation/scripts/check_implicit_poroplastic.py, check_poroplastic_hardening.py), not evaluated in C++."
   },

@@ -443,8 +443,6 @@ supporting_mappings:
   - eq:elastic-shape-variation-expansion
   - eq:elastic-shape-variation-zero
   - eq:drained-energy-first-piola-work
-  - eq:drained-energy-contraction-work
-  - eq:drained-energy-volumetric-work
   - eq:drained-energy-cauchy-work
   - eq:drained-kirchhoff-volume-convention
   - eq:drained-logarithmic-energy-variation
@@ -454,7 +452,6 @@ supporting_mappings:
   - eq:mineral-spherical-deformation-variation
   - eq:mineral-volumetric-deformation-variation
   - eq:mineral-volumetric-stress-work
-  - eq:mineral-volumetric-work-substitution
   - eq:mineral-volumetric-work-trace
   - eq:mineral-logarithmic-energy-variation
   - eq:logarithmic-mineral-energy-derivative
@@ -464,11 +461,8 @@ supporting_mappings:
   - eq:constitutive-single-prime-phase-stress
   - eq:constitutive-single-prime-phase-trace
   - eq:constitutive-kirchhoff-intrinsic-stress-trace
-  - eq:constitutive-kirchhoff-mineral-substitution
-  - eq:constitutive-kirchhoff-solid-mass-substitution
   - eq:constitutive-single-prime-mineral-trace
   - eq:coupled-volume-energy-work
-  - eq:contact-pressure-mineral-work-split
   - eq:distention-mineral-energy-work
   role: derivation
   sources:
@@ -546,7 +540,6 @@ supporting_mappings:
   - eq:plastic-accumulated-multiplier
   - eq:reconstruct-pore-allocation
   - eq:plastic-power-conjugacy
-  - eq:plastic-power-flow-substitution
   - eq:plastic-power
   - eq:plastic-dissipation-on-yield
   role: implemented
