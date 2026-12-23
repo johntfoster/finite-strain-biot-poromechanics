@@ -117,10 +117,10 @@ does not occur exactly once or a label not in the manuscript, and reports
 
 | Example | Figures and tables | Code used for the published result | Rerun for the site | To reach full reproducibility |
 | --- | --- | --- | --- | --- |
-| implicit-poroplastic | `fig:implicit-poroplastic-history`, `fig:implicit-poroplastic-feedback` | binary `43985895…`, commit `9e469c8` (24 Sep 2026) | plot script (PGF identical); deck generation (identical); 46 raw output hashes match | Rerun `make plastic` with the current build and compare the CSVs. |
-| matched-state-pressure | `fig:matched-state-pressure` | library `fd7f006b…` = current local build (26 Nov 2026) | plot script (PGF identical); deck generation (identical); raw `pressure.csv` hash equals the curated CSV | Rerun the driver from a clean clone without the relocated-framework launcher. |
+| implicit-poroplastic | `fig:implicit-poroplastic-history`; feedback sweep archived (removed from the manuscript) | binary `43985895…`, commit `9e469c8` (24 Sep 2026) | plot script (PGF identical); deck generation (identical); 46 raw output hashes match | Rerun `make plastic` with the current build and compare the CSVs. |
+| matched-state-pressure | archived probes (removed from the manuscript; result stated in `sec:plastic-loading-incremental-rate`) | library `fd7f006b…` = current local build (26 Nov 2026) | plot script (PGF identical); deck generation (identical); raw `pressure.csv` hash equals the curated CSV | Rerun the driver from a clean clone without the relocated-framework launcher. |
 | elastic-mandel | `tab:mandel-parameters`, `fig:mandel-pressure-profiles`, `fig:mandel-displacements`, `fig:mandel-finite-deformation`, `fig:mandel-normalized-biot-contours` | binary `43985895…`, commit `9e469c8` (24 Sep 2026) | table values read from the deck; curation from raw output (5 CSVs identical); plot script (4 PGF identical); deck generation (identical) | Rerun `make mandel` (about 36 min) with the current build. |
-| controlled-density | `fig:controlled-density-comparison` | library `fd7f006b…` = current local build (26 Nov 2026) | curation from raw output (4 files identical, raw hashes verified); plot script (PGF identical); B and C decks identical, A differs only in a header comment | Rerun the nine runs (about 13 min); the dt = 0.001 s level fails for A and C. |
+| controlled-density | archived comparison (removed from the manuscript; reported in the response to reviewers) | library `fd7f006b…` = current local build (26 Nov 2026) | curation from raw output (4 files identical, raw hashes verified); plot script (PGF identical); B and C decks identical, A differs only in a header comment | Rerun the nine runs (about 13 min); the dt = 0.001 s level fails for A and C. |
 | poroplastic-mandel | `fig:poroplastic-mandel-biot-ratio`, `fig:poroplastic-mandel-history` | binary `43985895…`, commit `9e469c8` (24 Sep 2026); all 19 hashed sources unchanged | plot script (2 PGF identical); 9 raw output hashes match; deck generation (identical) | Rerun `make plastic-flow` (about 45 min); curation from raw output has no separate entry point. |
 
 The supplementary figures written by `make figures` (`poroplastic_delta_b`,
@@ -133,8 +133,7 @@ The supplementary figures written by `make figures` (`poroplastic_delta_b`,
   (`sec:gajo-elastic-equivalence`, `sec:gajo-complete-energy`) exists only in
   the private review tree under `.agent-runtime/`; promote a current version
   to `validation/scripts/` if those appendix equations should carry SymPy
-  notes. No tracked script checks the fluid-mass Legendre bridge
-  (`sec:fluid-mass-energy-bridge`) or the plastic-power identities either.
+  notes. No tracked script checks the plastic-power identities either.
 - `check_stress_trace_derivation.py` checks the energy-to-stress relations
   numerically at virgin elastic states only; a fixed-plastic-state tensor
   check (J^e = J/a^p, F^p ≠ I) would cover `eq:matched-logarithmic-single-prime-stress`

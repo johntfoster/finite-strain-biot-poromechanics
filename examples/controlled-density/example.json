@@ -2,10 +2,8 @@
  "id": "controlled-density",
  "title": "Controlled density-elimination comparison",
  "order": 4,
- "section": "sec:controlled-density-comparison",
- "labels": [
-  "fig:controlled-density-comparison"
- ],
+ "section": "sec:fluid-storage-and-transport",
+ "labels": [],
  "status": "complete",
  "summary": "Finite-deformation Mandel compression (to t = 0.7 s) on matched discretizations: A keeps an independent Q2 partial-density field with chain-rule storage, B eliminates density with the same storage approximation, C differences complete fluid mass. Nine runs: three cases at dt = 0.004 and 0.002 s on 20x2, and at dt = 0.002 s on 40x4. The figure shows the fluid-mass defect from boundary reactions and pressure-profile differences at t = 0.2 s; these are differences between discretizations, not errors against the Mandel solution.",
  "cost": "1 core, about 13 min wall for the nine runs (03:25-03:38 UTC on 26 Nov 2026); profile curation and plotting about 10 s",

@@ -1715,30 +1715,6 @@
    "notes": ""
   },
   {
-   "label": "eq:matched-state-mean-increment",
-   "section_file": "sections/poroplastic_results.tex",
-   "tex_line": 79,
-   "latex_excerpt": "\\frac{1}{3}\\tr\\left[\\mbf M^{\\prime}(p)-\\mbf M^{\\prime}(0)\\right] =\\frac{Kp\\bar J(p)}{K_s}",
-   "implementations": [],
-   "notes": "Verification-only: frozen-state pressure probes in validation/scripts/check_matched_state_pressure.py."
-  },
-  {
-   "label": "eq:matched-state-q-increment",
-   "section_file": "sections/poroplastic_results.tex",
-   "tex_line": 81,
-   "latex_excerpt": "q(p)-q(0)=0",
-   "implementations": [],
-   "notes": "Verification-only: frozen-state pressure probes in validation/scripts/check_matched_state_pressure.py."
-  },
-  {
-   "label": "eq:matched-state-yield-increment",
-   "section_file": "sections/poroplastic_results.tex",
-   "tex_line": 83,
-   "latex_excerpt": "f(p)-f(0)=\\frac{MKp\\bar J(p)}{K_s}",
-   "implementations": [],
-   "notes": "Verification-only: frozen-state pressure probes in validation/scripts/check_matched_state_pressure.py."
-  },
-  {
    "label": "eq:mandel-quarter-domain",
    "section_file": "sections/mandel_verification.tex",
    "tex_line": 25,
@@ -1807,7 +1783,7 @@
   },
   {
    "label": "eq:trace-mineral-pressure-tangent",
-   "section_file": "sections/mandel_analytical_appendix.tex",
+   "section_file": "sections/finite_deformation_biot.tex",
    "tex_line": 16,
    "latex_excerpt": "\\left.\\pder{\\bar J}{p}\\right|_{J,\\mbf F^p} =-\\frac{\\left(1-\\dfrac{K}{\\phi_{s0}K_s}\\right)\\bar J^2} {K_s+\\left(1-\\dfrac{K}{\\phi_{s0}K_s}\\right)p\\bar J}",
    "implementations": [
@@ -1836,7 +1812,7 @@
   },
   {
    "label": "eq:mandel-linearized-pore-volume-rate",
-   "section_file": "sections/mandel_analytical_appendix.tex",
+   "section_file": "sections/finite_deformation_biot.tex",
    "tex_line": 26,
    "latex_excerpt": "\\frac{\\partial}{\\partial t}\\left[J(1-\\phi_s)\\right] =B_0\\dot J+\\left(\\frac{\\phi_{s0}}{K_s}-\\frac{K}{K_s^2}\\right)\\dot p",
    "implementations": [],
@@ -1844,7 +1820,7 @@
   },
   {
    "label": "eq:mandel-linearized-water-balance",
-   "section_file": "sections/mandel_analytical_appendix.tex",
+   "section_file": "sections/implicit_ad_implementation.tex",
    "tex_line": 36,
    "latex_excerpt": "B_0\\dot J +\\left( \\frac{\\phi_{s0}}{K_s}-\\frac{K}{K_s^2}+\\frac{\\phi_{f0}}{K_f} \\right)\\dot p +\\frac{1}{\\bar\\rho_{f0}} \\nabla_{\\mbf X}\\mathbin{\\cdot}\\mbf W_f=0",
    "implementations": [],
@@ -1852,139 +1828,19 @@
   },
   {
    "label": "eq:mandel-storage-modulus",
-   "section_file": "sections/mandel_analytical_appendix.tex",
+   "section_file": "sections/implicit_ad_implementation.tex",
    "tex_line": 46,
    "latex_excerpt": "\\frac{1}{M_0} =\\frac{\\phi_{s0}}{K_s}-\\frac{K}{K_s^2}+\\frac{\\phi_{f0}}{K_f}",
    "implementations": [],
    "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
   },
   {
-   "label": "eq:mandel-undrained-bulk-modulus",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 48,
-   "latex_excerpt": "K_u=K+B_0^2M_0",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:mandel-skempton-coefficient",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 51,
-   "latex_excerpt": "\\mathcal S=\\frac{B_0M_0}{K_u}",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:mandel-poisson-ratios",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 56,
-   "latex_excerpt": "\\nu=\\frac{3K-2G}{2(3K+G)}, \\qquad \\nu_u=\\frac{3K_u-2G}{2(3K_u+G)}",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:mandel-consolidation-coefficient",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 63,
-   "latex_excerpt": "c_v=\\frac{ 2G(1-\\nu)(\\nu_u-\\nu)\\kappa }{ B_0^2(1-\\nu_u)(1-2\\nu)^2\\mu_f }",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
    "label": "eq:classical-biot-storage-comparison",
-   "section_file": "sections/mandel_analytical_appendix.tex",
+   "section_file": "sections/implicit_ad_implementation.tex",
    "tex_line": 74,
    "latex_excerpt": "\\frac{1}{M_0} =\\frac{B_0-\\phi_{f0}}{K_s}+\\frac{\\phi_{f0}}{K_f}",
    "implementations": [],
    "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:mandel-root-equation",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 86,
-   "latex_excerpt": "\\tan\\lambda_n =\\frac{1-\\nu}{\\nu_u-\\nu}\\lambda_n",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:mandel-pressure-series",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 103,
-   "latex_excerpt": "\\mathbin{\\times} \\exp\\left(-\\frac{\\lambda_n^2c_vt}{L^2}\\right)",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:mandel-horizontal-displacement-series",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 122,
-   "latex_excerpt": "\\mathbin{+}\\frac{P_0L}{G} \\sum_{n=1}^{\\infty} \\frac{\\cos\\lambda_n\\sin\\left(\\lambda_n X/L\\right)} {\\lambda_n-\\sin\\lambda_n\\cos\\lambda_n} \\exp\\left(-\\frac{\\lambda_n^2c_vt}{L^2}\\right)",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:mandel-vertical-displacement-series",
-   "section_file": "sections/mandel_analytical_appendix.tex",
-   "tex_line": 133,
-   "latex_excerpt": "u_y(X,Y,t) ={}\\left[ -\\frac{P_0(1-\\nu)}{2G} +\\frac{P_0(1-\\nu_u)}{G} \\sum_{n=1}^{\\infty} \\frac{\\sin\\lambda_n\\cos\\lambda_n} {\\lambda_n-\\sin\\lambda_n\\cos\\lambda_n} \\exp\\left(-\\frac{\\lambda_n^2c_vt}{L^2}\\right) \\right]Y",
-   "implementations": [],
-   "notes": "Analytical reference solution implemented in Python (validation/scripts/check_mandel_implicit_biot.py, scripts/reproduce_mandel_publication.py), not in C++."
-  },
-  {
-   "label": "eq:bridge-fluid-mass-density",
-   "section_file": "sections/fluid_mass_energy_appendix.tex",
-   "tex_line": 12,
-   "latex_excerpt": "\\bar\\rho_f=\\frac{m_f}{J-\\phi_{s0}\\bar J}",
-   "implementations": [],
-   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
-  },
-  {
-   "label": "eq:bridge-total-helmholtz-energy",
-   "section_file": "sections/fluid_mass_energy_appendix.tex",
-   "tex_line": 20,
-   "latex_excerpt": "\\mathcal E(\\mbf F,m_f,\\bar J) =W_s(\\mbf F,\\bar J) +m_f\\psi_f\\left(\\frac{m_f}{J-\\phi_{s0}\\bar J}\\right)",
-   "implementations": [],
-   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
-  },
-  {
-   "label": "eq:bridge-mineral-stationarity",
-   "section_file": "sections/fluid_mass_energy_appendix.tex",
-   "tex_line": 28,
-   "latex_excerpt": "\\left.\\pder{\\mathcal E}{\\bar J}\\right|_{\\mbf F,m_f} =\\left.\\pder{W_s}{\\bar J}\\right|_{\\mbf F}+\\phi_{s0}p",
-   "implementations": [],
-   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
-  },
-  {
-   "label": "eq:bridge-natural-variable-work",
-   "section_file": "sections/fluid_mass_energy_appendix.tex",
-   "tex_line": 38,
-   "latex_excerpt": "\\mathrm d\\mathcal E_{\\mathrm{red}} =\\mbf P:\\mathrm d\\mbf F+g_f\\,\\mathrm d m_f",
-   "implementations": [],
-   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
-  },
-  {
-   "label": "eq:bridge-fluid-chemical-potential",
-   "section_file": "sections/fluid_mass_energy_appendix.tex",
-   "tex_line": 40,
-   "latex_excerpt": "g_f=\\psi_f(\\bar\\rho_f)+\\frac{p}{\\bar\\rho_f}",
-   "implementations": [],
-   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
-  },
-  {
-   "label": "eq:bridge-mass-legendre-transform",
-   "section_file": "sections/fluid_mass_energy_appendix.tex",
-   "tex_line": 55,
-   "latex_excerpt": "\\mathcal E_{\\mathrm{red}}-g_fm_f =W_s-p\\left(J-\\phi_{s0}\\bar J\\right)",
-   "implementations": [],
-   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
-  },
-  {
-   "label": "eq:bridge-pressure-potential-identity",
-   "section_file": "sections/fluid_mass_energy_appendix.tex",
-   "tex_line": 57,
-   "latex_excerpt": "=W^{\\prime}-pJ",
-   "implementations": [],
-   "notes": "Thermodynamic correspondence (appendix derivation); not a separate computation in code."
   },
   {
    "label": "eq:gajo-elastic-energy-coordinate-map",

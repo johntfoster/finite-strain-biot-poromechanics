@@ -8,13 +8,13 @@ Finite-deformation Mandel compression (platen ramp to t = 0.2 s, drainage to
 - **C** differences complete fluid mass.
 
 Nine runs: A, B and C at dt = 0.004 s and 0.002 s on the 20×2 mesh, and at
-dt = 0.002 s on 40×4. `fig:controlled-density-comparison` shows the maximum
+dt = 0.002 s on 40×4. The archived figure shows the maximum
 relative fluid-mass defect from integrated boundary reactions and the maximum
 pressure-profile differences A−B and B−C over 41 common points at t = 0.2 s.
 These are differences between discretizations, not errors against the linear
 Mandel solution.
 
-- **Manuscript:** `sec:controlled-density-comparison`; `fig:controlled-density-comparison`
+- **Manuscript:** `sec:fluid-storage-and-transport` (the comparison itself is archived here and reported in the response to reviewers, not in the paper)
 - **Status:** complete (runs of 26 November 2026; MOOSE not rerun for this page)
 - **Cost:** 1 core, about 13 min wall for the nine runs; curation and plotting about 10 s
 
