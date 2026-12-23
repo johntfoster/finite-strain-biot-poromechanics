@@ -87,7 +87,6 @@ FILES = [
     "validation/theory_traceability.yml",
     "validation/acceptance.yml",
     "paper/sections/poroplastic_results.tex",
-    "paper/sections/mandel_analytical_appendix.tex",
     "paper/sections/gajo_equivalence_appendix.tex",
     "moose_app/src/materials/ADImplicitPoroplasticBiotMaterial.C",
     "moose_app/include/materials/ADImplicitPoroplasticBiotMaterial.h",

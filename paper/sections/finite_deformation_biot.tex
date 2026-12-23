@@ -42,8 +42,8 @@ pore volume.  We specialize to isotropic distention throughout,
  \label{eq:isotropic-distention-first-definition}
 \end{equation}
 This assumption concerns the pore-volume factor; the total and mineral
-deformations may also contain shear.  The mixture is saturated, isothermal,
-and nonreacting.  Mineral volume changes are reversible; the plastic
+deformations may also contain shear.  The mixture is saturated and isothermal.
+Mineral volume changes are reversible; the plastic
 specialization below permits permanent pore-volume and mineral-shape changes.
 
 Let \(\bar\rho_s\) be the solid intrinsic density, the mass of solid per
@@ -101,9 +101,10 @@ thermodynamic pressures, respectively, and any internal variables are held
 fixed.  The fluid pressure \(\bar p_f\) is the ordinary pressure of the
 pore water, given by the same density derivative of the fluid free energy.
 The derivative in \eqref{eq:local-pressure-equilibrium} is evaluated
-at fixed \(\mbf F\), so \(\bar p_s\) is the energy released per unit
+at fixed \(\mbf F\), so \(\bar p_s\) is the free energy stored per unit
 reduction of mineral volume while the overall skeleton deformation remains
-fixed.  Equilibrium requires that this pressure balance the pore pressure
+fixed; at fixed \(\mbf F\) that reduction is taken up by an equal increase of
+pore volume.  Equilibrium requires that this pressure balance the pore pressure
 acting on the mineral surface.  This scalar pressure condition
 allows the separate deformation derivative to supply both mean and shear
 stresses.  In particular, \(\bar p_s\) is a thermodynamic derivative,
@@ -171,8 +172,10 @@ fluid-mass derivative is chemical potential, as in Biot's formulation
 \citep[Eqs.~(2.5), (2.14), and (2.20)]{biot1972}.  The Legendre transform
 with respect to fluid mass, expressed in pressure coordinates, is
 \(W^{\prime}-pJ\); its deformation derivative is the total first Piola
-stress.  The derivation and the conditions for this local change of
-variables are given in \cref{sec:fluid-mass-energy-bridge}.
+stress, and its pressure derivative is minus the pore volume, from which the
+barotropic water law recovers the fluid mass.  This local change of
+variables requires positive pore volume, an invertible barotropic law, and
+regular local elimination of the mineral volume.
 
 \subsection{The finite-deformation Biot coefficient}
 \label{sec:biot-coefficient-and-momentum}
@@ -260,11 +263,10 @@ interchanging pressure and deformation derivatives consequently gives
  &=-BJ\mbf F^{-T}.
  \label{eq:legendre-biot-pressure-tangent}
 \end{align}
-All internal variables, including the plastic deformation \(\mbf F^p\),
-remain fixed.  Pushing this derivative forward at
+All internal variables remain fixed.  Pushing this derivative forward at
 fixed deformation establishes
 \begin{equation}
- \left.\pder{\bs\sigma}{p}\right|_{\mbf F,\mbf F^p}
+ \left.\pder{\bs\sigma}{p}\right|_{\mbf F}
  =-B\mbf I.
  \label{eq:total-stress-pressure-tangent}
 \end{equation}
@@ -300,7 +302,7 @@ response.
 
 \subsection{Plastic distention and mineral compression}
 
-We consider one nonreacting solid constituent at constant temperature.
+We consider one solid constituent.
 Changes in pore space are taken to contribute equally in all directions;
 this is the spherical-distention assumption.  Plastic deformation of the
 mineral changes its shape while preserving its volume, so its true-plastic
@@ -719,7 +721,7 @@ deformation factors and the intermediate effective stress
 his \(J_s\) with \(\bar J\) and \(1-n_0\) with \(\phi_{s0}\), and
 establishes the correspondence on a common admissible elastic branch.
 A fixed-mineral-volume variation is compatible with this equilibrium
-provided pressure adjusts.  At fixed plastic state, differentiating
+provided pressure adjusts.  At fixed plastic state, the variation of
 \eqref{eq:verification-mineral-factors} with \(\delta\bar J=0\) gives
 \begin{equation}
  \delta p=
@@ -727,8 +729,8 @@ provided pressure adjusts.  At fixed plastic state, differentiating
  \delta\ln J^e.
  \label{eq:fixed-mineral-volume-pressure-variation}
 \end{equation}
-A partial derivative at fixed mineral volume therefore differs from a
-loading variation at fixed pressure; both have well-defined meanings.
+A variation at fixed mineral volume therefore differs from a loading
+variation at fixed pressure; both have well-defined meanings.
 Once the positive root of \eqref{eq:verification-mineral-factors} is found,
 mass conservation \eqref{eq:distension} gives
 \(\bar\rho_s=\bar\rho_{s0}/\bar J\) and
@@ -907,8 +909,10 @@ and plastic deformation by
 \end{align}
 The subscript \(d\) denotes this zero-pressure reference response.
 Plastic history is retained, and the mineral state at zero pressure is
-obtained from the same equation of state.  An experimental drained path
-more generally holds pressure constant, possibly at a nonzero value.
+obtained from the same equation of state.  A laboratory drained test instead
+holds pore pressure at a constant back pressure, often nonzero; its measured
+skeleton stress then differs from \(\bs\sigma^{\prime\prime}_d\) by the
+pressure term derived below.
 
 We now compare the current stress with the stress at zero pressure while
 holding total and plastic deformation fixed.  The multiplier of pore
@@ -935,7 +939,7 @@ stress relations
  =\bs\sigma^{\prime\prime}_d+(1-\alpha)p\mbf I.
  \label{eq:single-prime-drained-pressure-split}
 \end{gather}
-These expressions separate the pressure-independent drained stress from
+These expressions separate the zero-pressure drained stress from
 mineral compression.  They are algebraically equivalent to
 \eqref{eq:single-double-prime-stress-relation}--\eqref{eq:total-cauchy-stress}
 and preserve the stress driving plastic flow.  In particular, \(B\)
@@ -979,17 +983,28 @@ pressure multiplier and \(B\) denotes the reversible Biot coefficient.
 For the elastic specialization, \(\alpha\) is Gajo's pressure factor
 in his equation~(3.48), while the coupling fraction in his rate
 relations~(5.12) and (5.14) reduces to our \(B\) \citep{gajo2010}.
-The finite-strain Biot coefficient in the total first Piola stress of
-\citet[Eq.~(29)]{gajodenzer2011} is likewise \(\alpha\), and their
-double-prime stress is the drained stress at zero pressure,
-\(\mbf P^{\prime\prime}_d=J\bs\sigma^{\prime\prime}_d\mbf F^{-T}\).  Their total stress therefore equals
-\eqref{eq:total-stress-drained-pressure-split}; the difference lies in the
-effective-stress convention, not in the predicted response.  The
-coefficient \(B\) appears when the same total stress is written with the
-pressure-dependent double-prime stress \(\mbf P^{\prime\prime}\), and
-\eqref{eq:biot-tangent-finite-pressure-multiplier} relates the two
-coefficients.
-His plastic extension retains the same volumetric closure under the
+The total first Piola stress of \citet[Eq.~(29)]{gajodenzer2011} multiplies
+pore pressure by \(\alpha\), and its double-prime stress is the drained
+stress at zero pressure,
+\(\mbf P^{\prime\prime}_d=J\bs\sigma^{\prime\prime}_d\mbf F^{-T}\).  Their
+total stress therefore equals
+\eqref{eq:total-stress-drained-pressure-split}; the two forms differ in the
+effective-stress convention, not in the predicted response.  They present
+this relation as the finite-strain extension of the classical effective
+stress, whose coefficient is the reversible Biot coefficient.  By
+\eqref{eq:biot-tangent-finite-pressure-multiplier}, however, \(\alpha\)
+averages the reversible coupling over the pressure interval from zero and
+equals \(B\) only at zero pressure.  The distinction matters for plasticity
+because each coefficient belongs with its own double-prime stress.  The
+single-prime stress that drives plastic flow follows from
+\(\bs\sigma^{\prime\prime}+(1-B)p\mbf I\) or, equivalently, from
+\(\bs\sigma^{\prime\prime}_d+(1-\alpha)p\mbf I\).  Pairing \(\alpha\) with
+the pressure-dependent \(\bs\sigma^{\prime\prime}\) shifts the mean
+effective stress by \((B-\alpha)p\) and moves the state relative to the
+yield surface.  The reversible coefficient \(B\)
+appears when the same total stress is written with the pressure-dependent
+double-prime stress \(\mbf P^{\prime\prime}\).
+Gajo's plastic extension retains the same volumetric closure under the
 matched logarithmic laws and reversible mineral-volume assumption
 \citep{gajo2011}.  The pressure Legendre transformation identifies the
 reversible Biot coefficient \citep{fosterxu2025}; the present construction
@@ -1049,6 +1064,33 @@ stresses are therefore
 \end{align}
 Thus, with tensile stress positive, adding \(B_0p\mbf I\) to the total
 stress recovers the drained elastic stress in the linearized theory.
+
+The same coefficient governs the linearized pore volume.  Solid mass
+conservation without sources gives \(\phi_s=\phi_{s0}\bar J/J\), so the pore
+volume per reference mixture volume is \(J(1-\phi_s)=J-\phi_{s0}\bar J\).  At
+fixed deformation and plastic state, differentiation of
+\eqref{eq:verification-mineral-factors} gives
+\begin{equation}
+ \left.\pder{\bar J}{p}\right|_{J,\mbf F^p}
+ =-\frac{\left(1-\dfrac{K}{\phi_{s0}K_s}\right)\bar J^2}
+ {K_s+\left(1-\dfrac{K}{\phi_{s0}K_s}\right)p\bar J}.
+ \label{eq:trace-mineral-pressure-tangent}
+\end{equation}
+The derivative is negative wherever the mineral residual satisfies
+\eqref{eq:trace-mineral-stability-domain}.  At the reference state, with
+\(a^p=1\) and \(p=0\), it reduces to
+\(\partial\bar J/\partial p=-(1-K/(\phi_{s0}K_s))/K_s\), and
+differentiation of the pore volume gives
+\begin{equation}
+ \frac{\partial}{\partial t}\left[J(1-\phi_s)\right]
+ =B_0\dot J+\left(\frac{\phi_{s0}}{K_s}-\frac{K}{K_s^2}\right)\dot p.
+ \label{eq:mandel-linearized-pore-volume-rate}
+\end{equation}
+Thus \(B_0\) is both the pressure coefficient in the total stress
+\eqref{eq:biot-limit-total-stress} and the volumetric coupling in the pore
+volume, as in Biot's linear theory.  \Cref{sec:fluid-storage-and-transport}
+combines \eqref{eq:mandel-linearized-pore-volume-rate} with the water law to
+obtain the linearized storage modulus.
 
 Zero-pressure calibration supplies the drained double-prime skeleton stress.
 For the assumed elastic law, these tests determine \(G\) and \(K\): at
@@ -1110,7 +1152,7 @@ the plastic state held fixed in both derivatives
 
 Drumheller's mixture dissipation analysis writes the true-plastic and
 plastic-distention powers per unit current volume using a Cauchy-type stress
-\citep[eqs.~(108)--(112)]{drumheller2000}.  In the present single-phase
+\citep[eqs.~(108)--(112)]{drumheller2000}.  In the present
 notation, let
 \(\mbf L^p=\dot{\mbf F}^p(\mbf F^p)^{-1}\) and
 \(\mbf l^p=\mbf F^e\mbf L^p(\mbf F^e)^{-1}\).  Multiplication by \(J\)
@@ -1120,8 +1162,8 @@ reference volume.  Using \(\bs\tau^{\prime}=J\bs\sigma^{\prime}\), this gives
 =\mbf M^{\prime}:\mbf L^p\).  Thus Drumheller's Cauchy-stress form and the
 Kirchhoff--Mandel form used here represent the same plastic power in different
 volume measures.  The resulting deviatoric and volumetric conjugate stresses
-are also obtained directly in the single-phase specialization
-\citep[Sec.~3, eq.~(8)]{foster2026nonassociated}.  For the isotropic energy,
+are also obtained directly in the cited formulation
+\citep[Sec.~3, eq.~(12)]{foster2026nonassociated}.  For the isotropic energy,
 \(\mbf M^{\prime}\) and \(\mbf S\) are symmetric.  Define the
 compression-positive mean and equivalent shear stresses by
 \begin{equation}
@@ -1149,7 +1191,14 @@ dilation slope, with \(0\leq\beta\leq M\) and \(c\geq0\).  The dilation
 slope controls plastic volume change independently of the friction slope;
 when these slopes differ, the flow rule is called nonassociated.  We consider
 the smooth part of the yield cone, where \(q>0\), so the shear flow direction
-is defined.  To let the yield strength increase with accumulated plastic
+is defined.  At fixed deformation and plastic state,
+\eqref{eq:single-prime-drained-pressure-split} shows that pore pressure adds
+only the spherical term \(Kp\bar J/K_s\) to the single-prime Kirchhoff
+stress relative to its zero-pressure value, and the Mandel transformation
+preserves it.  Pressure therefore leaves \(\mbf S\) and \(q\) unchanged,
+reduces \(p^{\prime}\) by \(Kp\bar J/K_s\), and raises \(f\) by
+\(MKp\bar J/K_s\).  It moves the trial state toward yield by an amount set
+by the current mineral volume and hence by plastic history.  To let the yield strength increase with accumulated plastic
 flow, we introduce isotropic hardening.  Let
 \(\gamma\) be the accumulated plastic multiplier and prescribe
 \begin{align}
@@ -1226,7 +1275,8 @@ The trial stress and \(f^{\mathrm{tr}}_{n+1}\) are evaluated from this
 candidate state at \(n+1\).  A trial state inside the yield surface leaves
 the plastic history unchanged.  If the trial stress lies outside the yield
 surface, we solve the coupled equations for the six independent components of \(\bs\Delta^p\) and \(\Delta\gamma\).  At every local iteration,
-\(\mbf F^e\), intrinsic density, \(B\), and stress are recomputed from the
-same candidate state.  The determinant identity
+\(\mbf F^e\), intrinsic density, and stress are recomputed from the
+same candidate state; \(B\) is evaluated there for output but cancels from
+the single-prime stress.  The determinant identity
 \(a^p_{n+1}=a^p_n\exp(\beta\Delta\gamma)\) provides an independent check
 of this update.

@@ -354,13 +354,6 @@ supporting_mappings:
   interpretation: Independent energy derivatives hold full deformation and plastic history fixed; pressure probes do not perform return mapping.
 - id: thermodynamic_energy_correspondence
   paper_equations:
-  - eq:bridge-fluid-chemical-potential
-  - eq:bridge-fluid-mass-density
-  - eq:bridge-mass-legendre-transform
-  - eq:bridge-mineral-stationarity
-  - eq:bridge-natural-variable-work
-  - eq:bridge-pressure-potential-identity
-  - eq:bridge-total-helmholtz-energy
   - eq:fixed-mineral-volume-pressure-variation
   - eq:gajo-complete-solid-energy
   - eq:gajo-complete-solid-energy-equality
@@ -374,10 +367,9 @@ supporting_mappings:
   - eq:thermodynamic-pressure-mineral-mean-distinction
   role: derivation
   sources:
-  - paper/sections/fluid_mass_energy_appendix.tex
   - paper/sections/gajo_equivalence_appendix.tex
   - references/notes/thermodynamic-energy-correspondence-2026-11-25.md
-  interpretation: Energy normalization, natural variables and complete elastic energy correspondence clarify the existing constitutive law without changing production residuals.
+  interpretation: Energy normalization and complete elastic energy correspondence (the natural-variable derivation is in the reviewer response and the cited note) clarify the existing constitutive law without changing production residuals.
 - id: pressure_legendre_and_drained_stress_reduction
   paper_equations:
   - eq:total-stress-pressure-potential
@@ -596,17 +588,7 @@ supporting_mappings:
   - eq:mandel-linearized-pore-volume-rate
   - eq:mandel-linearized-water-balance
   - eq:mandel-storage-modulus
-  - eq:mandel-undrained-bulk-modulus
-  - eq:mandel-skempton-coefficient
-  - eq:mandel-poisson-ratios
-  - eq:mandel-consolidation-coefficient
   - eq:classical-biot-storage-comparison
-  - eq:mandel-root-equation
-  - eq:mandel-pressure-series
-  - eq:mandel-horizontal-displacement-series
-  - eq:mandel-vertical-displacement-series
-  - eq:mandel-horizontal-displacement-series
-  - eq:mandel-vertical-displacement-series
   role: analytical_reference
   sources:
   - validation/scripts/check_mandel_implicit_biot.py
@@ -615,7 +597,8 @@ supporting_mappings:
   - moose_app/src/materials/ADLocalElasticMineralBiotMaterial.C
   interpretation: The pressure derivative and linearized pore-volume rate give the
     storage modulus used by parameters(); mandel_roots(), analytical_solution() and
-    analytical_displacement() implement the series. Source comment identifiers also
+    analytical_displacement() implement the Cheng-Detournay series, cited rather
+    than reproduced in the manuscript. Source comment identifiers also
     name unnumbered displays and equation groups. These are reference calculations,
     not extra MOOSE kernels.
 - id: gajo_logarithmic_elastic_equivalence

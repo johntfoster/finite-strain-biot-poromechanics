@@ -20,7 +20,7 @@
     "complete_prompt_history_available": false,
     "development_record": "The repository commit workflow calls for sanitized summaries of the relevant development conversations, including decisions, alternatives, unsuccessful approaches, open questions, and next steps. The commit-message hook requires this structured narrative, and the pre-commit hook regenerates the AI-use disclosure. These records preserve a summary of the development history; the hooks do not collect or archive verbatim chats, and the public repository does not contain a complete prompt history.",
     "session_coverage_record": "provenance/session_coverage_2026-12-21.md",
-    "model_record": "Recorded model versions were recovered from request, turn, and session metadata on Euler, Hamilton, and Krige. Some older sessions lack model metadata, so this list is not exhaustive."
+    "model_record": "Recorded model versions were recovered from request, turn, and session metadata. Some older sessions lack model metadata, so this list is not exhaustive."
   },
   "uses": [
     "proposing and critiquing prose",

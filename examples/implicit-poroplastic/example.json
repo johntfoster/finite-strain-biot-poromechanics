@@ -4,8 +4,7 @@
  "order": 1,
  "section": "sec:poroplastic-demonstration",
  "labels": [
-  "fig:implicit-poroplastic-history",
-  "fig:implicit-poroplastic-feedback"
+  "fig:implicit-poroplastic-history"
  ],
  "status": "complete",
  "summary": "Single-element drained material-point paths with the implicit stateful Drucker-Prager return map (c0 = 20 MPa, H = 100 MPa, phi_s0 = 0.8). The driver checks the MOOSE state independently in Python (mineral root, closed-form B at fixed plastic state, return consistency, objectivity, step refinement) before curating the load-unload-reload history and the pressure-feedback sweep to F_yy = 0.65.",

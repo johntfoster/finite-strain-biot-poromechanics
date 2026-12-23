@@ -89,6 +89,10 @@ Start every repository task with:
 tools/agentctl route "describe the task"
 ```
 
+For optional semantic routing comparisons, see the
+[comparison wrapper guide](agent_workflows/runbooks/semantic-routing.md).
+The wrapper preserves the existing route and reports classifier suggestions separately.
+
 The repository can be used as a complete manuscript workspace without another
 checkout. `AGENTS.md` identifies `paper/main.tex` as the source of truth and
 defines the manuscript build, citation, equation, and MOOSE workflows.

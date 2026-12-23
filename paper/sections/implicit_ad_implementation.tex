@@ -4,10 +4,13 @@
 
 The numerical solution couples a local material calculation to the global
 balance equations.  At each finite-element integration point, the local
-calculation determines mineral volume, the Biot coefficient, and any plastic
-deformation.  The global calculation uses these quantities to solve momentum
-balance and water mass balance.  Solid mass
-conservation determines partial density directly from the deformation.
+calculation determines the mineral volume and any plastic deformation, and
+from them the stress and stored water mass.  The Biot coefficient is
+evaluated from the same state as a verified output; it cancels from the
+stress that enters momentum balance.  The global calculation uses the stress
+and stored water mass to solve momentum balance and water mass balance.
+Solid mass conservation determines partial density directly from the
+deformation.
 Automatic differentiation (AD) applies the chain rule through these
 calculations to obtain the derivatives required by Newton's method.  The
 local constitutive Jacobian contains derivatives with respect to the local
@@ -87,8 +90,37 @@ coordinates is
 \end{equation}
 The constitutive calculation supplies total first Piola stress
 \(\mbf P=\mbf P^{\prime\prime}-BpJ\mbf F^{-T}\).
-This stress already includes pressure coupling.  The same mineral volume
+This stress already includes pressure coupling.  The code evaluates
+\(\mbf P^{\prime\prime}\) and \(B\) from the same mineral volume, so their
+pressure terms combine to the form
+\(\mbf P=\mbf P^{\prime\prime}_d-\alpha pJ\mbf F^{-T}\); \(B\) is
+written separately to follow the derivation and is reported as a verified
+output.  The same mineral volume
 determines the stored water mass.
+
+Linearizing \eqref{eq:reference-fluid-mass-balance} about the undeformed,
+zero-pressure state with \eqref{eq:barotropic-fluid-density} and the
+pore-volume rate \eqref{eq:mandel-linearized-pore-volume-rate} gives
+\begin{equation}
+ B_0\dot J
+ +\frac{1}{M_0}\dot p
+ +\frac{1}{\bar\rho_{f0}}
+ \nabla_{\mbf X}\mathbin{\cdot}\mbf W_f=0,
+ \label{eq:mandel-linearized-water-balance}
+\end{equation}
+where the linearized storage modulus \(M_0\) satisfies
+\begin{align}
+ \frac{1}{M_0}
+ &=\frac{\phi_{s0}}{K_s}-\frac{K}{K_s^2}+\frac{\phi_{f0}}{K_f},
+ \label{eq:mandel-storage-modulus}\\
+ &=\frac{B_0-\phi_{f0}}{K_s}+\frac{\phi_{f0}}{K_f}.
+ \label{eq:classical-biot-storage-comparison}
+\end{align}
+The modulus measures the change in stored water, divided by reference water
+density, per unit pressure change at fixed deformation.  The second form is
+the classical Biot storage relation \citep{biotwillis1957}, so the matched
+logarithmic mineral and skeleton laws recover both the reference Biot
+coefficient and the classical storage modulus.
 
 Let \(\Omega_0\) be the solid reference domain, and let \(\delta\mbf u\)
 and \(\delta p\) be test functions for displacement
@@ -152,10 +184,8 @@ thus contributes to both the accumulated mass and its Newton derivatives.
 
 For a sealed body, summing the discrete fluid equations conserves its
 integrated water mass up to the nonlinear solve tolerance and numerical
-integration errors.  With drainage, mass change is balanced by the
-boundary discharge accumulated with the same end-step time quadrature.
-The pressure-residual reaction supplies the discrete discharge at prescribed
-pressure boundaries.  A Darcy flux reconstructed from pressure gradients is
-checked separately because its spatial discretization error can differ from
-the algebraic balance error.  Independent finite-difference checks verify
+integration errors.  With drainage, the change in water mass equals the
+water that has left through the boundary, summed with the same end-step
+time integration; at prescribed-pressure boundaries, that discharge is the
+reaction of the pressure residual.  Independent finite-difference checks verify
 the constitutive storage terms and the assembled AD Jacobian.

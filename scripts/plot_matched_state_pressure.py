@@ -17,12 +17,14 @@ if not record['accepted']:
 with (ROOT/'validation/matched_state_pressure.csv').open() as stream:
     rows=list(csv.DictReader(stream))
 fig,axes=texfig.figure(width=0.985,aspect=0.42,ncols=2)
-for name,label,color in [('virgin','virgin','#356e9d'),('post_yield','post-yield','#c57a26'),('unloaded','unloaded','#3c8b68')]:
+states=[('virgin',r'virgin ($F_{yy}=1$)','#356e9d'),
+        ('post_yield',r'loaded ($F_{yy}=0.8$)','#c57a26'),
+        ('unloaded',r'unloaded ($F_{yy}=0.9$)','#3c8b68')]
+for name,label,color in states:
     selected=[r for r in rows if r['state']==name]
     p=[float(r['pressure'])/1e6 for r in selected]
     axes[0].plot(p,[float(r['mean_increment'])/1e6 for r in selected],label=label,color=color)
     axes[1].plot(p,[float(r['yield_increment'])/1e6 for r in selected],label=label,color=color)
-    axes[1].plot(p,[float(r['artificial_yield_shift'])/1e6 for r in selected],color=color,linestyle='--')
 axes[0].set(xlabel='Pore pressure (MPa)',ylabel='Mean Mandel increment (MPa)')
 axes[1].set(xlabel='Pore pressure (MPa)',ylabel='Yield-function increment (MPa)')
 axes[0].legend(frameon=False)

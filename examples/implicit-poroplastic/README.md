@@ -8,12 +8,12 @@ phi_s0 = 0.8). Two figures come from one driver run:
 - `fig:implicit-poroplastic-history`: drained loading, unloading and reloading;
   B against axial compression next to the virgin elastic B at the same total
   deformation, and the accumulated plastic distention a^p.
-- `fig:implicit-poroplastic-feedback` (appendix): simultaneous compression to
+- Pressure-feedback sweep (archived here; removed from the manuscript): simultaneous compression to
   F_yy = 0.65 and pore-pressure loading to six final pressures, with the
   consistent stress transformation and with the virgin B substituted only in
   that transformation.
 
-- **Manuscript:** `sec:poroplastic-demonstration`, stress-transformation appendix
+- **Manuscript:** `sec:poroplastic-demonstration`
 - **Status:** complete (MOOSE results from 24 September 2026; not rerun for this page)
 - **Cost:** 1 core, about 2 min of MOOSE material-point runs; plotting about 10 s
 

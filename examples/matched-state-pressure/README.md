@@ -1,17 +1,16 @@
 # Pressure probes at a frozen plastic state
 
 One MOOSE material-point history at the publication parameters (c0 = 20 MPa,
-H = 100 MPa) supplies three stored states: virgin, post-yield (t = 1) and
+H = 100 MPa) supplies three stored states: virgin, loaded (post-yield, t = 1) and
 unloaded (t = 2). At each state the deformation, plastic factor and hardening
 are frozen and 51 pressures from 0 to 1 GPa are applied. The tensile-positive
-mean Mandel stress increment, the yield-function increment and the extra yield
-shift from the modified stress transformation are evaluated by independent
+mean Mandel stress increment and the yield-function increment (both plotted in
+the manuscript figure) and the extra yield shift from the modified stress
+transformation (recorded in the CSV, not plotted) are evaluated by independent
 energy derivatives in Python. These are trial-state post-processing probes, not
 new return-mapped MOOSE paths.
 
-- **Manuscript:** `sec:matched-state-pressure`; `fig:matched-state-pressure`
-  (and `eq:matched-state-mean-increment`, `eq:matched-state-q-increment`,
-  `eq:matched-state-yield-increment`)
+- **Manuscript:** `sec:plastic-loading-incremental-rate` (pressure shift of the trial yield function; the probes and figure are archived here, not in the paper)
 - **Status:** complete (run on 26 November 2026; MOOSE not rerun for this page)
 - **Cost:** 1 core; one MOOSE material-point run (seconds) plus 153 probes; plotting about 5 s
 

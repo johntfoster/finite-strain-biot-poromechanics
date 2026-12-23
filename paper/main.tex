@@ -14,6 +14,8 @@
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,allcolors=blue]{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
+\crefname{appendix}{Appendix}{Appendices}
+\crefname{subappendix}{Appendix}{Appendices}
 % Permit builds from the repository root and from paper/ (LaTeX Workshop).
 \newcommand{\paperinput}[1]{\IfFileExists{paper/#1}{\input{paper/#1}}{\input{#1}}}
 \newcommand{\figureinput}[1]{\IfFileExists{figures/#1}{\input{figures/#1}}{\input{../figures/#1}}}
@@ -46,7 +48,7 @@ stress sensitivity to pressure. Differentiating the mineral equation gives an
 explicit coefficient and relates the effective stresses defined at fixed
 pressure and fixed mineral density. The multiplier of a finite pressure change
 relative to drained stress generally differs from this reversible coefficient.
-Linearization recovers classical Biot elasticity.
+Linearization recovers classical Biot elasticity and storage.
 
 For plastic deformation, we separate mineral shape change from permanent
 pore-volume change and solve the mineral and plastic updates together.
@@ -55,8 +57,9 @@ tangent. Independent checks verify mass conservation, constitutive identities,
 and numerical derivatives. The finite-element formulation recovers the
 analytical Mandel solution and resolves reversible coefficient changes under
 larger compression. Homogeneous loading paths show how plastic history changes
-the coefficient during unloading and how mineral compression affects further
-plastic flow. A coupled compression test verifies plastic fluid storage and
+the coefficient during unloading. At a fixed plastic state, pore pressure
+leaves the deviatoric driving stress unchanged and moves the trial state
+toward yield by an amount set by the mineral volume. A coupled compression test verifies plastic fluid storage and
 shows a persistent coefficient increase relative to the elastic value at the
 same pressure and total volume. For the synthetic material, plastic dilation
 reverses fluid exchange from outflow to inflow. Material-specific experimental
@@ -78,11 +81,8 @@ poroelasticity; poroplasticity; effective stress; automatic differentiation
 \paperinput{../provenance/ai_use_statement.tex}
 
 \appendix
-\paperinput{sections/mandel_analytical_appendix.tex}
-\paperinput{sections/fluid_mass_energy_appendix.tex}
 \paperinput{sections/gajo_equivalence_appendix.tex}
 \paperinput{sections/local_update_appendix.tex}
-\paperinput{sections/stress_transformation_sensitivity_appendix.tex}
 
 \bibliographystyle{plainnat}
 \IfFileExists{all.bib}{\bibliography{all}}{\bibliography{../all}}

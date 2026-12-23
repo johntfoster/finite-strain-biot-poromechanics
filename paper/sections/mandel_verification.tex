@@ -47,8 +47,8 @@ initial material state is
 \(\mbf u=\mbf0\), \(p=0\), and \(\rho_s=\rho_{s0}\); the local constitutive
 state then has \(\bar\rho_s=\bar\rho_{s0}\), \(\phi_s=\phi_{s0}\), and
 \(\bar J=1\).  The first time step applies the analytical platen
-displacement, after which its time history follows
-\eqref{eq:mandel-vertical-displacement-series}.  Because the vertical
+displacement, after which its time history follows the analytical
+solution of \citet{chengdetournay1988}.  Because the vertical
 displacement is imposed and linear in \(Y\), its profile confirms the applied
 boundary condition rather than providing an independent benchmark
 comparison.
@@ -91,11 +91,15 @@ make mineral compression and pressure coupling visible at moderate loads.
 \subsection{Pressure and displacement}
 \label{sec:mandel-numerical-comparison}
 
-The linearization and analytical series are given in
-Appendix~\ref{sec:mandel-analytical-solution}.  The storage coefficient is
-obtained from the matched logarithmic mineral law and the water law.  It
-recovers the classical single-mineral storage relation, so the benchmark
-tests the small-strain limit of the finite-deformation implementation.
+The analytical pressure and displacement series are those of
+\citet{chengdetournay1988} for constant poroelastic coefficients, evaluated
+with the reference Biot coefficient \(B_0\) and the linearized storage
+modulus \eqref{eq:mandel-storage-modulus}.  Because this modulus recovers the
+classical Biot storage relation, the benchmark tests the small-strain limit
+of the finite-deformation implementation.  The series retain twelve roots of
+the characteristic equation.  A comparison with a longer series checks
+truncation over the sampled positions and times; the numerical records include
+this check separately from the finite-element error.
 
 The error and refinement study uses a \(40\times4\) mesh of nine-node
 quadrilaterals with uniform backward-Euler steps
@@ -141,10 +145,7 @@ and time-step comparisons measure numerical sensitivity.  Successive temporal
 refinements reduce the pressure difference, while the mesh comparison shows
 smaller spatial sensitivity on the tested grids.  These pairwise comparisons
 measure sensitivity over the reported transient rather than an asymptotic
-convergence order.  Over the sampled history, the maximum pressure error
-at the three verification positions is \(3.71\%\) of the analytical
-pressure scale.  The maximum relative side-displacement and recovered-load
-errors are \(0.646\%\) and \(0.237\%\), respectively.
+convergence order.
 
 \FloatBarrier
 
@@ -198,9 +199,11 @@ and mineral. In the drained elastic limit, \(p=0\) and \(a^p=1\),
  \quad\text{for the parameters in \cref{tab:mandel-parameters}}.
  \label{eq:drained-elastic-biot-parameters}
 \end{align}
-Since \(K/(\phi_{s0}K_s)=4/9<1\), compression increases
-\(\bar J/J\): the porous specimen contracts more than the mineral, so the
-solid volume fraction increases and \(B\) falls below \(B_0\).
+Since \(K/(\phi_{s0}K_s)=4/9<1\), compression reduces \(\bar J\) less than
+\(J\), so \(\bar J/J\) rises above unity: the porous specimen contracts more
+than the mineral, and the solid volume fraction \(\phi_{s0}\bar J/J\) rises
+with it.  Because \(B=1-(K/K_s)\,\bar J/J\) in the drained elastic limit,
+this lowers \(B\) below \(B_0\).
 This change is reversible in the elastic model; the Biot coefficient need not
 remain constant during a finite elastic deformation.
 
@@ -230,82 +233,10 @@ satisfied during this compression and hold.  The solid-mass check verifies
 the pointwise identity \(J\rho_s=\rho_{s0}\).  Mesh and time-step
 comparisons check pressure, lateral
 displacement, and the spatially averaged Biot coefficient.  This calculation
-tests the elastic model at finite deformation. After separating the two
-discretization changes below, \cref{sec:coupled-poroplastic-mandel} activates
-plastic flow in the same geometry to check its contribution to fluid storage.
+tests the elastic model at finite deformation.  \Cref{sec:coupled-poroplastic-mandel}
+activates plastic flow in the same geometry to check its contribution to fluid
+storage.
 \FloatBarrier
-
-\subsection{Density elimination and fluid time discretization}
-\label{sec:controlled-density-comparison}
-
-We separate two discretization choices using the elastic quarter-domain under
-10\% axial compression over \(0.2\ \mathrm{s}\), followed by drainage to
-\(0.7\ \mathrm{s}\). Case A retains an independent Q2 solid partial-density
-field and evaluates both phase-storage rates by the chain rule. Case B
-eliminates solid density pointwise but retains the same chain-rule fluid rate.
-Case C additionally replaces that rate by the backward difference of complete
-reference fluid mass. The mineral law, fluid equation of state, Darcy law,
-quadrature, boundary history, and Q2-displacement/Q1-pressure spaces are common
-to all cases. We retain \(\dot J=J\tr(\dot{\mbf F}\mbf F^{-1})\) and use
-\(\dot\rho_s=-\rho_{s0}\dot J/J^2\) after elimination; replacing this rate
-by a backward difference of \(\rho_{s0}/J\) would change a second factor.
-The fluid residuals have the same reference-density normalization.
-
-The completed comparisons on a \(20\times2\) mesh use
-\(\Delta t=0.004\) and \(0.002\ \mathrm{s}\).
-The solid-mass defect is \(\|J\rho_s/\rho_{s0}-1\|_{L^2(\Omega_0)}/\sqrt{|\Omega_0|}\). Its maximum over accepted steps in case A decreases from
-\(1.76\times10^{-4}\) to \(8.81\times10^{-5}\), whereas B and C satisfy
-the pointwise identity to below \(7\times10^{-17}\).
-Eliminating the density field removes 205 unknowns on this mesh. The maximum
-pressure difference at \(x=0\) between A and B decreases from
-\(5.19\) to \(2.58\ \mathrm{kPa}\); the corresponding B--C difference
-decreases from \(90.2\) to \(45.3\ \mathrm{kPa}\). These differences are
-small relative to the approximately \(72\ \mathrm{MPa}\) peak pressure.
-The principal benefit of density elimination in this example is exact solid
-mass conservation with fewer global unknowns.
-
-We integrate outward boundary reactions using the same end-step quadrature as
-the discrete balance and compare the resulting discharge with the change in
-fluid mass. The maximum defect, divided by initial fluid mass, decreases from
-\(1.03\times10^{-3}\) to \(5.13\times10^{-4}\) in A and from
-\(5.52\times10^{-4}\) to \(2.76\times10^{-4}\) in B. It remains below
-\(2.1\times10^{-13}\) in C. Thus density elimination alone does not make a
-chain-rule fluid update discretely conservative. The conservative update is a
-separate improvement. The directly integrated Darcy boundary flux is also
-recorded; its discrepancy is a spatial boundary-flux approximation and is not
-used to assert discrete conservation.
-
-At \(\Delta t=0.002\ \mathrm{s}\), doubling both mesh counts to
-\(40\times4\) leaves the maximum pressure-profile differences at
-\(t=0.2\ \mathrm{s}\) nearly unchanged: A--B gives \(2.580\ \mathrm{kPa}\)
-and B--C gives \(45.06\ \mathrm{kPa}\). The relative discrepancy obtained
-from direct Darcy discharge in C decreases from \(1.11\times10^{-2}\) to
-\(5.53\times10^{-3}\), while reaction-based conservation remains below
-\(2.1\times10^{-13}\). Separate dimensionless-equivalent PETSc checks give
-relative Jacobian discrepancies below \(7.8\times10^{-9}\) for A and B.
-
-A further step reduction to \(0.001\ \mathrm{s}\), with unchanged nonlinear
-tolerances and default globalization, did not produce a complete common set:
-A stopped at \(0.668\ \mathrm{s}\) and C at \(0.697\ \mathrm{s}\), while B
-completed. The failed attempts are retained in the numerical record and do not
-enter the comparisons. The completed two time levels establish sensitivity
-of the observed differences; they do not establish an asymptotic convergence
-rate. This finite-compression calculation is separate from the analytical
-small-load Mandel verification.  \Cref{fig:controlled-density-comparison}
-summarizes the pressure and mass-balance differences.
-
-\begin{figure}[ht]
- \centering
- \figureinput{controlled_density_comparison.pgf}
- \caption{Controlled finite-deformation comparison on the \(20\times2\) mesh.
- A retains the independent density and chain-rule storage; B eliminates density
- at the same storage approximation; C differences complete fluid mass.
- Left: maximum relative fluid-mass defect using integrated boundary reactions.
- Right: maximum pressure-profile differences over 41 common spatial sample
- points at the end of compression, \(t=0.2\ \mathrm{s}\). These are differences
- between discretizations, not errors against the linear Mandel solution.}
- \label{fig:controlled-density-comparison}
-\end{figure}
 
 \subsection{Coupled poroplastic compression and fluid exchange}
 \label{sec:coupled-poroplastic-mandel}
@@ -358,6 +289,10 @@ during the hold while the Biot coefficient retains the accumulated plastic
 contribution.  The single-phase barotropic water law is continued into tension
 in this synthetic test.  Cavitation and desaturation are not represented, so
 the suction values characterize the stated constitutive model.
+The right panel of \cref{fig:poroplastic-mandel-history} compares the current
+Biot coefficient with its virgin elastic value at the same local pressure and
+total volume, so the difference \(B-B_{\mathrm{el}}(p,J)\) is due to plastic
+history alone.  It remains positive during the hold for this dilative law.
 
 \begin{figure}[ht]
  \centering
@@ -382,39 +317,18 @@ in the pressure and deformation fields.
 They characterize the dilative flow law used here; plastic compaction would
 require a different constitutive model.
 
-To isolate the effect of plastic history, we also evaluate the virgin
-elastic Biot coefficient at each plastic calculation's local pressure and total
-volume.  This comparison holds the current pressure and volume fixed while
-changing only the plastic history.  The difference \(B-B_{\mathrm{el}}(p,J)\) remains positive
-during the hold for this dilative law. Its magnitude is a prediction of the
-uncalibrated constitutive example, rather than an estimate for a particular
-material.
+Refining the mesh from \(20\times2\) to \(40\times4\) at the same step changes
+\(B-B_{\mathrm{el}}\) by at most \(1.9\times10^{-5}\) at \(0.7\ \mathrm{s}\),
+and halving the step changes it by at most \(2.5\times10^{-6}\) across the
+six snapshots.  The positive plastic-history contribution is therefore
+insensitive to both discretizations.
 
-Comparing the
-\(20\times2\) and \(40\times4\) meshes at the same
-\(0.0025\ \mathrm{s}\) step changes the spatial average of the difference
-between the current and virgin elastic Biot coefficients by less than
-\(4.0\times10^{-7}\) over the complete history.  The local field is more
-sensitive: at \(0.7\ \mathrm{s}\), the root-mean-square and maximum
-differences between the piecewise-constant element-average fields on the
-common reference domain are \(8.3\times10^{-6}\) and
-\(1.9\times10^{-5}\), respectively.  The positive plastic-history
-contribution persists under these refinements.  The maximum root-mean-square
-variation of this Biot coefficient difference through the specimen height is
-below \(10^{-12}\) over the fine-grid histories at
-steps of \(0.0025\) and \(0.00125\ \mathrm{s}\).  Halving this step changes
-the local Biot coefficient difference by at most \(2.5\times10^{-6}\) across the six snapshots.
-
-A locally unique mineral solution does not by itself ensure that the
-mechanical response remains stable during plastic flow.  We therefore
-examine the effect of hardening on the mechanical loading tangent, which
-includes the plastic deformation produced by a further load increment.
-Let \(\mbf P\) denote the total first Piola stress and let \(\mbf N\) be a
-unit normal in the reference plane.  We differentiate the constitutive
-update during plastic loading as the load increment tends to zero, holding
-pressure and the previous plastic history fixed.  This gives the loading
-tangent.  Contracting it with a normal direction gives the acoustic tensor,
-which we use to test for a possible loss of ellipticity.  These tensors are
+Local solvability of the mineral equation does not ensure that the
+mechanical equations remain elliptic during plastic flow.  To test them, we
+differentiate the constitutive update during plastic loading at fixed
+pressure and previous plastic history.  With \(\mbf P\) the total first
+Piola stress and \(\mbf N\) a unit normal in the reference plane, the
+loading tangent and acoustic tensor are
 \begin{align}
  \mc A_{ijkl}
  &=\left.\frac{\mathrm dP_{ij}}{\mathrm dF_{kl}}\right|_{p,\mathrm{active}},
@@ -423,39 +337,22 @@ which we use to test for a possible loss of ellipticity.  These tensors are
  Q_{ik}(\mbf N)&=\mc A_{ijkl}N_jN_l.
  \label{eq:poroplastic-acoustic-tensor}
 \end{align}
-A sign change of \(\det\mbf Q\) between normal directions implies a
-singular acoustic tensor at an intervening direction.  At such a direction,
-the incremental equilibrium equations can admit a discontinuity in the
-deformation gradient, indicating a possible onset of localized deformation.
-For \(H=0\), an independent reevaluation of the constitutive loading history
-gives both positive and negative determinants
-at \(0.2\ \mathrm{s}\), before the pronounced late-time spatial oscillations.
-At \((X,Y)=(0.1125,0.0375)\ \mathrm{m}\) and \(0.5\ \mathrm{s}\), its
-minimum is \(-0.00904\ \mathrm{GPa}^2\).  The derivative of the mineral residual remains positive and far from zero.
-Thus the mineral equation can still be solved locally even when the
-mechanical equations lose ellipticity.  Halving the time step and, separately, setting
-\(\beta=M\) while retaining \(H=0\) leave both the acoustic sign change
-and the spatial oscillations.  With \(H=100\ \mathrm{MPa}\) on the
-\(40\times4\) mesh at \(\Delta t=0.0025\ \mathrm{s}\), the minimum
-over the sampled states undergoing plastic loading at three positions is
-\(0.03796\ \mathrm{GPa}^2\), and the spatial oscillations disappear.
-The diagnostic scans in-plane normal directions at \(0.25^\circ\) intervals
-and checks sensitivity to the finite-difference increment.  Positive values
-at these samples characterize the tested loading path.
+A sign change of \(\det\mbf Q\) between normal directions signals a loss of
+ellipticity and a possible onset of localization.  For \(H=0\), \(\det\mbf Q\)
+changes sign from \(0.2\ \mathrm{s}\), before the late-time spatial
+oscillations appear, while the derivative of the mineral residual stays
+positive and far from zero: the mineral equation remains locally solvable
+after the mechanical equations lose ellipticity.  Neither halving the time
+step nor setting \(\beta=M\) removes the sign change or the oscillations.
+With \(H=100\ \mathrm{MPa}\), \(\det\mbf Q\) remains positive, with minimum
+\(0.03796\ \mathrm{GPa}^2\), over all sampled plastic states and in-plane
+directions scanned at \(0.25^\circ\) intervals, and the oscillations disappear.
 
-The independent check of the water-storage derivative and both checks of
-the Biot coefficient pass during plastic flow.  The comparison of the
-assembled AD Jacobian with finite differences also passes through
-compression and the full hold, and suppressing yielding recovers the
-existing elastic solution.  Across the tested meshes and time steps,
-the maximum water-mass mismatch relative to initial water mass is below
-\(5.0\times10^{-12}\).  This mismatch compares the change in stored water
-with the boundary discharge obtained from the pressure residual, accumulated
-with the same end-step time quadrature.  The solid-mass diagnostic remains
-at roundoff because density is determined directly by conservation.
-For the plotted \(40\times4\) calculation, the maximum mismatch between
-water-mass change and the integrated Darcy outflow reconstructed from pressure
-gradients is \(0.336\%\) of initial water mass.  These checks verify the
-plastic storage contribution and distinguish algebraic mass-balance error
-from spatial error in the reconstructed boundary flux.
+During plastic flow, the independent checks of the water-storage derivative
+and of the Biot coefficient pass, the assembled AD Jacobian agrees with
+finite differences through compression and the full hold, and suppressing
+yielding recovers the elastic solution.  The water-mass balance, which
+compares the change in stored water with the boundary discharge obtained from
+the pressure residual, closes to roundoff, as does the solid-mass balance,
+because density is determined directly by conservation.
 \FloatBarrier

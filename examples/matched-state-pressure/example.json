@@ -2,12 +2,10 @@
  "id": "matched-state-pressure",
  "title": "Pressure probes at a frozen plastic state",
  "order": 2,
- "section": "sec:matched-state-pressure",
- "labels": [
-  "fig:matched-state-pressure"
- ],
+ "section": "sec:plastic-loading-incremental-rate",
+ "labels": [],
  "status": "complete",
- "summary": "One MOOSE load-unload history (publication parameters) supplies three stored states: virgin, post-yield and unloaded. At each, 51 pressures from 0 to 1 GPa are applied with deformation, plastic factor and hardening frozen, and the Mandel stress, yield function and the artificial yield shift of the modified transform are evaluated by independent energy derivatives in Python. These are post-processing probes, not return-mapped MOOSE paths.",
+ "summary": "One MOOSE load-unload history (publication parameters) supplies three stored states: virgin, loaded (post-yield) and unloaded. At each, 51 pressures from 0 to 1 GPa are applied with deformation, plastic factor and hardening frozen, and the Mandel stress, yield function and the artificial yield shift of the modified transform are evaluated by independent energy derivatives in Python. These are post-processing probes, not return-mapped MOOSE paths.",
  "cost": "1 core; one material-point MOOSE run (seconds) plus 153 Python probes; plotting about 5 s",
  "binary": [
   "nonlinear_biot_ad library sha256 fd7f006b... (25 Nov 2026 build of the sources committed in b3d60d5; identical to the current local build)"
