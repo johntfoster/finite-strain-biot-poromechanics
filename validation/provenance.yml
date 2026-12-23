@@ -2289,7 +2289,7 @@
     ".githooks/prepare-commit-msg": "683254978579c51bc5fe7434f532b364b99b6b7d30fd60e076aeba204b81c1ea",
     ".github/workflows/container.yml": "8e7629da8b0fd14ee694e42e471f87ae19f021665a211acffb7e864cf6941157",
     ".github/workflows/environment.yml": "5d8ee9e04d856fe339e6f11831d0949195c7e3dd1850899713b46a431f2b78f8",
-    ".github/workflows/pages.yml": "09ca98ee0fe6190c7b1ecae81358683610f9eac4e23b870d765eef26cd903eb3",
+    ".github/workflows/pages.yml": "58c47281b0624bbe3c16ea6d03bfe5f5df03fc1e5aae68c9821130a63742d5ae",
     ".github/workflows/research-infrastructure.yml": "25850e28daa8b6c3d25291614c37fac0b42524825c41b47f3a3c397891df603e",
     "CITATION.cff": "ca423ade3696ff46ebfd308241ea27beb30871b93bd67be683e217e3aac8edd8",
     "Makefile": "bce293b563312204d6e0ea58c19ab81f1a163642a40836da68edcb1bf8b20ba1",
