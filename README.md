@@ -90,7 +90,7 @@ tools/agentctl route "describe the task"
 ```
 
 For optional semantic routing comparisons, see the
-[comparison wrapper guide](agent_workflows/runbooks/semantic-routing.md).
+[comparison wrapper guide](agent_local/workflows/runbooks/semantic-routing.md).
 The wrapper preserves the existing route and reports classifier suggestions separately.
 
 The repository can be used as a complete manuscript workspace without another

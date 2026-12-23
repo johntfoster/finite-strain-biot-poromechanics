@@ -344,14 +344,13 @@ mappings:
 supporting_mappings:
 - id: matched_frozen_state_pressure
   paper_equations:
-  - eq:matched-state-mean-increment
-  - eq:matched-state-q-increment
-  - eq:matched-state-yield-increment
+  - eq:single-prime-drained-pressure-split
+  - eq:dp-yield-observable
   role: verification
   sources:
   - validation/scripts/check_matched_state_pressure.py
   - validation/matched_state_pressure_verification.json
-  interpretation: Independent energy derivatives hold full deformation and plastic history fixed; pressure probes do not perform return mapping.
+  interpretation: Independent energy derivatives hold full deformation and plastic history fixed and confirm the pressure shift of the trial yield function stated after eq:dp-yield-observable; pressure probes do not perform return mapping. The probes are archived in the matched-state-pressure example, not shown in the paper.
 - id: thermodynamic_energy_correspondence
   paper_equations:
   - eq:fixed-mineral-volume-pressure-variation

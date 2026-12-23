@@ -39,3 +39,6 @@ __pycache__/
 /.github/skills/
 /.opencode/skills/
 /.codex/skills/
+
+# Harness skill-installer lock (local installation state)
+skills-lock.json
